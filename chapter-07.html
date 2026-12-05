@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7. Trapped ions | The Quantum Processor</title>
+<meta name="description" content="Trapped-ion quantum computing explained: the Paul trap, hyperfine and optical qubits, laser cooling and fluorescence readout, the Cirac–Zoller and Mølmer–Sørensen gates, and scaling with the QCCD architecture and photonic links.">
+<style>
+:root{--paper:#faf7f1;--card:#fff;--ink:#1b1d2a;--muted:#5d6172;--line:#e2dccf;--accent:#2b3a8c;--accent-soft:#e8ebfa;
+--warm:#b4532a;--warm-soft:#fbeee6;--green:#1f7a5c;--green-soft:#e3f3ec;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#12131b;--card:#1a1c27;--ink:#ecebe6;--muted:#a2a6b8;--line:#2c2f3f;--accent:#9aa8ff;
+--accent-soft:#232848;--warm:#f0a078;--warm-soft:#3a251c;--green:#6fd0ab;--green-soft:#17332a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.16rem;line-height:1.72;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--warm);z-index:20}
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:.9rem}
+.bar .in{max-width:72rem;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;gap:1rem;height:3.4rem}
+.bar .brand{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.bar .where{color:var(--muted);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar a.nav{color:var(--muted);text-decoration:none;white-space:nowrap}.bar a.nav:hover{color:var(--accent)}
+.page{max-width:72rem;margin:0 auto;padding:0 1.25rem;display:grid;grid-template-columns:15rem minmax(0,46rem);gap:3.5rem;justify-content:center}
+@media (max-width:1000px){.page{grid-template-columns:minmax(0,46rem);gap:0}.side{display:none}}
+.side{position:sticky;top:4.4rem;align-self:start;max-height:calc(100vh - 5rem);overflow:auto;padding:2.5rem 0 2rem;font-family:var(--sans);font-size:.86rem;line-height:1.4}
+.side b{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--warm);margin-bottom:.7rem}
+.side a{display:block;color:var(--muted);text-decoration:none;padding:.28rem 0 .28rem .7rem;border-left:2px solid var(--line)}
+.side a.l3{padding-left:1.5rem;font-size:.82rem}
+.side a:hover,.side a.on{color:var(--accent);border-left-color:var(--accent)}
+header.ch{padding:3.5rem 0 1rem}
+.eyebrow{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);font-weight:600;display:block;margin-bottom:.6rem}
+h1{font-size:clamp(2.3rem,6vw,3.5rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 .8rem;font-weight:600}
+.deck{font-size:1.32rem;line-height:1.5;color:var(--muted);font-style:italic;margin:0 0 1.5rem}
+.meta{font-family:var(--sans);font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.7rem 0}
+h2{font-size:1.9rem;line-height:1.2;margin:3.6rem 0 .9rem;font-weight:600;letter-spacing:-.01em;padding-top:1.4rem;border-top:2px solid var(--ink)}
+h2 .n,h3 .n{font-family:var(--sans);color:var(--warm);font-size:.62em;font-weight:700;letter-spacing:.04em;margin-right:.6rem;vertical-align:.12em}
+h3{font-size:1.4rem;line-height:1.25;margin:2.6rem 0 .6rem;font-weight:600}
+h4{font-family:var(--sans);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .5rem;font-weight:700}
+p{margin:0 0 1.15rem}
+article>p:first-of-type::first-letter{font-size:3.6em;float:left;line-height:.85;padding:.08em .1em 0 0;font-weight:600;color:var(--accent)}
+sup.c{font-family:var(--sans);font-size:.62em;line-height:0}sup.c a{text-decoration:none;padding:0 .1em}
+.box{border-radius:.6rem;padding:1.15rem 1.3rem;margin:1.8rem 0;font-size:1.05rem;line-height:1.62;border:1px solid var(--line);background:var(--card)}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.plain{border-left:4px solid var(--green)}.box.plain h4{color:var(--green)}
+.box.math{border-left:4px solid var(--warm);background:var(--warm-soft);border-color:transparent;border-left-color:var(--warm)}.box.math h4{color:var(--warm)}
+.box.note{border-left:4px solid var(--accent);background:var(--accent-soft);border-color:transparent;border-left-color:var(--accent)}.box.note h4{color:var(--accent)}
+.box.q{background:none;border:0;border-left:4px solid var(--ink);border-radius:0;font-size:1.3rem;font-style:italic;padding:.3rem 0 .3rem 1.3rem}
+.eq{font-family:var(--mono);font-size:1rem;display:block;margin:.7rem 0;padding:.6rem .8rem;background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:.4rem;overflow-x:auto;white-space:nowrap}
+figure{margin:2.2rem 0;background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.1rem 1.1rem .9rem}
+figure svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+figcaption{font-family:var(--sans);font-size:.84rem;color:var(--muted);margin-top:.7rem;line-height:1.5}
+figcaption b{color:var(--ink)}
+.tw{overflow-x:auto;margin:2rem 0}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.92rem;line-height:1.45}
+caption{caption-side:top;text-align:left;font-size:.84rem;color:var(--muted);padding-bottom:.6rem}caption b{color:var(--ink)}
+th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--warm-soft)}
+.tl{list-style:none;margin:2rem 0;padding:0 0 0 1.2rem;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 1.15rem 1.2rem;font-size:1.02rem;line-height:1.5}
+.tl li::before{content:"";position:absolute;left:-1.62rem;top:.45rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.tl li.k::before{background:var(--warm);border-color:var(--warm)}
+.tl time{font-family:var(--sans);font-weight:700;font-size:.9rem;color:var(--accent);display:block}
+.flow{list-style:none;margin:2rem 0;padding:0;display:grid;gap:.5rem;font-family:var(--sans)}
+.flow li{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.75rem 1rem;display:grid;grid-template-columns:5.2rem 1fr;gap:.2rem 1rem;position:relative;font-size:.95rem;line-height:1.45}
+.flow li:not(:last-child)::after{content:"↓";position:absolute;left:2.2rem;bottom:-.95rem;color:var(--muted);z-index:1;font-size:.9rem}
+.flow .p{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:.15rem}
+.flow strong{font-family:var(--serif);font-size:1.08rem}
+.flow span.d{grid-column:2;color:var(--muted)}
+.flow .now{background:var(--warm-soft);border-color:var(--warm)}.flow .key{background:var(--accent-soft);border-color:var(--accent)}
+.brief{background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.4rem 1.5rem;margin:2rem 0}
+.brief ul{margin:0;padding-left:1.2rem}.brief li{margin-bottom:.55rem}
+.refs{font-family:var(--sans);font-size:.86rem;line-height:1.5;padding-left:1.6rem;color:var(--muted)}.refs li{margin-bottom:.5rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:3rem 0 0;font-family:var(--sans)}
+.pager a,.pager span{display:block;border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.1rem;text-decoration:none;color:var(--ink);background:var(--card)}
+.pager a:hover{border-color:var(--accent)}.pager small{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.pager .nx{text-align:right}.pager span{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:3.5rem;padding:2rem 0 3.5rem;font-family:var(--sans);font-size:.86rem;color:var(--muted);line-height:1.6}
+footer .in{max-width:46rem;margin:0 auto;padding:0 1.25rem}footer p{margin:.35rem 0}footer strong{color:var(--ink)}
+@media (max-width:600px){body{font-size:1.08rem}.flow li{grid-template-columns:1fr}.flow span.d{grid-column:1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar,.side,#prog,.pager{display:none}.page{display:block}}
+</style>
+<meta name="robots" content="index, follow, noarchive, noimageindex">
+<meta name="googlebot" content="noarchive">
+<style id="protect-css">
+html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,svg,a{-webkit-user-drag:none;user-drag:none}
+#protect-wm{position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Georgia,serif' font-size='17' fill='%23808080'>© 2026 Mainaksh NP Singh · do not copy</text></svg>");background-repeat:repeat}
+@media print{html body>*{display:none!important}html body::before{content:"Copyright © 2026 Mainaksh NP Singh. All rights reserved. Copying, saving and printing of this book are not permitted.";display:block!important;padding:3cm 2cm;font:16pt Georgia,serif;color:#000}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="bar"><div class="in">
+  <a class="brand" href="index.html">The Quantum Processor</a>
+  <span class="where">Chapter 7</span>
+  <a class="nav" href="index.html#contents">Contents</a>
+</div></div>
+<div class="page">
+<nav class="side" aria-label="Sections of this chapter">
+<b>In this chapter</b>
+<a class="l2" href="#s7-1">7.1 Trapping a single atom: the Paul trap</a>
+<a class="l3" href="#s7-1-1">7.1.1 Why a charge cannot simply be held still</a>
+<a class="l3" href="#s7-1-2">7.1.2 From one ion to a row of them</a>
+<a class="l2" href="#s7-2">7.2 Hyperfine and optical qubits</a>
+<a class="l3" href="#s7-2-1">7.2.1 Hyperfine qubits</a>
+<a class="l3" href="#s7-2-2">7.2.2 Optical qubits</a>
+<a class="l2" href="#s7-3">7.3 Laser cooling, state preparation and readout</a>
+<a class="l3" href="#s7-3-1">7.3.1 Cooling with light</a>
+<a class="l3" href="#s7-3-2">7.3.2 Setting the state</a>
+<a class="l3" href="#s7-3-3">7.3.3 Reading the state</a>
+<a class="l2" href="#s7-4">7.4 Entangling through shared motion: the Mølmer–Sørensen gate</a>
+<a class="l3" href="#s7-4-1">7.4.1 The motion as a messenger</a>
+<a class="l3" href="#s7-4-2">7.4.2 A gate that works on warm ions</a>
+<a class="l3" href="#s7-4-3">7.4.3 What limits the gate, and gates without lasers</a>
+<a class="l2" href="#s7-5">7.5 Scaling: the QCCD architecture, junctions and ion shuttling</a>
+<a class="l3" href="#s7-5-1">7.5.1 Why a long row will not do</a>
+<a class="l3" href="#s7-5-2">7.5.2 The quantum charge-coupled device</a>
+<a class="l3" href="#s7-5-3">7.5.3 The price of moving atoms</a>
+<a class="l3" href="#s7-5-4">7.5.4 Beyond one chip</a>
+<a class="l2" href="#s7-6">Trapped ions on the scorecard</a>
+<a class="l2" href="#refs">Sources for this chapter</a>
+</nav>
+<main>
+<header class="ch">
+  <span class="eyebrow">Part II: The physical qubit · Chapter 7</span>
+  <h1>Trapped ions</h1>
+  <p class="deck">Single charged atoms, held motionless in empty space by electric fields: the most perfect qubits yet made, and the slowest.</p>
+  <div class="meta"><span>About 43 minutes to read</span><span>7,357 words</span><span>Edition of November 2026</span></div>
+</header>
+<article>
+
+<p>In 1979, in a laboratory at the University of Heidelberg, a group of physicists led by Peter Toschek and the visiting American Hans Dehmelt looked through a microscope and saw a single atom.</p>
+
+<p>It was an atom of barium with one electron removed, hanging in a vacuum between small metal electrodes and lit by a laser. It appeared as a tiny, steady point of blue-green light.<sup class="c"><a href="#r1">1</a></sup> They photographed it. Dehmelt, who had worked for twenty years towards this moment, gave the ion a name: Astrid.</p>
+
+<p>Atoms had been known for a century to exist. Nobody had expected to see one, alone, with the eye, and keep it in view for hours. The same isolated, motionless, perfectly identical object that Dehmelt wanted for measuring the properties of the electron turned out to be very nearly the ideal qubit. It has no defects, because it was not made. It does not differ from its neighbours, because every barium atom in the universe is the same. And held in an empty vacuum, with nothing touching it, it keeps a quantum state longer than any other system known.</p>
+
+<p>When, in 1995, two theorists in Innsbruck worked out how such ions could be made to perform quantum logic, an experimental group in Colorado did it within the year. This chapter explains how a single atom is caught, cooled, written to, read, and made to interact with another, and what stands in the way of doing the same with a million.</p>
+
+<div class="box q">The question of this chapter: how can individual atoms be held and controlled as qubits, and how do you make two of them interact?</div>
+
+<h2 id="s7-1"><span class="n">7.1</span>Trapping a single atom: the Paul trap</h2>
+
+<h3 id="s7-1-1"><span class="n">7.1.1</span>Why a charge cannot simply be held still</h3>
+
+<p>An <strong>ion</strong> is an atom that has lost or gained an electron and so carries an electric charge. A charge can be pushed about by electric fields, which makes an ion far easier to catch than a neutral atom. One might think it could be held by surrounding it with electrodes all of which repel it.</p>
+
+<p>It cannot, and the reason has been known since 1842, when the English mathematician Samuel Earnshaw proved that no arrangement of steady electric fields can hold a charge at rest. The lines of electric force that enter any empty region of space must leave it again. If the field pushes the charge inward along one direction, it must push it outward along another. The best that static fields can produce is the shape of a saddle: a ball placed on a saddle is held from rolling forward or back and rolls off sideways.</p>
+
+<p>The way round this was found in the 1950s by the German physicist Wolfgang Paul, and it won him a share of the Nobel Prize in 1989, together with Dehmelt.<sup class="c"><a href="#r2">2</a></sup> Paul's idea was to keep the saddle and make it flip. If the voltages on the electrodes are reversed rapidly and regularly, the direction that confines and the direction that expels change places many times before the ion can get anywhere. Paul used to demonstrate the principle with a real saddle-shaped surface on a turntable: at rest, a steel ball rolls straight off it, and with the surface spinning at the right speed, the ball stays, jiggling slightly, at the centre.</p>
+
+<figure><svg viewBox="0 0 680 250" role="img" aria-label="Three panels explaining the Paul trap. At one instant the electric field holds the ion in the left-right direction but pushes it away in the up-down direction. Half a cycle later the two directions have swapped. Averaged over many cycles the ion feels a bowl that confines it in every direction."><defs><marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--warm)"/></marker><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--green)"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs><text x="118.0" y="22.0" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600" >At one instant</text><text x="118.0" y="40.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >held sideways, pushed out vertically</text><polyline points="16.0,103.0 18.6,106.3 21.2,109.5 23.8,112.4 26.4,115.2 29.0,117.9 31.6,120.3 34.2,122.6 36.8,124.8 39.4,126.7 42.0,128.5 44.6,130.1 47.2,131.6 49.8,132.8 52.4,133.9 55.0,134.9 57.6,135.6 60.2,136.2 62.8,136.7 65.4,136.9 68.0,137.0 70.6,136.9 73.2,136.7 75.8,136.2 78.4,135.6 81.0,134.9 83.6,133.9 86.2,132.8 88.8,131.6 91.4,130.1 94.0,128.5 96.6,126.7 99.2,124.8 101.8,122.6 104.4,120.3 107.0,117.9 109.6,115.2 112.2,112.4 114.8,109.5 117.4,106.3 120.0,103.0" fill="none" stroke="var(--green)" stroke-width="2.4"/><text x="68.0" y="164.0" font-size="11.5" fill="var(--green)" text-anchor="middle" font-weight="600" >left-right: holds</text><polyline points="120.0,137.0 122.6,133.7 125.2,130.5 127.8,127.6 130.4,124.8 133.0,122.1 135.6,119.7 138.2,117.4 140.8,115.2 143.4,113.3 146.0,111.5 148.6,109.9 151.2,108.4 153.8,107.2 156.4,106.1 159.0,105.1 161.6,104.4 164.2,103.8 166.8,103.3 169.4,103.1 172.0,103.0 174.6,103.1 177.2,103.3 179.8,103.8 182.4,104.4 185.0,105.1 187.6,106.1 190.2,107.2 192.8,108.4 195.4,109.9 198.0,111.5 200.6,113.3 203.2,115.2 205.8,117.4 208.4,119.7 211.0,122.1 213.6,124.8 216.2,127.6 218.8,130.5 221.4,133.7 224.0,137.0" fill="none" stroke="var(--warm)" stroke-width="2.4"/><text x="172.0" y="164.0" font-size="11.5" fill="var(--warm)" text-anchor="middle" font-weight="600" >up-down: expels</text><circle cx="68" cy="130" r="6" fill="var(--accent)"/><circle cx="172" cy="96" r="6" fill="var(--accent)"/><text x="340.0" y="22.0" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600" >Half a cycle later</text><text x="340.0" y="40.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >the two directions have swapped</text><polyline points="238.0,137.0 240.6,133.7 243.2,130.5 245.8,127.6 248.4,124.8 251.0,122.1 253.6,119.7 256.2,117.4 258.8,115.2 261.4,113.3 264.0,111.5 266.6,109.9 269.2,108.4 271.8,107.2 274.4,106.1 277.0,105.1 279.6,104.4 282.2,103.8 284.8,103.3 287.4,103.1 290.0,103.0 292.6,103.1 295.2,103.3 297.8,103.8 300.4,104.4 303.0,105.1 305.6,106.1 308.2,107.2 310.8,108.4 313.4,109.9 316.0,111.5 318.6,113.3 321.2,115.2 323.8,117.4 326.4,119.7 329.0,122.1 331.6,124.8 334.2,127.6 336.8,130.5 339.4,133.7 342.0,137.0" fill="none" stroke="var(--warm)" stroke-width="2.4"/><text x="290.0" y="164.0" font-size="11.5" fill="var(--warm)" text-anchor="middle" font-weight="600" >left-right: expels</text><polyline points="342.0,103.0 344.6,106.3 347.2,109.5 349.8,112.4 352.4,115.2 355.0,117.9 357.6,120.3 360.2,122.6 362.8,124.8 365.4,126.7 368.0,128.5 370.6,130.1 373.2,131.6 375.8,132.8 378.4,133.9 381.0,134.9 383.6,135.6 386.2,136.2 388.8,136.7 391.4,136.9 394.0,137.0 396.6,136.9 399.2,136.7 401.8,136.2 404.4,135.6 407.0,134.9 409.6,133.9 412.2,132.8 414.8,131.6 417.4,130.1 420.0,128.5 422.6,126.7 425.2,124.8 427.8,122.6 430.4,120.3 433.0,117.9 435.6,115.2 438.2,112.4 440.8,109.5 443.4,106.3 446.0,103.0" fill="none" stroke="var(--green)" stroke-width="2.4"/><text x="394.0" y="164.0" font-size="11.5" fill="var(--green)" text-anchor="middle" font-weight="600" >up-down: holds</text><circle cx="290" cy="96" r="6" fill="var(--accent)"/><circle cx="394" cy="130" r="6" fill="var(--accent)"/><text x="562.0" y="22.0" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600" >Averaged over time</text><text x="562.0" y="40.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >a bowl in every direction</text><polyline points="482.0,100.0 486.0,103.9 490.0,107.6 494.0,111.1 498.0,114.4 502.0,117.5 506.0,120.4 510.0,123.1 514.0,125.6 518.0,127.9 522.0,130.0 526.0,131.9 530.0,133.6 534.0,135.1 538.0,136.4 542.0,137.5 546.0,138.4 550.0,139.1 554.0,139.6 558.0,139.9 562.0,140.0 566.0,139.9 570.0,139.6 574.0,139.1 578.0,138.4 582.0,137.5 586.0,136.4 590.0,135.1 594.0,133.6 598.0,131.9 602.0,130.0 606.0,127.9 610.0,125.6 614.0,123.1 618.0,120.4 622.0,117.5 626.0,114.4 630.0,111.1 634.0,107.6 638.0,103.9 642.0,100.0" fill="none" stroke="var(--green)" stroke-width="2.4"/><circle cx="562" cy="133" r="6" fill="var(--accent)"/><text x="562.0" y="164.0" font-size="11.5" fill="var(--green)" text-anchor="middle" font-weight="600" >the ion is trapped</text><text x="14.0" y="214.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >The field reverses tens of millions of times a second, far faster than the ion can respond.</text><text x="14.0" y="232.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >Before the ion has moved appreciably in the direction that expels it, that direction has become the one that holds.</text></svg><figcaption><b>Figure 7.1.</b> The principle of the Paul trap. No instantaneous field traps the ion. The rapid alternation of the field does, because the ion is always pushed harder when it is further from the centre, and the net effect over a cycle is a gentle force inward.</figcaption></figure>
+
+<p>The device is called a <strong>Paul trap</strong>, or radio-frequency trap, after the frequency of the alternating voltage, which is typically tens of megahertz at an amplitude of a few hundred volts. To the ion, the averaged effect is that of sitting in a smooth bowl. Disturbed, it swings to and fro in the bowl a few million times a second. That motion, we shall see, is what links one ion to another.</p>
+
+<div class="box math"><h4>The mathematics: the trapping potential</h4>
+<p>Near the centre of the trap the potential has the saddle form</p>
+<span class="eq">Φ(x, y, t) = (V<sub>0</sub> cos Ωt / 2r<sub>0</sub>²)(x² − y²)</span>
+<p>For an ion of charge <i>e</i> and mass <i>m</i>, the motion is stable when the parameter q = 2eV<sub>0</sub>/(mr<sub>0</sub>²Ω²) is well below 1. The ion then behaves as if in a steady harmonic well, oscillating at the <em>secular frequency</em></p>
+<span class="eq">ω ≈ qΩ / (2√2)</span>
+<p>with a small superposed jitter at the drive frequency Ω, called micromotion. Typical values: Ω/2π of 20 to 50 MHz and ω/2π of 1 to 5 MHz.</p></div>
+
+<h3 id="s7-1-2"><span class="n">7.1.2</span>From one ion to a row of them</h3>
+
+<p>For computing, the trap is built in an elongated form. The alternating voltage is applied to long electrodes, which confines the ions tightly to a central line, and weak steady voltages at the two ends keep them from drifting out along it. Several ions loaded into such a <strong>linear trap</strong> cannot sit on top of one another, because their like charges repel. They settle into a row, each a few thousandths of a millimetre from the next, like beads on an invisible string. Physicists call it an ion crystal.</p>
+
+<figure><svg viewBox="0 0 680 260" role="img" aria-label="Side view of a linear ion trap. Two long electrodes carrying a radio-frequency voltage run along the top and bottom. End electrodes at left and right carry steady voltages. Between them eight ions sit in a straight line, a few thousandths of a millimetre apart, more closely spaced in the middle than at the ends."><defs><marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--warm)"/></marker><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--green)"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs><text x="340.0" y="22.0" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600" >A linear Paul trap, seen from the side</text><rect x="110" y="52" width="460" height="20" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><rect x="110" y="168" width="460" height="20" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="340.0" y="67.0" font-size="11.5" fill="var(--accent)" text-anchor="middle" font-weight="600" >radio-frequency electrode</text><text x="340.0" y="183.0" font-size="11.5" fill="var(--accent)" text-anchor="middle" font-weight="600" >radio-frequency electrode</text><rect x="40" y="100" width="46" height="40" rx="5" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.5"/><rect x="594" y="100" width="46" height="40" rx="5" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.5"/><text x="63.0" y="124.0" font-size="11.5" fill="var(--warm)" text-anchor="middle" font-weight="600" >end</text><text x="617.0" y="124.0" font-size="11.5" fill="var(--warm)" text-anchor="middle" font-weight="600" >end</text><circle cx="234" cy="120" r="9" fill="var(--accent)" opacity=".2"/><circle cx="234" cy="120" r="5" fill="var(--accent)"/><circle cx="268" cy="120" r="9" fill="var(--accent)" opacity=".2"/><circle cx="268" cy="120" r="5" fill="var(--accent)"/><circle cx="298" cy="120" r="9" fill="var(--accent)" opacity=".2"/><circle cx="298" cy="120" r="5" fill="var(--accent)"/><circle cx="326" cy="120" r="9" fill="var(--accent)" opacity=".2"/><circle cx="326" cy="120" r="5" fill="var(--accent)"/><circle cx="354" cy="120" r="9" fill="var(--accent)" opacity=".2"/><circle cx="354" cy="120" r="5" fill="var(--accent)"/><circle cx="382" cy="120" r="9" fill="var(--accent)" opacity=".2"/><circle cx="382" cy="120" r="5" fill="var(--accent)"/><circle cx="412" cy="120" r="9" fill="var(--accent)" opacity=".2"/><circle cx="412" cy="120" r="5" fill="var(--accent)"/><circle cx="446" cy="120" r="9" fill="var(--accent)" opacity=".2"/><circle cx="446" cy="120" r="5" fill="var(--accent)"/><line x1="326" y1="142" x2="354" y2="142" stroke="var(--muted)"/><line x1="326" y1="138" x2="326" y2="146" stroke="var(--muted)"/><line x1="354" y1="138" x2="354" y2="146" stroke="var(--muted)"/><text x="340.0" y="158.0" font-size="11" fill="var(--muted)" text-anchor="middle" font-weight="400" >about 0.004 mm</text><text x="14.0" y="222.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >The oscillating voltage on the long electrodes squeezes the ions onto the central line. Steady voltages on the ends stop</text><text x="14.0" y="240.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >them escaping along it. The ions' mutual repulsion spaces them out into a row: one qubit per ion.</text></svg><figcaption><b>Figure 7.2.</b> A linear ion trap. The spacing between ions, though tiny, is many times the wavelength of light, so each ion can be seen separately by a camera and, with care, addressed separately by a focused laser beam.</figcaption></figure>
+
+<p>Everything takes place in a vacuum chamber pumped down to a pressure around a hundred thousand billionth of that of the atmosphere. At such a pressure, a stray gas molecule strikes a given ion only once in many minutes or hours, and an ion can be kept for days or months. Some traps are cooled to a few degrees above absolute zero, which improves the vacuum further by freezing the residual gas to the walls.</p>
+
+<p>The first traps were assemblies of metal rods and blades, machined and aligned by hand. The traps of today's quantum computers are chips. The electrodes are laid flat on the surface of a piece of silicon or sapphire by the same lithography that makes integrated circuits, and the ions float in the vacuum some fifty micrometres above the surface, about the thickness of a hair.<sup class="c"><a href="#r3">3</a></sup> On such a <strong>surface trap</strong> the electrodes can be divided into hundreds of separately controlled segments, which is the basis of the scalable architecture described in section 7.5.</p>
+
+<p>Bringing the ions so close to a surface has a price. The motion of an ion near a metal surface is found to heat up, picking up energy from fluctuating electric fields at a rate far higher than simple theory predicts and rising steeply as the ion is brought closer. This "anomalous heating" was first reported in 2000 and is still not completely understood.<sup class="c"><a href="#r4">4</a></sup> It is reduced by a factor of a hundred or more by cooling the trap, and by cleaning its surface, and it is one of the factors that limit how small a trap can be made.</p>
+
+<h2 id="s7-2"><span class="n">7.2</span>Hyperfine and optical qubits</h2>
+
+<p>Chapter 5 said that a qubit is made by choosing two levels from the many that a physical system offers. An atom offers a great many, and which two to use is the first decision in the design of an ion-trap computer.</p>
+
+<p>The ions used are nearly all of one chemical family: beryllium, magnesium, calcium, strontium, barium, and the similar ytterbium. A neutral atom of any of these has two outer electrons. Remove one, and the ion left behind has a single outer electron around a closed inner shell. It has the simple, well-understood level structure of hydrogen, and strong transitions that lasers can drive. Within that structure there are two quite different ways of choosing a qubit.</p>
+
+<figure><svg viewBox="0 0 680 310" role="img" aria-label="Simplified energy-level diagrams of two ions used as qubits. Left, ytterbium-171: the qubit is two closely spaced sublevels of the ground state, 12.6 gigahertz apart, and an ultraviolet laser at 369 nanometres connects one of them to a short-lived excited level for cooling and readout. Right, calcium-40: the qubit is the ground state and a long-lived excited state reached by red light at 729 nanometres, with a violet laser at 397 nanometres for cooling and readout.">
+<defs><marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--warm)"/></marker><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--green)"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+<text x="170.0" y="22.0" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600" >A hyperfine qubit: ytterbium-171</text><text x="510.0" y="22.0" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600" >An optical qubit: calcium-40</text>
+<line x1="110" y1="250" x2="220" y2="250" stroke="var(--accent)" stroke-width="2.4"/><text x="102.0" y="254.0" font-size="12" fill="var(--accent)" text-anchor="end" font-weight="600" >|0⟩</text><line x1="110" y1="222" x2="220" y2="222" stroke="var(--accent)" stroke-width="2.4"/><text x="102.0" y="226.0" font-size="12" fill="var(--accent)" text-anchor="end" font-weight="600" >|1⟩</text>
+<line x1="236" y1="250" x2="236" y2="222" stroke="var(--green)" stroke-width="1.4"/><text x="244.0" y="240.0" font-size="11.5" fill="var(--green)" text-anchor="start" font-weight="700" >12.6 GHz</text><text x="244.0" y="255.0" font-size="11" fill="var(--muted)" text-anchor="start" font-weight="400" >microwave</text>
+<line x1="110" y1="70" x2="220" y2="70" stroke="var(--muted)" stroke-width="2.4"/><text x="102.0" y="74.0" font-size="12" fill="var(--muted)" text-anchor="end" font-weight="600" >excited</text><text x="228.0" y="74.0" font-size="11" fill="var(--muted)" text-anchor="start" font-weight="400" >lives 8 billionths of a second</text>
+<line x1="150" y1="222" x2="150" y2="74" stroke="var(--warm)" stroke-width="2.2" marker-end="url(#aw)"/><text x="142.0" y="150.0" font-size="11.5" fill="var(--warm)" text-anchor="end" font-weight="700" >369 nm</text><text x="142.0" y="165.0" font-size="11" fill="var(--muted)" text-anchor="end" font-weight="400" >ultraviolet</text>
+<path d="M190,74 q10,20 -4,36 q-14,16 0,34 q14,18 0,36 q-12,16 -2,38" fill="none" stroke="var(--warm)" stroke-width="1.4" stroke-dasharray="3 3"/><text x="200.0" y="150.0" font-size="11" fill="var(--warm)" text-anchor="start" font-weight="400" >glows</text>
+<text x="170.0" y="286.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >Both qubit states are in the ground level:</text><text x="170.0" y="301.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >neither ever decays</text>
+<line x1="450" y1="250" x2="560" y2="250" stroke="var(--accent)" stroke-width="2.4"/><text x="442.0" y="254.0" font-size="12" fill="var(--accent)" text-anchor="end" font-weight="600" >|0⟩</text><line x1="520" y1="150" x2="590" y2="150" stroke="var(--accent)" stroke-width="2.4"/><text x="598.0" y="154.0" font-size="12" fill="var(--accent)" text-anchor="start" font-weight="600" >|1⟩</text><text x="598.0" y="169.0" font-size="11" fill="var(--muted)" text-anchor="start" font-weight="400" >lasts about 1 s</text>
+<line x1="450" y1="70" x2="540" y2="70" stroke="var(--muted)" stroke-width="2.4"/><text x="442.0" y="74.0" font-size="12" fill="var(--muted)" text-anchor="end" font-weight="600" >excited</text>
+<line x1="545" y1="250" x2="545" y2="154" stroke="var(--green)" stroke-width="2.2" marker-end="url(#ag)"/><text x="553.0" y="205.0" font-size="11.5" fill="var(--green)" text-anchor="start" font-weight="700" >729 nm</text><text x="553.0" y="220.0" font-size="11" fill="var(--muted)" text-anchor="start" font-weight="400" >red light</text>
+<line x1="480" y1="250" x2="480" y2="74" stroke="var(--warm)" stroke-width="2.2" marker-end="url(#aw)"/><text x="472.0" y="150.0" font-size="11.5" fill="var(--warm)" text-anchor="end" font-weight="700" >397 nm</text><text x="472.0" y="165.0" font-size="11" fill="var(--muted)" text-anchor="end" font-weight="400" >violet</text>
+<text x="510.0" y="286.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >The qubit is a ground state and a</text><text x="510.0" y="301.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >long-lived excited state</text>
+</svg><figcaption><b>Figure 7.3.</b> The two main kinds of ion qubit, with levels simplified. In both, a third, short-lived level is used for cooling the ion and for reading it out.</figcaption></figure>
+
+<h3 id="s7-2-1"><span class="n">7.2.1</span>Hyperfine qubits</h3>
+
+<p>The nucleus of many atoms is itself a tiny magnet, and so is the outer electron. The two can be aligned or opposed, and the difference in energy between those arrangements, though very small, splits the atom's lowest level into two. This is called the <strong>hyperfine</strong> splitting. A qubit stored in the two hyperfine sublevels is a hyperfine qubit.</p>
+
+<p>It has remarkable properties. Both of its states belong to the ground level of the atom, so neither can decay to anything lower: its T₁ is, for practical purposes, infinite. The gap between them lies in the microwave range, at 12.6 gigahertz for ytterbium-171 and 8.0 gigahertz for barium-137. And for suitably chosen pairs of sublevels, called <strong>clock states</strong>, the gap is almost unaffected by stray magnetic fields, the chief source of dephasing. Coherence times of many seconds are routine. The record, set in 2021 with a single ytterbium ion and a long sequence of echo pulses, is more than an hour.<sup class="c"><a href="#r5">5</a></sup></p>
+
+<p>The name "clock state" is literal. The international definition of the second is the duration of 9,192,631,770 oscillations of the hyperfine transition of the caesium atom. An ion-trap quantum computer is a row of atomic clocks, and the stability that makes a good clock is the same thing as a long coherence time.</p>
+
+<h3 id="s7-2-2"><span class="n">7.2.2</span>Optical qubits</h3>
+
+<p>The second choice is to pair the ground level with an excited level of the electron that happens to be very long-lived. In calcium, strontium and barium there is an excited level from which the electron's return to the ground level is strongly inhibited by the rules of quantum mechanics, so that the ion stays excited for about a second in calcium and half a minute in barium. The gap between this level and the ground level corresponds to visible or infrared light, and a qubit stored in the pair is an <strong>optical qubit</strong>.</p>
+
+<p>Its advantage is that a single laser both drives the qubit and can be focused to a spot small enough to pick out one ion. Its drawbacks are that T₁ is limited to the lifetime of the upper level, and that the laser must be extraordinarily pure in frequency, steady to about one part in 10<sup>14</sup>, because any wandering of the laser's phase is indistinguishable from dephasing of the qubit.</p>
+
+<div class="tw"><table>
+<caption><b>Table 7.1.</b> Ions commonly used as qubits. "Used by" is indicative, as of 2026.</caption>
+<thead><tr><th>Ion</th><th>Kind of qubit</th><th>Qubit transition</th><th>Main laser colour for cooling and readout</th><th>Used by</th></tr></thead><tbody>
+<tr><td>Beryllium-9</td><td>Hyperfine</td><td>1.25 GHz</td><td>Ultraviolet, 313 nm</td><td>NIST research</td></tr>
+<tr><td>Calcium-40</td><td>Optical</td><td>729 nm (red)</td><td>Violet, 397 nm</td><td>Innsbruck; Alpine Quantum Technologies</td></tr>
+<tr><td>Calcium-43</td><td>Hyperfine</td><td>3.2 GHz</td><td>Violet, 397 nm</td><td>Oxford; Oxford Ionics (now IonQ)</td></tr>
+<tr><td>Strontium-88</td><td>Optical</td><td>674 nm (red)</td><td>Blue, 422 nm</td><td>Several research groups</td></tr>
+<tr><td>Ytterbium-171</td><td>Hyperfine</td><td>12.6 GHz</td><td>Ultraviolet, 369 nm</td><td>IonQ and Quantinuum, earlier systems</td></tr>
+<tr><td>Barium-137</td><td>Hyperfine</td><td>8.0 GHz</td><td>Blue-green, 493 nm</td><td>Quantinuum's Helios;<sup class="c"><a href="#r6">6</a></sup> newer IonQ systems</td></tr></tbody></table></div>
+
+<p>The table records a shift. The first commercial ion-trap computers used ytterbium, whose control requires ultraviolet light. Ultraviolet light damages optical fibres and coatings and is hard to route on a chip. Barium does the same job with visible light, for which mature optical technology exists, and it can be read out more accurately. The two leading companies have both moved to it.</p>
+
+<p>Whatever the choice, one fact sets ions apart from the superconducting circuits of Chapter 6. Every ytterbium-171 ion has a hyperfine gap of exactly 12,642,812,118 hertz, in every laboratory, for ever. There is nothing to calibrate qubit by qubit and nothing that drifts. All the imperfection of an ion-trap computer lies in the apparatus that controls the ions. None of it lies in the qubits.</p>
+
+<h2 id="s7-3"><span class="n">7.3</span>Laser cooling, state preparation and readout</h2>
+
+<p>An ion newly caught in a trap is hot, rattling about with the energy of the oven it came from. Before it can be used it must be brought almost to rest, set to a known state, and, at the end, measured. All three are done with laser light, by methods developed for atomic clocks, and all three exploit the third, short-lived level of Figure 7.3.</p>
+
+<h3 id="s7-3-1"><span class="n">7.3.1</span>Cooling with light</h3>
+
+<p>That light can cool seems contrary to all experience. The idea was proposed in 1975, independently by Theodor Hänsch and Arthur Schawlow and by David Wineland and Hans Dehmelt, and demonstrated on trapped ions in 1978.<sup class="c"><a href="#r7">7</a></sup></p>
+
+<p>It depends on the Doppler effect, the same effect that makes the pitch of a siren rise as it approaches. An atom absorbs light only of a precise frequency. Tune a laser slightly <em>below</em> that frequency, and an ion at rest absorbs little of it. But an ion moving towards the laser sees the light shifted up in frequency, into tune, and absorbs strongly. Each photon it absorbs is a small blow against its motion. The ion soon re-emits the photon, but in a random direction, so the recoils from emission average to nothing. The net result is that the ion is struck, again and again, always from the front. Whichever way it moves, the light opposes it.</p>
+
+<div class="box plain"><h4>In plain words</h4>
+<p>Imagine running through a hall in which people throw tennis balls at you only when you are running towards them. Stand still and nobody throws. Run in any direction and you are pelted from the front until you stop. Laser cooling arranges exactly that, with photons for tennis balls and the Doppler effect deciding who throws.</p></div>
+
+<p>This <strong>Doppler cooling</strong> brings an ion in a fraction of a second from hundreds of degrees to about half a thousandth of a degree above absolute zero. At that point the random recoils of the emitted photons, which average to zero but still jostle, prevent further progress.</p>
+
+<p>For the most precise gates the ion must be colder still: brought to the very lowest energy level of its motion in the trap, where the only movement left is the irreducible trembling that quantum mechanics requires. This is done by a second stage, <strong>sideband cooling</strong>, in which a laser is tuned so that each photon absorbed removes exactly one unit of vibrational energy.<sup class="c"><a href="#r8">8</a></sup> After it, the ion is in its motional ground state more than 99 percent of the time, and its position is defined to within a few nanometres.</p>
+
+<p>There is a complication. The light that cools an ion also destroys its qubit state. In the middle of a computation, when ions have been warmed by being moved about, they cannot simply be illuminated. The solution is <strong>sympathetic cooling</strong>: an ion of a different element is trapped alongside each qubit ion. The coolant ion is laser-cooled, with light of a colour to which the qubit ion is blind, and since the two are tied together by their electrical repulsion, cooling one cools the other.</p>
+
+<h3 id="s7-3-2"><span class="n">7.3.2</span>Setting the state</h3>
+
+<p>Initialising an ion to |0⟩ is done by <strong>optical pumping</strong>. A laser is arranged so that it excites the ion from every sublevel except the one that is wanted. An ion in any other sublevel is excited, falls back at random, and is excited again, until by chance it lands in the one state the laser cannot touch, where it remains. A few millionths of a second is enough, and the result is correct more than 999 times in a thousand.</p>
+
+<h3 id="s7-3-3"><span class="n">7.3.3</span>Reading the state</h3>
+
+<p>Measurement uses the method Dehmelt devised, and it is how Astrid was seen. A laser is tuned to connect one of the two qubit states, and only that one, to the short-lived excited level. If the ion is in that state, it absorbs a photon, re-emits it within a few billionths of a second, absorbs another, and so on, scattering tens of millions of photons every second. It glows. If the ion is in the other state, the laser is out of tune with it, and it stays dark.</p>
+
+<p>A lens collects a few percent of the scattered light onto a detector. Within about a ten-thousandth of a second, a bright ion has delivered some tens of photons, and a dark one none or one. The two cases are almost impossible to confuse.</p>
+
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="Histogram of the number of photons detected in one measurement of an ion. If the ion is in the dark state, the count is nearly always zero or one. If it is in the bright state, the count is spread around 25. The two distributions barely overlap, and a threshold at five photons separates them."><text x="16.0" y="22.0" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="600" >Photons counted in one measurement</text><line x1="60" y1="230" x2="640" y2="230" stroke="var(--muted)"/><rect x="61.0" y="70.5" width="10.9" height="159.5" fill="var(--accent)" opacity=".85"/><rect x="73.9" y="166.2" width="10.9" height="63.8" fill="var(--accent)" opacity=".85"/><rect x="86.8" y="217.2" width="10.9" height="12.8" fill="var(--accent)" opacity=".85"/><rect x="99.7" y="228.3" width="10.9" height="1.7" fill="var(--accent)" opacity=".85"/><rect x="202.8" y="228.8" width="10.9" height="1.2" fill="var(--warm)" opacity=".85"/><rect x="215.7" y="227.5" width="10.9" height="2.5" fill="var(--warm)" opacity=".85"/><rect x="228.6" y="225.3" width="10.9" height="4.7" fill="var(--warm)" opacity=".85"/><rect x="241.4" y="221.5" width="10.9" height="8.5" fill="var(--warm)" opacity=".85"/><rect x="254.3" y="215.9" width="10.9" height="14.1" fill="var(--warm)" opacity=".85"/><rect x="267.2" y="207.9" width="10.9" height="22.1" fill="var(--warm)" opacity=".85"/><rect x="280.1" y="197.5" width="10.9" height="32.5" fill="var(--warm)" opacity=".85"/><rect x="293.0" y="184.9" width="10.9" height="45.1" fill="var(--warm)" opacity=".85"/><rect x="305.9" y="170.7" width="10.9" height="59.3" fill="var(--warm)" opacity=".85"/><rect x="318.8" y="155.9" width="10.9" height="74.1" fill="var(--warm)" opacity=".85"/><rect x="331.7" y="141.7" width="10.9" height="88.3" fill="var(--warm)" opacity=".85"/><rect x="344.6" y="129.7" width="10.9" height="100.3" fill="var(--warm)" opacity=".85"/><rect x="357.4" y="121.0" width="10.9" height="109.0" fill="var(--warm)" opacity=".85"/><rect x="370.3" y="116.4" width="10.9" height="113.6" fill="var(--warm)" opacity=".85"/><rect x="383.2" y="116.4" width="10.9" height="113.6" fill="var(--warm)" opacity=".85"/><rect x="396.1" y="120.8" width="10.9" height="109.2" fill="var(--warm)" opacity=".85"/><rect x="409.0" y="128.9" width="10.9" height="101.1" fill="var(--warm)" opacity=".85"/><rect x="421.9" y="139.7" width="10.9" height="90.3" fill="var(--warm)" opacity=".85"/><rect x="434.8" y="152.2" width="10.9" height="77.8" fill="var(--warm)" opacity=".85"/><rect x="447.7" y="165.2" width="10.9" height="64.8" fill="var(--warm)" opacity=".85"/><rect x="460.6" y="177.7" width="10.9" height="52.3" fill="var(--warm)" opacity=".85"/><rect x="473.4" y="189.1" width="10.9" height="40.9" fill="var(--warm)" opacity=".85"/><rect x="486.3" y="199.0" width="10.9" height="31.0" fill="var(--warm)" opacity=".85"/><rect x="499.2" y="207.2" width="10.9" height="22.8" fill="var(--warm)" opacity=".85"/><rect x="512.1" y="213.7" width="10.9" height="16.3" fill="var(--warm)" opacity=".85"/><rect x="525.0" y="218.7" width="10.9" height="11.3" fill="var(--warm)" opacity=".85"/><rect x="537.9" y="222.4" width="10.9" height="7.6" fill="var(--warm)" opacity=".85"/><rect x="550.8" y="225.0" width="10.9" height="5.0" fill="var(--warm)" opacity=".85"/><rect x="563.7" y="226.8" width="10.9" height="3.2" fill="var(--warm)" opacity=".85"/><rect x="576.6" y="228.0" width="10.9" height="2.0" fill="var(--warm)" opacity=".85"/><rect x="589.4" y="228.8" width="10.9" height="1.2" fill="var(--warm)" opacity=".85"/><rect x="602.3" y="229.3" width="10.9" height="0.7" fill="var(--warm)" opacity=".85"/><text x="66.4" y="248.0" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400" >0</text><text x="195.3" y="248.0" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400" >10</text><text x="324.2" y="248.0" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400" >20</text><text x="453.1" y="248.0" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400" >30</text><text x="582.0" y="248.0" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400" >40</text><text x="350.0" y="268.0" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400" >number of photons detected</text><line x1="124.4" y1="50" x2="124.4" y2="230" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="6 4"/><text x="130.4" y="58.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="600" >threshold</text><text x="75.5" y="86.0" font-size="12" fill="var(--accent)" text-anchor="start" font-weight="700" >ion is dark:</text><text x="149.5" y="86.0" font-size="12" fill="var(--accent)" text-anchor="start" font-weight="400" >read as 1</text><text x="388.7" y="98.0" font-size="12" fill="var(--warm)" text-anchor="middle" font-weight="700" >ion is bright: read as 0</text><text x="16.0" y="290.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >Illustrative. The bright-state bars are drawn six times taller than true scale so that their shape is visible.</text></svg><figcaption><b>Figure 7.4.</b> Reading an ion by its fluorescence. A single ion is asked a yes-or-no question and answers with a burst of light or with darkness.</figcaption></figure>
+
+<p>This is the most accurate way of reading any qubit. Error rates of one in ten thousand were demonstrated as long ago as 2008,<sup class="c"><a href="#r9">9</a></sup> and the combined error of preparing and reading a barium ion has been measured at about one in ten thousand as well.<sup class="c"><a href="#r10">10</a></sup> In 1986 the same technique allowed three groups to watch a single ion jump, at random moments, between a bright state and a dark one: the "quantum jumps" that the founders of quantum mechanics had argued about sixty years before, displayed on a chart recorder.</p>
+
+<p>Measurement by fluorescence has one awkward feature for a computer. The glowing ion sprays photons in all directions, and a single stray photon absorbed by a neighbouring ion destroys that neighbour's state. To measure some ions in the middle of a computation while leaving others undisturbed, as error correction requires, the ion to be measured must first be moved well away from the rest, or the others must be hidden in states that the light does not affect.</p>
+
+<h2 id="s7-4"><span class="n">7.4</span>Entangling through shared motion: the Mølmer–Sørensen gate</h2>
+
+<p>We have qubits that are nearly perfect in isolation. Now two of them must be made to interact, and here there is a difficulty. The qubit lives in the internal state of the ion: the orientation of the spins of its electron and nucleus. The internal states of two ions several micrometres apart have, to all intents, no effect on each other at all. That is exactly why they keep their coherence so well, and it means there is no natural interaction from which to build a gate.</p>
+
+<h3 id="s7-4-1"><span class="n">7.4.1</span>The motion as a messenger</h3>
+
+<p>The solution was proposed in 1995 by Ignacio Cirac and Peter Zoller at Innsbruck, in one of the founding papers of experimental quantum computing.<sup class="c"><a href="#r11">11</a></sup> Ions in a trap do interact strongly in one respect: through their charges. Because they repel each other, they cannot move independently. Push one, and the others feel it. The vibrations of a row of ions are vibrations of the row as a whole.</p>
+
+<figure><svg viewBox="0 0 680 230" role="img" aria-label="The two ways a pair of trapped ions can vibrate along the line joining them. In the centre-of-mass mode both ions move left and right together. In the stretch mode they move in opposite directions, toward and away from each other.">
+<defs><marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--warm)"/></marker><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--green)"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+<text x="170.0" y="22.0" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600" >Centre-of-mass mode</text><text x="170.0" y="40.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >the two ions swing together</text>
+<text x="510.0" y="22.0" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600" >Stretch mode</text><text x="510.0" y="40.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >the two ions swing against each other</text>
+<path d="M40,150 Q170,60 300,150" fill="none" stroke="var(--line)" stroke-width="2"/><path d="M380,150 Q510,60 640,150" fill="none" stroke="var(--line)" stroke-width="2"/>
+<g fill="var(--accent)"><circle cx="130" cy="120" r="9"/><circle cx="210" cy="120" r="9"/><circle cx="470" cy="120" r="9"/><circle cx="550" cy="120" r="9"/></g>
+<path d="M130,120 q0,0 0,0" /><path d="M150,120 q20,-14 40,0 q-20,14 -40,0" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M490,120 q20,-14 40,0 q-20,14 -40,0" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"/>
+<g stroke="var(--warm)" stroke-width="2.4"><line x1="130" y1="96" x2="162" y2="96" marker-end="url(#aw)"/><line x1="210" y1="96" x2="242" y2="96" marker-end="url(#aw)"/>
+<line x1="470" y1="96" x2="438" y2="96" marker-end="url(#aw)"/><line x1="550" y1="96" x2="582" y2="96" marker-end="url(#aw)"/></g>
+<text x="170.0" y="176.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >like two weights joined by a rod</text><text x="510.0" y="176.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >like two weights joined by a spring</text>
+<text x="14.0" y="210.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >The dotted loop stands for the electrical repulsion that links the ions. Because of it, neither can vibrate without the other:</text>
+<text x="14.0" y="226.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >the vibration belongs to the pair. A chain of N ions has N such shared vibrations in each direction.</text>
+</svg><figcaption><b>Figure 7.5.</b> The shared vibrations of two ions. Each such pattern is a quantum oscillator with its own ladder of energy levels. A single unit of its vibrational energy is called a phonon, by analogy with the photon.</figcaption></figure>
+
+<p>Cirac and Zoller saw that this shared motion could serve as a go-between. Laser light can couple the internal state of an ion to its motion, since absorbing a photon gives the ion a kick. So use a laser pulse on the first ion to write its qubit state into the vibration of the whole row. Use a second pulse on another ion to do something to that ion that depends on whether the row is vibrating. Then use a third pulse on the first ion to take the information back out of the motion. The two qubits have interacted, though they never touched, and the motion is left as it was found.</p>
+
+<p>Within months, David Wineland's group at the National Institute of Standards and Technology in Boulder, with Christopher Monroe, demonstrated the essential step on a single beryllium ion: a controlled-NOT gate between the ion's internal state and its motion.<sup class="c"><a href="#r12">12</a></sup> It was the first quantum logic gate. Wineland shared the Nobel Prize for this line of work in 2012. The full two-ion version of the Cirac–Zoller gate was achieved at Innsbruck in 2003.<sup class="c"><a href="#r13">13</a></sup></p>
+
+<h3 id="s7-4-2"><span class="n">7.4.2</span>A gate that works on warm ions</h3>
+
+<p>The original scheme had a serious practical weakness. It used the motion as a qubit in its own right, zero phonons or one, and so required the ions to be cooled perfectly to the ground state of motion and to stay there. Any stray heating spoiled the gate.</p>
+
+<p>In 1999 two Danish physicists, Klaus Mølmer and Anders Sørensen, found a far more forgiving method.<sup class="c"><a href="#r14">14</a></sup> In the <strong>Mølmer–Sørensen gate</strong> both ions are illuminated together by light containing two frequencies, one slightly above and one slightly below that needed to flip a qubit. Neither frequency alone can flip an ion: each is out of tune by an amount close to the frequency of the shared vibration. But the two together can flip <em>both</em> ions at once, with the vibration lending energy to one step and taking it back in the other.</p>
+
+<p>The most useful way to picture what happens is to follow the motion. The light pushes on each ion with a force whose direction depends on that ion's qubit state. If the two qubits are in one kind of joint state, the two pushes combine, and the pair is driven round a small closed loop of motion. If they are in the other kind, the pushes cancel and the pair does not move.</p>
+
+<figure><svg viewBox="0 0 680 270" role="img" aria-label="Diagram of the motion of two ions during a Mølmer–Sørensen gate, drawn as a path in a plane whose axes are position and momentum. If the two qubits are in one kind of joint state the motion is pushed around a closed circular loop and returns exactly to its starting point. If they are in the other kind of joint state the pushes cancel and the motion stays at the starting point."><defs><marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--warm)"/></marker><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--green)"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs><text x="170.0" y="22.0" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600" >Qubits in one kind of joint state</text><text x="170.0" y="40.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >the pushes add: the motion travels a loop</text><line x1="60" y1="140" x2="300" y2="140" stroke="var(--line)" marker-end="url(#am)"/><line x1="170" y1="218" x2="170" y2="62" stroke="var(--line)" marker-end="url(#am)"/><text x="300.0" y="156.0" font-size="11" fill="var(--muted)" text-anchor="end" font-weight="400" >position</text><text x="176.0" y="68.0" font-size="11" fill="var(--muted)" text-anchor="start" font-weight="400" >momentum</text><circle cx="206" cy="140" r="36" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2.4"/><path d="M206,104 l8,-4 l-2,9 z" fill="var(--warm)"/><text x="210.0" y="198.0" font-size="11" fill="var(--warm)" text-anchor="middle" font-weight="600" >area enclosed = phase gained</text><circle cx="170" cy="140" r="6" fill="var(--accent)"/><text x="160.0" y="158.0" font-size="11" fill="var(--accent)" text-anchor="end" font-weight="600" >start and finish</text><text x="510.0" y="22.0" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600" >Qubits in the other kind</text><text x="510.0" y="40.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >the pushes cancel: the motion stays put</text><line x1="400" y1="140" x2="640" y2="140" stroke="var(--line)" marker-end="url(#am)"/><line x1="510" y1="218" x2="510" y2="62" stroke="var(--line)" marker-end="url(#am)"/><text x="640.0" y="156.0" font-size="11" fill="var(--muted)" text-anchor="end" font-weight="400" >position</text><text x="516.0" y="68.0" font-size="11" fill="var(--muted)" text-anchor="start" font-weight="400" >momentum</text><circle cx="510" cy="140" r="6" fill="var(--accent)"/><text x="500.0" y="158.0" font-size="11" fill="var(--accent)" text-anchor="end" font-weight="600" >start and finish</text><text x="14.0" y="248.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >At the end the motion is back where it began in both cases, so it carries away no information about the qubits.</text><text x="14.0" y="264.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >What remains is a phase that depends on the joint state of the two qubits. That conditional phase is the entangling gate.</text></svg><figcaption><b>Figure 7.6.</b> How the Mølmer–Sørensen gate works. The motion of the ions is used and then returned exactly to its starting condition. Because the loop closes whatever that starting condition was, the gate does not require the ions to be perfectly cold.</figcaption></figure>
+
+<p>The duration of the gate is chosen so that the loop closes exactly. At that moment the motion is back where it started, whatever the qubits were doing, and so has not become entangled with them. But a system carried round a closed loop acquires a phase proportional to the area enclosed, and here the loop was travelled only for certain joint states of the qubits. So the two-qubit state has acquired a phase that depends on the qubits jointly. That is an entangling gate, equivalent, with single-qubit rotations added, to the CNOT of Chapter 4.</p>
+
+<div class="box math"><h4>The mathematics: the Mølmer–Sørensen gate</h4>
+<p>The interaction, for two ions and one vibrational mode with lowering operator <i>a</i>, has the form</p>
+<span class="eq">H = ħηΩ (σ<sub>x</sub><sup>(1)</sup> + σ<sub>x</sub><sup>(2)</sup>)(a e<sup>iδt</sup> + a† e<sup>−iδt</sup>)</span>
+<p>where Ω measures the strength of the light, δ the detuning from the vibrational sideband, and η the <em>Lamb–Dicke parameter</em>, the ratio of the spread of the ion's ground-state wave packet to the wavelength of the light. This is a force on the oscillator proportional to the joint spin. After a time t = 2π/δ the oscillator returns to its initial state, and with ηΩ = δ/4 the net operation is</p>
+<span class="eq">U = exp(−i (π/4) σ<sub>x</sub> ⊗ σ<sub>x</sub>),&nbsp;&nbsp;&nbsp; so that&nbsp; |00⟩ → (|00⟩ − i|11⟩)/√2</span>
+<p>a maximally entangled state. To first order the result is independent of the number of phonons initially present.</p></div>
+
+<p>The Mølmer–Sørensen gate and its close relatives are used in every ion-trap quantum computer. A gate takes from a few tens to a few hundred millionths of a second, a thousand times longer than the gate of a superconducting processor, and that is the main cost of the approach. In exchange, the accuracy is the highest of any platform.</p>
+
+<figure><svg viewBox="0 0 680 360" role="img" aria-label="Chart on a logarithmic scale of the error rate of the best reported two-qubit gate between trapped ions, falling from about 3 percent in 2003 to less than one in ten thousand in 2025.">
+<text x="16" y="22" font-size="13.5" font-weight="600" fill="var(--ink)">Error rate of the best two-qubit gate between trapped ions</text>
+<line x1="84" y1="268.0" x2="640" y2="268.0" stroke="var(--line)"/>
+<text x="76" y="272.0" font-size="12" fill="var(--muted)" text-anchor="end">1 in 10,000</text>
+<line x1="84" y1="188.0" x2="640" y2="188.0" stroke="var(--line)"/>
+<text x="76" y="192.0" font-size="12" fill="var(--muted)" text-anchor="end">1 in 1,000</text>
+<line x1="84" y1="108.0" x2="640" y2="108.0" stroke="var(--line)"/>
+<text x="76" y="112.0" font-size="12" fill="var(--muted)" text-anchor="end">1 in 100</text>
+<line x1="84" y1="52.0" x2="640" y2="52.0" stroke="var(--line)"/>
+<text x="76" y="56.0" font-size="12" fill="var(--muted)" text-anchor="end">1 in 20</text>
+<text x="126.8" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">2003</text>
+<text x="233.7" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">2008</text>
+<text x="404.8" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">2016</text>
+<text x="511.7" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">2021</text>
+<text x="597.2" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">2025</text>
+<polyline points="126.8,69.8 233.7,120.4 404.8,188.0 511.7,205.7 575.8,229.8 597.2,274.1" fill="none" stroke="var(--warm)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="126.8" cy="69.8" r="4.5" fill="var(--warm)"/>
+<circle cx="233.7" cy="120.4" r="4.5" fill="var(--warm)"/>
+<circle cx="404.8" cy="188.0" r="4.5" fill="var(--warm)"/>
+<circle cx="511.7" cy="205.7" r="4.5" fill="var(--warm)"/>
+<circle cx="575.8" cy="229.8" r="4.5" fill="var(--warm)"/>
+<circle cx="597.2" cy="274.1" r="4.5" fill="var(--warm)"/>
+<text x="136.8" y="73.8" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start">97%</text>
+<text x="243.7" y="124.4" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start">99.3%</text>
+<text x="414.8" y="180.0" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start">99.9%</text>
+<text x="511.7" y="193.7" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="middle">99.94%</text>
+<text x="565.8" y="245.8" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="end">99.97%</text>
+<text x="585.2" y="278.1" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="end">99.99%</text>
+<text x="16" y="352" font-size="11" fill="var(--muted)">Vertical scale is logarithmic. Laboratory results on a single pair of ions; sources in the text.</text>
+</svg><figcaption><b>Figure 7.7.</b> Two decades of improvement in the entangling gate between two ions.<sup class="c"><a href="#r15">15</a></sup> The error has fallen by a factor of more than three hundred.</figcaption></figure>
+
+<h3 id="s7-4-3"><span class="n">7.4.3</span>What limits the gate, and gates without lasers</h3>
+
+<p>With qubits that do not decay, the errors of an ion gate come from the means of control.</p>
+
+<div class="tw"><table>
+<caption><b>Table 7.2.</b> The main sources of error in a two-qubit gate between trapped ions.</caption>
+<thead><tr><th>Source</th><th>What goes wrong</th><th>Remedy</th></tr></thead><tbody>
+<tr><td>Scattering of laser photons</td><td>The ion occasionally absorbs a photon outright, which destroys its state</td><td>Higher laser power further from resonance; or no laser at all</td></tr>
+<tr><td>Noise in the laser's intensity and phase</td><td>The loop of Figure 7.6 is the wrong size, or fails to close</td><td>Stabilised lasers; pulse shapes that tolerate error</td></tr>
+<tr><td>Heating of the motion during the gate</td><td>The loop is disturbed in mid-course</td><td>Colder traps; cleaner surfaces; faster gates</td></tr>
+<tr><td>Unwanted vibrational modes</td><td>Other modes are excited slightly and do not return to their start</td><td>Carefully designed pulse shapes; fewer ions per gate zone</td></tr>
+<tr><td>Imperfect addressing</td><td>Light meant for one ion falls partly on its neighbour</td><td>Tighter focusing; moving ions apart</td></tr></tbody></table></div>
+
+<p>The first row has prompted an important development. When a gate is driven by laser light, there is always some chance that an ion will scatter a photon in the ordinary way, and that sets a floor under the error. An alternative is to drive the gate with microwaves and a magnetic field that varies sharply across the ion's position, produced by currents in wires built into the trap chip.<sup class="c"><a href="#r16">16</a></sup> Microwaves cannot be scattered in the same destructive way, they are generated by cheap, stable, mass-produced electronics, and the whole of the control can be put on the chip. The British company Oxford Ionics pursued this route, calling it electronic qubit control, and it was with such a gate that the record fidelity of Chapter 5, an error of less than one in ten thousand, was set in 2025.<sup class="c"><a href="#r17">17</a></sup> Lasers are still needed, but only for cooling and readout, tasks that do not demand great precision.</p>
+
+<h2 id="s7-5"><span class="n">7.5</span>Scaling: the QCCD architecture, junctions and ion shuttling</h2>
+
+<h3 id="s7-5-1"><span class="n">7.5.1</span>Why a long row will not do</h3>
+
+<p>The simplest ion-trap computer is a single row of ions in a single trap, with every pair able to interact through the shared vibrations. That gives all-to-all connectivity, the property that Chapter 5 said superconducting chips lack, and machines of this kind with twenty to thirty-odd ions have been built and sold.</p>
+
+<p>The row cannot be lengthened indefinitely. A chain of <em>N</em> ions has <em>N</em> shared vibrations in each direction, and as <em>N</em> grows their frequencies crowd together. A gate that is meant to use one of them disturbs its neighbours, and must be run more slowly to avoid them. The ions at the ends of a long chain are also less firmly held. Somewhere between a few dozen and a hundred ions, a single chain stops being a workable processor.</p>
+
+<h3 id="s7-5-2"><span class="n">7.5.2</span>The quantum charge-coupled device</h3>
+
+<p>The answer was proposed by Wineland and colleagues in 1998 and set out in full in 2002 by David Kielpinski, Monroe and Wineland.<sup class="c"><a href="#r18">18</a></sup> If many ions cannot share one trap, use many small traps, and move the ions between them.</p>
+
+<p>An ion is held where it is by voltages on nearby electrodes. Change those voltages smoothly, and the bottom of the bowl in which the ion sits moves along, carrying the ion with it. On a chip with a line of many separately controlled electrodes, ions can be slid from place to place, a row of ions can be split in two, and two rows merged. The authors called the scheme the <strong>quantum charge-coupled device</strong>, or <strong>QCCD</strong>, after the camera sensor that moves packets of electric charge across a chip in a similar way.</p>
+
+<figure><svg viewBox="0 0 680 320" role="img" aria-label="Schematic of a QCCD ion-trap processor. A track runs across a chip, divided into zones: a storage zone holding a row of idle ions, a junction where the track branches, two gate zones each holding a pair of ions under laser beams, and a readout zone with a detector. Arrows show ions being shuttled between zones."><defs><marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--warm)"/></marker><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--green)"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs><g stroke="var(--muted)" stroke-width="10" stroke-linecap="round" opacity=".25" fill="none"><path d="M40,170 H330"/><path d="M330,170 L400,90 H640"/><path d="M330,170 L400,250 H640"/></g><rect x="40" y="140" width="230" height="60" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="155.0" y="132.0" font-size="12" fill="var(--accent)" text-anchor="middle" font-weight="700" >Storage zone</text><circle cx="62" cy="170" r="6" fill="var(--accent)"/><circle cx="88" cy="170" r="6" fill="var(--accent)"/><circle cx="114" cy="170" r="6" fill="var(--accent)"/><circle cx="140" cy="170" r="6" fill="var(--accent)"/><circle cx="166" cy="170" r="6" fill="var(--accent)"/><circle cx="192" cy="170" r="6" fill="var(--accent)"/><circle cx="218" cy="170" r="6" fill="var(--accent)"/><circle cx="244" cy="170" r="6" fill="var(--accent)"/><circle cx="330" cy="170" r="27" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><text x="330.0" y="174.0" font-size="10.5" fill="var(--ink)" text-anchor="middle" font-weight="600" >junction</text><rect x="420" y="60" width="110" height="60" rx="8" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.5"/><text x="475.0" y="52.0" font-size="12" fill="var(--warm)" text-anchor="middle" font-weight="700" >Gate zone</text><circle cx="462" cy="90" r="6" fill="var(--accent)"/><circle cx="488" cy="90" r="6" fill="var(--green)"/><line x1="475" y1="10" x2="475" y2="118" stroke="var(--warm)" stroke-width="5" opacity=".45"/><text x="484.0" y="22.0" font-size="11" fill="var(--warm)" text-anchor="start" font-weight="400" >laser</text><rect x="420" y="220" width="110" height="60" rx="8" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.5"/><text x="475.0" y="212.0" font-size="12" fill="var(--warm)" text-anchor="middle" font-weight="700" >Gate zone</text><circle cx="462" cy="250" r="6" fill="var(--accent)"/><circle cx="488" cy="250" r="6" fill="var(--green)"/><rect x="560" y="220" width="80" height="60" rx="8" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.5"/><text x="600.0" y="212.0" font-size="12" fill="var(--green)" text-anchor="middle" font-weight="700" >Readout</text><circle cx="600" cy="250" r="6" fill="var(--accent)"/><path d="M600,262 V292" stroke="var(--green)" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#ag)"/><text x="608.0" y="296.0" font-size="11" fill="var(--green)" text-anchor="start" font-weight="400" >to camera</text><path d="M274,156 Q290,146 304,154" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#am)"/><path d="M350,150 Q372,118 412,96" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#am)"/><text x="236.0" y="96.0" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="600" >ions are moved by</text><text x="236.0" y="111.0" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="600" >changing electrode voltages</text><circle cx="30" cy="302" r="6" fill="var(--accent)"/><text x="42.0" y="306.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >qubit ion</text><circle cx="130" cy="302" r="6" fill="var(--green)"/><text x="142.0" y="306.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >coolant ion of a second species, which re-cools the pair after each move</text></svg><figcaption><b>Figure 7.8.</b> The QCCD architecture in outline. Qubits wait in storage. When two are to interact, they are carried to a gate zone, the gate is performed on that small group alone, and they are carried back. Ions to be measured are taken to a zone of their own, where their light cannot disturb the others.</figcaption></figure>
+
+<p>The design solves several problems at once. Every gate is performed on a group of only two to four ions, where it is fast and clean, regardless of how many ions the machine holds in total. Any qubit can be brought to any other, so the connectivity remains all-to-all. And measurement in mid-computation becomes easy, because the ion to be measured is simply moved out of sight.</p>
+
+<p>Each of the necessary operations took years to perfect.</p>
+
+<div class="tw"><table>
+<caption><b>Table 7.3.</b> The transport operations of a QCCD processor.</caption>
+<thead><tr><th>Operation</th><th>What it does</th><th>The difficulty</th></tr></thead><tbody>
+<tr><td>Linear shuttling</td><td>Moves an ion or small group along the track</td><td>Must be fast without setting the ion swinging</td></tr>
+<tr><td>Splitting and merging</td><td>Divides one group into two, or joins two into one</td><td>At the moment of separation the trap is weak and the ions heat easily</td></tr>
+<tr><td>Swapping</td><td>Exchanges the order of two ions in a group</td><td>Requires rotating the pair in place</td></tr>
+<tr><td>Junction transport</td><td>Takes an ion round a corner or through a crossing</td><td>The trapping field has an unavoidable bump at a junction<sup class="c"><a href="#r19">19</a></sup></td></tr>
+<tr><td>Re-cooling</td><td>Removes the heat picked up in transport, using the coolant ion</td><td>Takes longer than everything else combined</td></tr></tbody></table></div>
+
+<p>The first complete processor of this kind was demonstrated in 2021 by the group at Honeywell that later became the company Quantinuum.<sup class="c"><a href="#r20">20</a></sup> Its successors have grown steadily. The most recent, called Helios and announced in November 2025, holds 98 barium ions. Its trap has a storage ring, two straight sections containing eight gate zones, and a four-way junction through which ions pass between them. Its builders report an average two-qubit gate fidelity of 99.921 percent across all pairs of qubits, and a single-qubit gate fidelity of 99.9975 percent.<sup class="c"><a href="#r6">6</a></sup></p>
+
+<div class="box note"><h4>Honest labels</h4>
+<p>The Helios figures are worth comparing with Table 5.5. The record gate on one pair of ions has an error near one in twelve thousand. The average gate on a 98-qubit machine has an error near one in thirteen hundred. That factor of ten between the best laboratory result and a full working system is typical of every platform, and the second number is the one that determines what can be computed. It is nonetheless, at the time of writing, the lowest average two-qubit error reported for any processor of that size.</p></div>
+
+<h3 id="s7-5-3"><span class="n">7.5.3</span>The price of moving atoms</h3>
+
+<p>The weakness of the QCCD is time. Shuttling an ion across a zone takes tens to hundreds of millionths of a second. Splitting, merging and re-cooling take longer. In present machines the ions spend the great majority of each computation being moved and cooled, and only a small fraction actually undergoing gates. A single layer of a circuit, which a superconducting processor completes in under a millionth of a second, takes a QCCD machine some thousandths of a second.</p>
+
+<p>Chapter 5 worked out what a factor of a thousand in cycle time means for a long computation: the difference between a week and decades. The long coherence of ions makes the slowness tolerable, since the qubits can afford to wait. It does not make the computation finish any sooner. Much current work is aimed at this: more zones operating in parallel, faster transport, cooling methods that take less time, and gates that tolerate warmer ions, such as the one that set the 2025 record, which worked without the final stage of cooling.<sup class="c"><a href="#r17">17</a></sup></p>
+
+<h3 id="s7-5-4"><span class="n">7.5.4</span>Beyond one chip</h3>
+
+<p>A QCCD chip with a million ions would need millions of electrodes, each with its own precisely controlled voltage, and light delivered to thousands of zones. Two lines of development address this.</p>
+
+<p>The first is <strong>integration</strong>. The lenses and mirrors that deliver laser light can be replaced by optical waveguides built into the trap chip, emitting light upward at each zone.<sup class="c"><a href="#r21">21</a></sup> The electronics that generate the electrode voltages can be built into the same chip. In September 2026 IonQ announced a platform, built by a semiconductor foundry, with 256 qubits on a chip controlled entirely by integrated electronics. At the time of writing the company had fabricated the chips and trapped ions in prototypes, and had not published the performance of a complete system.<sup class="c"><a href="#r22">22</a></sup></p>
+
+<p>The second is <strong>networking</strong>. An ion can be made to emit a photon whose state is entangled with its own. If two ions in separate traps each emit such a photon, and the two photons are brought together on a beam splitter and detected, the two ions are left entangled with each other, though they have never interacted and may be in different rooms.<sup class="c"><a href="#r23">23</a></sup> This satisfies the sixth and seventh of DiVincenzo's criteria, and allows separate processors to be joined into one. The difficulty is that most of the photons are lost, so that entanglement between modules is produced far more slowly than within them. In 2025 a group at Oxford used such a link to run a small quantum algorithm across two separate traps two metres apart.<sup class="c"><a href="#r24">24</a></sup></p>
+
+<div class="tw"><table>
+<caption><b>Table 7.4.</b> Three ways of organising a trapped-ion computer.</caption>
+<thead><tr><th></th><th>Single chain</th><th>QCCD</th><th>Networked modules</th></tr></thead><tbody>
+<tr><td><b>How qubits meet</b></td><td>All share the vibrations of one row</td><td>Ions are carried to a common gate zone</td><td>Photons link ions in separate traps</td></tr>
+<tr><td><b>Practical size</b></td><td>Tens of ions</td><td>Hundreds now; thousands planned</td><td>In principle unlimited</td></tr>
+<tr><td><b>Strength</b></td><td>Simple; no transport</td><td>Clean gates on small groups; easy mid-circuit measurement</td><td>Modules can be built and tested separately</td></tr>
+<tr><td><b>Weakness</b></td><td>Gates slow and degrade as the chain grows</td><td>Time spent on transport and cooling; many electrodes</td><td>Links are slow and lossy</td></tr>
+<tr><td><b>Status in 2026</b></td><td>Commercial systems in service</td><td>The leading approach: 98 qubits demonstrated</td><td>Laboratory demonstrations between two modules</td></tr></tbody></table></div>
+
+<h2 id="s7-6">Trapped ions on the scorecard</h2>
+
+<div class="tw"><table>
+<caption><b>Table 7.5.</b> Trapped-ion qubits assessed against the criteria of Chapter 5, as of late 2026.</caption>
+<thead><tr><th>Criterion</th><th>Assessment</th><th>Detail</th></tr></thead><tbody>
+<tr><td>Coherence</td><td><b>The best of any platform</b></td><td>Seconds to minutes routinely; more than an hour demonstrated</td></tr>
+<tr><td>Gate fidelity</td><td><b>The best of any platform</b></td><td>Two-qubit error below 1 in 10,000 on one pair; about 1 in 1,300 averaged over a 98-qubit machine</td></tr>
+<tr><td>Readout and preparation</td><td><b>The best of any platform</b></td><td>Combined error around 1 in 10,000</td></tr>
+<tr><td>Uniformity</td><td>Perfect</td><td>Every ion of a species is identical</td></tr>
+<tr><td>Connectivity</td><td>All to all</td><td>Through shared motion in a chain, or by transport</td></tr>
+<tr><td>Speed</td><td><b>The slowest platform</b></td><td>Gates of tens to hundreds of microseconds; circuit layers of milliseconds</td></tr>
+<tr><td>Scale achieved</td><td>Modest</td><td>About a hundred qubits</td></tr>
+<tr><td>Obstacle to further scale</td><td>Speed and control complexity</td><td>Thousands of electrodes and many optical zones per chip</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table 7.6.</b> Landmarks in trapped-ion quantum computing.</caption>
+<thead><tr><th>Year</th><th>Result</th><th>Where</th></tr></thead><tbody>
+<tr><td>1979</td><td>First single ion observed</td><td>Heidelberg<sup class="c"><a href="#r1">1</a></sup></td></tr>
+<tr><td>1995</td><td>Proposal for an ion-trap quantum computer; first quantum logic gate</td><td>Innsbruck;<sup class="c"><a href="#r11">11</a></sup> NIST Boulder<sup class="c"><a href="#r12">12</a></sup></td></tr>
+<tr><td>1999</td><td>Mølmer–Sørensen gate proposed</td><td>Aarhus<sup class="c"><a href="#r14">14</a></sup></td></tr>
+<tr><td>2002</td><td>QCCD architecture proposed</td><td>NIST Boulder<sup class="c"><a href="#r18">18</a></sup></td></tr>
+<tr><td>2011</td><td>Fourteen ions entangled in a single chain</td><td>Innsbruck<sup class="c"><a href="#r25">25</a></sup></td></tr>
+<tr><td>2016</td><td>Two-qubit gates reach 99.9% fidelity</td><td>Oxford; NIST Boulder<sup class="c"><a href="#r15">15</a></sup></td></tr>
+<tr><td>2021</td><td>First QCCD processor demonstrated</td><td>Honeywell (now Quantinuum)<sup class="c"><a href="#r20">20</a></sup></td></tr>
+<tr><td>2025</td><td>Two-qubit gate above 99.99%; 98-qubit QCCD processor</td><td>Oxford Ionics and IonQ;<sup class="c"><a href="#r17">17</a></sup> Quantinuum<sup class="c"><a href="#r6">6</a></sup></td></tr></tbody></table></div>
+
+<p>Set this scorecard beside the one that closed Chapter 6 and the two are nearly mirror images. Superconducting circuits are fast, numerous, fixed in place and imperfect. Trapped ions are slow, few, mobile and close to perfect. Each community has spent twenty years working on its weak column, and both have narrowed the gap. Which set of weaknesses proves easier to cure at the scale of a million qubits is not yet known.</p>
+
+<div class="brief"><h4>The chapter in brief</h4><ul>
+<li>A charged atom cannot be held by steady electric fields. The Paul trap holds it with a field that alternates millions of times a second, producing an effective bowl in which ions line up in a row.</li>
+<li>The qubit is a pair of internal levels of the ion: either two hyperfine sublevels of the ground state, which never decay and can keep coherence for minutes, or the ground state and a long-lived excited state joined by visible light.</li>
+<li>Laser light cools the ions nearly to rest, sets them to a known state, and reads them by making one qubit state glow and leaving the other dark. Readout errors are about one in ten thousand.</li>
+<li>Two ions interact through their shared vibration in the trap. The Mølmer–Sørensen gate drives that vibration round a closed loop that depends on the joint state of the qubits, entangling them without requiring perfectly cold ions.</li>
+<li>Gates are a thousand times slower than in superconducting circuits and are the most accurate of any platform. Microwave-driven gates have reached errors below one in ten thousand.</li>
+<li>A single chain works for tens of ions. The QCCD architecture scales further by shuttling ions between storage, gate and readout zones on a chip, at a heavy cost in time. A 98-qubit machine of this kind was reported in 2025.</li>
+<li>Larger machines will need control built into the trap chip, and photonic links between separate modules.</li>
+<li>Ions are the opposite of superconducting circuits on almost every count: identical, long-lived, fully connected, and slow.</li>
+</ul></div>
+
+<p><strong>What the next chapter must solve.</strong> The charge that makes an ion easy to trap also makes ions repel one another, which is why only a few dozen can share a trap. Suppose we give up the charge. A neutral atom is far harder to hold, since electric fields hardly touch it, but thousands can be packed side by side without disturbing each other. Chapter 8 describes how neutral atoms are held in beams of light, and how atoms that normally ignore each other can be made, on command, to interact.</p>
+
+<h2 id="refs">Sources for this chapter</h2>
+<ol class="refs">
+<li id="r1">W. Neuhauser, M. Hohenstatt, P. E. Toschek and H. Dehmelt, "Localized visible Ba<sup>+</sup> mono-ion oscillator", <i>Physical Review A</i> 22, 1137–1140 (1980).</li>
+<li id="r2">W. Paul, "Electromagnetic traps for charged and neutral particles", Nobel lecture, <i>Reviews of Modern Physics</i> 62, 531–540 (1990).</li>
+<li id="r3">S. Seidelin and co-authors, "Microfabricated surface-electrode ion trap for scalable quantum information processing", <i>Physical Review Letters</i> 96, 253003 (2006).</li>
+<li id="r4">Q. A. Turchette and co-authors, "Heating of trapped ions from the quantum ground state", <i>Physical Review A</i> 61, 063418 (2000); M. Brownnutt, M. Kumph, P. Rabl and R. Blatt, "Ion-trap measurements of electric-field noise near surfaces", <i>Reviews of Modern Physics</i> 87, 1419–1482 (2015).</li>
+<li id="r5">P. Wang and co-authors, "Single ion qubit with estimated coherence time exceeding one hour", <i>Nature Communications</i> 12, 233 (2021).</li>
+<li id="r6">Quantinuum, "Helios: a 98-qubit trapped-ion quantum computer", <a href="https://arxiv.org/abs/2511.05465v1">arXiv:2511.05465</a> (2025); and the company's <a href="https://quantinuum.com/blog/introducing-helios-the-most-accurate-quantum-computer-in-the-world">announcement</a> of November 2025.</li>
+<li id="r7">D. J. Wineland, R. E. Drullinger and F. L. Walls, "Radiation-pressure cooling of bound resonant absorbers", <i>Physical Review Letters</i> 40, 1639–1642 (1978); W. Neuhauser, M. Hohenstatt, P. Toschek and H. Dehmelt, "Optical-sideband cooling of visible atom cloud confined in parabolic well", <i>Physical Review Letters</i> 41, 233–236 (1978).</li>
+<li id="r8">F. Diedrich, J. C. Bergquist, W. M. Itano and D. J. Wineland, "Laser cooling to the zero-point energy of motion", <i>Physical Review Letters</i> 62, 403–406 (1989).</li>
+<li id="r9">A. H. Myerson and co-authors, "High-fidelity readout of trapped-ion qubits", <i>Physical Review Letters</i> 100, 200502 (2008).</li>
+<li id="r10">F. A. An and co-authors, "High fidelity state preparation and measurement of ion hyperfine qubits with I &gt; 1/2", <i>Physical Review Letters</i> 129, 130501 (2022).</li>
+<li id="r11">J. I. Cirac and P. Zoller, "Quantum computations with cold trapped ions", <i>Physical Review Letters</i> 74, 4091–4094 (1995).</li>
+<li id="r12">C. Monroe, D. M. Meekhof, B. E. King, W. M. Itano and D. J. Wineland, "Demonstration of a fundamental quantum logic gate", <i>Physical Review Letters</i> 75, 4714–4717 (1995).</li>
+<li id="r13">F. Schmidt-Kaler and co-authors, "Realization of the Cirac–Zoller controlled-NOT quantum gate", <i>Nature</i> 422, 408–411 (2003).</li>
+<li id="r14">K. Mølmer and A. Sørensen, "Multiparticle entanglement of hot trapped ions", <i>Physical Review Letters</i> 82, 1835–1838 (1999); A. Sørensen and K. Mølmer, "Quantum computation with ions in thermal motion", <i>Physical Review Letters</i> 82, 1971–1974 (1999).</li>
+<li id="r15">D. Leibfried and co-authors, "Experimental demonstration of a robust, high-fidelity geometric two ion-qubit phase gate", <i>Nature</i> 422, 412–415 (2003); J. Benhelm, G. Kirchmair, C. F. Roos and R. Blatt, "Towards fault-tolerant quantum computing with trapped ions", <i>Nature Physics</i> 4, 463–466 (2008); C. J. Ballance and co-authors, "High-fidelity quantum logic gates using trapped-ion hyperfine qubits", <i>Physical Review Letters</i> 117, 060504 (2016); J. P. Gaebler and co-authors, "High-fidelity universal gate set for <sup>9</sup>Be<sup>+</sup> ion qubits", <i>Physical Review Letters</i> 117, 060505 (2016); C. R. Clark and co-authors, "High-fidelity Bell-state preparation with <sup>40</sup>Ca<sup>+</sup> optical qubits", <i>Physical Review Letters</i> 127, 130505 (2021); C. M. Löschnauer and co-authors, "Scalable, high-fidelity all-electronic control of trapped-ion qubits", <i>PRX Quantum</i> 6, 040313 (2025).</li>
+<li id="r16">C. Ospelkaus and co-authors, "Microwave quantum logic gates for trapped ions", <i>Nature</i> 476, 181–184 (2011); R. Srinivas and co-authors, "High-fidelity laser-free universal control of trapped ion qubits", <i>Nature</i> 597, 209–213 (2021).</li>
+<li id="r17">A. C. Hughes and co-authors, "Trapped-ion two-qubit gates with &gt;99.99% fidelity without ground-state cooling", <a href="https://arxiv.org/abs/2510.17286">arXiv:2510.17286</a> (2025).</li>
+<li id="r18">D. J. Wineland and co-authors, "Experimental issues in coherent quantum-state manipulation of trapped atomic ions", <i>Journal of Research of the National Institute of Standards and Technology</i> 103, 259–328 (1998); D. Kielpinski, C. Monroe and D. J. Wineland, "Architecture for a large-scale ion-trap quantum computer", <i>Nature</i> 417, 709–711 (2002).</li>
+<li id="r19">R. B. Blakestad and co-authors, "High-fidelity transport of trapped-ion qubits through an X-junction trap array", <i>Physical Review Letters</i> 102, 153002 (2009); W. C. Burton and co-authors, "Transport of multispecies ion crystals through a junction in a radio-frequency Paul trap", <i>Physical Review Letters</i> 130, 173202 (2023).</li>
+<li id="r20">J. M. Pino and co-authors, "Demonstration of the trapped-ion quantum CCD computer architecture", <i>Nature</i> 592, 209–213 (2021).</li>
+<li id="r21">K. K. Mehta and co-authors, "Integrated optical multi-ion quantum logic", <i>Nature</i> 586, 533–537 (2020); R. J. Niffenegger and co-authors, "Integrated multi-wavelength control of an ion qubit", <i>Nature</i> 586, 538–542 (2020).</li>
+<li id="r22">IonQ, "IonQ unveils Superion 256 trapped-ion quantum platform", press release of 8 September 2026, as carried by <a href="https://www.hpcwire.com/off-the-wire/ionq-unveils-superion-256-trapped-ion-quantum-platform/">HPCwire</a>.</li>
+<li id="r23">D. L. Moehring and co-authors, "Entanglement of single-atom quantum bits at a distance", <i>Nature</i> 449, 68–71 (2007).</li>
+<li id="r24">D. Main and co-authors, "Distributed quantum computing across an optical network link", <i>Nature</i> 638, 383–388 (2025).</li>
+<li id="r25">T. Monz and co-authors, "14-qubit entanglement: creation and coherence", <i>Physical Review Letters</i> 106, 130506 (2011).</li>
+<li id="r26">General references for the whole chapter: D. Leibfried, R. Blatt, C. Monroe and D. Wineland, "Quantum dynamics of single trapped ions", <i>Reviews of Modern Physics</i> 75, 281–324 (2003); C. D. Bruzewicz, J. Chiaverini, R. McConnell and J. M. Sage, "Trapped-ion quantum computing: progress and challenges", <i>Applied Physics Reviews</i> 6, 021314 (2019).</li>
+</ol>
+
+</article>
+<div class="pager"><a class="pv" href="chapter-06.html"><small>Previous</small>Chapter 6. Superconducting circuits</a><a class="nx" href="chapter-08.html"><small>Next</small>Chapter 8. Neutral atoms</a></div>
+</main>
+</div>
+<footer><div class="in">
+  <p><strong>The Quantum Processor: From Noisy Qubits to Fault-Tolerant Machines</strong></p>
+  <p>Mainaksh NP Singh. M.Tech, National University of Singapore. B.Tech, National Institute of Technology, Hamirpur (HP).</p>
+  <p><strong>Copyright © 2026 Mainaksh NP Singh. All rights reserved.</strong> This chapter is copyrighted material. No part of it may be reproduced, stored, distributed or transmitted in any form or by any means without prior written permission, except for brief quotations with attribution.</p>
+  <p>Permissions, corrections and correspondence: <a href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a></p>
+</div></footer>
+<script>
+(function(){var p=document.getElementById('prog'),links=[].slice.call(document.querySelectorAll('.side a')),
+heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function tick(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;p.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+var cur=0;for(var i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<120)cur=i;}
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});}
+window.addEventListener('scroll',tick,{passive:true});tick();})();
+</script>
+<div id="protect-wm" aria-hidden="true"></div>
+<script id="protect-js">
+(function(){
+  var NOTICE='Copyright © 2026 Mainaksh NP Singh. All rights reserved. Copying, saving and printing of this book are not permitted.';
+  function stop(e){e.preventDefault();e.stopPropagation();return false;}
+  ['contextmenu','selectstart','dragstart','cut'].forEach(function(t){document.addEventListener(t,stop,true);});
+  document.addEventListener('copy',function(e){try{e.clipboardData.setData('text/plain',NOTICE);}catch(x){}e.preventDefault();},true);
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+    if(k==='f12'||k==='printscreen'||(m&&!e.shiftKey&&['c','x','s','p','u','a'].indexOf(k)>=0)||(m&&e.shiftKey&&['i','j','c','s','k'].indexOf(k)>=0)||(e.metaKey&&e.altKey&&['i','j','c','u'].indexOf(k)>=0)){return stop(e);}
+  },true);
+  window.addEventListener('beforeprint',function(){document.documentElement.setAttribute('data-printing','1');});
+  window.addEventListener('afterprint',function(){document.documentElement.removeAttribute('data-printing');});
+  setInterval(function(){var s=window.getSelection&&window.getSelection();if(s&&s.rangeCount&&!s.isCollapsed){s.removeAllRanges();}},400);
+})();
+</script>
+</body>
+</html>

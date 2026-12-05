@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3. The qubit | The Quantum Processor</title>
+<meta name="description" content="The qubit explained from first principles: Dirac notation, complex amplitudes, the Bloch sphere, multi-qubit states and tensor products, density matrices and mixed states, and Holevo&#x27;s bound.">
+<style>
+:root{--paper:#faf7f1;--card:#fff;--ink:#1b1d2a;--muted:#5d6172;--line:#e2dccf;--accent:#2b3a8c;--accent-soft:#e8ebfa;
+--warm:#b4532a;--warm-soft:#fbeee6;--green:#1f7a5c;--green-soft:#e3f3ec;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#12131b;--card:#1a1c27;--ink:#ecebe6;--muted:#a2a6b8;--line:#2c2f3f;--accent:#9aa8ff;
+--accent-soft:#232848;--warm:#f0a078;--warm-soft:#3a251c;--green:#6fd0ab;--green-soft:#17332a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.16rem;line-height:1.72;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--warm);z-index:20}
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:.9rem}
+.bar .in{max-width:72rem;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;gap:1rem;height:3.4rem}
+.bar .brand{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.bar .where{color:var(--muted);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar a.nav{color:var(--muted);text-decoration:none;white-space:nowrap}.bar a.nav:hover{color:var(--accent)}
+.page{max-width:72rem;margin:0 auto;padding:0 1.25rem;display:grid;grid-template-columns:15rem minmax(0,46rem);gap:3.5rem;justify-content:center}
+@media (max-width:1000px){.page{grid-template-columns:minmax(0,46rem);gap:0}.side{display:none}}
+.side{position:sticky;top:4.4rem;align-self:start;max-height:calc(100vh - 5rem);overflow:auto;padding:2.5rem 0 2rem;font-family:var(--sans);font-size:.86rem;line-height:1.4}
+.side b{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--warm);margin-bottom:.7rem}
+.side a{display:block;color:var(--muted);text-decoration:none;padding:.28rem 0 .28rem .7rem;border-left:2px solid var(--line)}
+.side a.l3{padding-left:1.5rem;font-size:.82rem}
+.side a:hover,.side a.on{color:var(--accent);border-left-color:var(--accent)}
+header.ch{padding:3.5rem 0 1rem}
+.eyebrow{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);font-weight:600;display:block;margin-bottom:.6rem}
+h1{font-size:clamp(2.3rem,6vw,3.5rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 .8rem;font-weight:600}
+.deck{font-size:1.32rem;line-height:1.5;color:var(--muted);font-style:italic;margin:0 0 1.5rem}
+.meta{font-family:var(--sans);font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.7rem 0}
+h2{font-size:1.9rem;line-height:1.2;margin:3.6rem 0 .9rem;font-weight:600;letter-spacing:-.01em;padding-top:1.4rem;border-top:2px solid var(--ink)}
+h2 .n,h3 .n{font-family:var(--sans);color:var(--warm);font-size:.62em;font-weight:700;letter-spacing:.04em;margin-right:.6rem;vertical-align:.12em}
+h3{font-size:1.4rem;line-height:1.25;margin:2.6rem 0 .6rem;font-weight:600}
+h4{font-family:var(--sans);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .5rem;font-weight:700}
+p{margin:0 0 1.15rem}
+article>p:first-of-type::first-letter{font-size:3.6em;float:left;line-height:.85;padding:.08em .1em 0 0;font-weight:600;color:var(--accent)}
+sup.c{font-family:var(--sans);font-size:.62em;line-height:0}sup.c a{text-decoration:none;padding:0 .1em}
+.box{border-radius:.6rem;padding:1.15rem 1.3rem;margin:1.8rem 0;font-size:1.05rem;line-height:1.62;border:1px solid var(--line);background:var(--card)}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.plain{border-left:4px solid var(--green)}.box.plain h4{color:var(--green)}
+.box.math{border-left:4px solid var(--warm);background:var(--warm-soft);border-color:transparent;border-left-color:var(--warm)}.box.math h4{color:var(--warm)}
+.box.note{border-left:4px solid var(--accent);background:var(--accent-soft);border-color:transparent;border-left-color:var(--accent)}.box.note h4{color:var(--accent)}
+.box.q{background:none;border:0;border-left:4px solid var(--ink);border-radius:0;font-size:1.3rem;font-style:italic;padding:.3rem 0 .3rem 1.3rem}
+.eq{font-family:var(--mono);font-size:1rem;display:block;margin:.7rem 0;padding:.6rem .8rem;background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:.4rem;overflow-x:auto;white-space:nowrap}
+figure{margin:2.2rem 0;background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.1rem 1.1rem .9rem}
+figure svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+figcaption{font-family:var(--sans);font-size:.84rem;color:var(--muted);margin-top:.7rem;line-height:1.5}
+figcaption b{color:var(--ink)}
+.tw{overflow-x:auto;margin:2rem 0}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.92rem;line-height:1.45}
+caption{caption-side:top;text-align:left;font-size:.84rem;color:var(--muted);padding-bottom:.6rem}caption b{color:var(--ink)}
+th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--warm-soft)}
+.tl{list-style:none;margin:2rem 0;padding:0 0 0 1.2rem;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 1.15rem 1.2rem;font-size:1.02rem;line-height:1.5}
+.tl li::before{content:"";position:absolute;left:-1.62rem;top:.45rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.tl li.k::before{background:var(--warm);border-color:var(--warm)}
+.tl time{font-family:var(--sans);font-weight:700;font-size:.9rem;color:var(--accent);display:block}
+.flow{list-style:none;margin:2rem 0;padding:0;display:grid;gap:.5rem;font-family:var(--sans)}
+.flow li{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.75rem 1rem;display:grid;grid-template-columns:5.2rem 1fr;gap:.2rem 1rem;position:relative;font-size:.95rem;line-height:1.45}
+.flow li:not(:last-child)::after{content:"↓";position:absolute;left:2.2rem;bottom:-.95rem;color:var(--muted);z-index:1;font-size:.9rem}
+.flow .p{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:.15rem}
+.flow strong{font-family:var(--serif);font-size:1.08rem}
+.flow span.d{grid-column:2;color:var(--muted)}
+.flow .now{background:var(--warm-soft);border-color:var(--warm)}.flow .key{background:var(--accent-soft);border-color:var(--accent)}
+.brief{background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.4rem 1.5rem;margin:2rem 0}
+.brief ul{margin:0;padding-left:1.2rem}.brief li{margin-bottom:.55rem}
+.refs{font-family:var(--sans);font-size:.86rem;line-height:1.5;padding-left:1.6rem;color:var(--muted)}.refs li{margin-bottom:.5rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:3rem 0 0;font-family:var(--sans)}
+.pager a,.pager span{display:block;border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.1rem;text-decoration:none;color:var(--ink);background:var(--card)}
+.pager a:hover{border-color:var(--accent)}.pager small{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.pager .nx{text-align:right}.pager span{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:3.5rem;padding:2rem 0 3.5rem;font-family:var(--sans);font-size:.86rem;color:var(--muted);line-height:1.6}
+footer .in{max-width:46rem;margin:0 auto;padding:0 1.25rem}footer p{margin:.35rem 0}footer strong{color:var(--ink)}
+@media (max-width:600px){body{font-size:1.08rem}.flow li{grid-template-columns:1fr}.flow span.d{grid-column:1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar,.side,#prog,.pager{display:none}.page{display:block}}
+</style>
+<meta name="robots" content="index, follow, noarchive, noimageindex">
+<meta name="googlebot" content="noarchive">
+<style id="protect-css">
+html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,svg,a{-webkit-user-drag:none;user-drag:none}
+#protect-wm{position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Georgia,serif' font-size='17' fill='%23808080'>© 2026 Mainaksh NP Singh · do not copy</text></svg>");background-repeat:repeat}
+@media print{html body>*{display:none!important}html body::before{content:"Copyright © 2026 Mainaksh NP Singh. All rights reserved. Copying, saving and printing of this book are not permitted.";display:block!important;padding:3cm 2cm;font:16pt Georgia,serif;color:#000}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="bar"><div class="in">
+  <a class="brand" href="index.html">The Quantum Processor</a>
+  <span class="where">Chapter 3</span>
+  <a class="nav" href="index.html#contents">Contents</a>
+</div></div>
+<div class="page">
+<nav class="side" aria-label="Sections of this chapter">
+<b>In this chapter</b>
+<a class="l2" href="#s3-1">3.1 From bit to qubit: Dirac notation</a>
+<a class="l3" href="#s3-1-1">3.1.1 Two levels are enough</a>
+<a class="l3" href="#s3-1-2">3.1.2 A short course in complex numbers</a>
+<a class="l3" href="#s3-1-3">3.1.3 Kets and the state of one qubit</a>
+<a class="l3" href="#s3-1-4">3.1.4 Other bases, and a worked example</a>
+<a class="l2" href="#s3-2">3.2 The Bloch sphere</a>
+<a class="l3" href="#s3-2-1">3.2.1 Reading measurements off the sphere</a>
+<a class="l3" href="#s3-2-2">3.2.2 Motion on the sphere</a>
+<a class="l3" href="#s3-2-3">3.2.3 A bit, a random bit and a qubit</a>
+<a class="l2" href="#s3-3">3.3 Many qubits: tensor products and the exponential state space</a>
+<a class="l3" href="#s3-3-1">3.3.1 Two qubits</a>
+<a class="l3" href="#s3-3-2">3.3.2 Measuring one qubit of several</a>
+<a class="l3" href="#s3-3-3">3.3.3 The general case: n qubits</a>
+<a class="l2" href="#s3-4">3.4 Pure and mixed states: the density matrix</a>
+<a class="l3" href="#s3-4-1">3.4.1 Superposition against mixture</a>
+<a class="l3" href="#s3-4-2">3.4.2 The Bloch ball</a>
+<a class="l3" href="#s3-4-3">3.4.3 Half of an entangled pair</a>
+<a class="l3" href="#s3-4-4">3.4.4 Decoherence, seen in the ball</a>
+<a class="l2" href="#s3-5">3.5 How much information a qubit holds: Holevo's bound</a>
+<a class="l3" href="#s3-5-1">3.5.1 Two things that seem to break the rule and do not</a>
+<a class="l3" href="#s3-5-2">3.5.2 Learning a state takes many copies</a>
+<a class="l3" href="#s3-5-3">3.5.3 A space to compute in</a>
+<a class="l2" href="#refs">Sources for this chapter</a>
+</nav>
+<main>
+<header class="ch">
+  <span class="eyebrow">Part I: Why a quantum computer · Chapter 3</span>
+  <h1>The qubit</h1>
+  <p class="deck">One unit of quantum information: how to write it down, how to draw it, what happens when many are combined, and how little of what it contains can ever be read.</p>
+  <div class="meta"><span>About 47 minutes to read</span><span>8,028 words</span><span>Edition of November 2026</span></div>
+</header>
+<article>
+
+<p>The word is younger than the idea. Through the 1980s, physicists who wrote about quantum computers spoke of "two-state quantum systems" or "quantum bits", and each time had to explain what they meant. The single word <em>qubit</em> first appeared in print in 1995, in a paper by the American physicist Benjamin Schumacher, who says it was coined half as a joke in a conversation with his colleague William Wootters.<sup class="c"><a href="#r1">1</a></sup> It stuck at once, because it named something that deserved a name: the smallest possible piece of quantum information.</p>
+
+<p>The last chapter gave us the rules in words and pictures. A machine cannot be designed with words and pictures. An engineer laying out a quantum processor has to be able to say exactly what state each of its parts is in, exactly what a given operation will do to that state, and exactly what a measurement will then report. For that we need a notation and a way of calculating.</p>
+
+<p>The plan of this chapter is to take the simplest quantum system there is, one with just two possible outcomes, and learn it thoroughly. We will write it down, draw it, combine it with others of its kind, see what happens to it when it is damaged, and finally ask how much it can actually hold. The answer to that last question is not what most people expect, and it shapes everything about how quantum computers are used.</p>
+
+<div class="box q">The question of this chapter: what exactly is a qubit, how do we describe it, and how much information does it really contain?</div>
+
+<h2 id="s3-1"><span class="n">3.1</span>From bit to qubit: Dirac notation</h2>
+
+<h3 id="s3-1-1"><span class="n">3.1.1</span>Two levels are enough</h3>
+
+<p>A bit, we said in Chapter 1, is anything with two distinguishable states. A <strong>qubit</strong> is any quantum system with two distinguishable states, and so, by the rules of Chapter 2, with a whole range of superpositions of those two states as well.</p>
+
+<p>Like the bit, the qubit is an abstraction that does not care what it is made of. The spin of an electron, up or down, is a qubit. So is the polarization of a photon. So is an atom that can sit in either of two chosen energy levels. Part II of this book is about the different physical objects that engineers have pressed into service, and they differ in almost every practical respect. Mathematically they are identical, and everything in this chapter applies to all of them.</p>
+
+<div class="tw"><table>
+<caption><b>Table 3.1.</b> Some physical systems used as qubits. The labels 0 and 1 are a convention chosen by the builder.</caption>
+<thead><tr><th>Physical system</th><th>State called 0</th><th>State called 1</th><th>Treated in</th></tr></thead><tbody>
+<tr><td>Superconducting circuit</td><td>Lowest energy level of the circuit</td><td>Next energy level up</td><td>Chapter 6</td></tr>
+<tr><td>Trapped ion</td><td>One internal energy level of the ion</td><td>Another, chosen for its stability</td><td>Chapter 7</td></tr>
+<tr><td>Neutral atom</td><td>One internal energy level of the atom</td><td>Another, chosen for its stability</td><td>Chapter 8</td></tr>
+<tr><td>Photon, by polarization</td><td>Horizontal polarization</td><td>Vertical polarization</td><td>Chapter 9</td></tr>
+<tr><td>Photon, by path</td><td>Photon in the upper path</td><td>Photon in the lower path</td><td>Chapter 9</td></tr>
+<tr><td>Electron spin in silicon</td><td>Spin down</td><td>Spin up</td><td>Chapter 10</td></tr></tbody></table></div>
+
+<p>One caution belongs here. Real atoms and circuits have many energy levels, not two. A qubit is made by choosing two of them and arranging never to use the rest. When the system strays into a third level by accident, engineers call it <em>leakage</em>, and it is one of the errors that later chapters must deal with.</p>
+
+<h3 id="s3-1-2"><span class="n">3.1.2</span>A short course in complex numbers</h3>
+
+<p>Chapter 2 described an amplitude as an arrow, with a length and a direction, like the hand of a clock. The mathematical object that behaves this way is the <strong>complex number</strong>. Nothing about complex numbers is difficult, but they are unfamiliar to many readers, so here is everything about them that this book will use.</p>
+
+<p>Ordinary numbers lie along a line. A complex number lies in a plane. It has two parts, written <em>a</em> + <em>b</em>i, where <em>a</em> says how far along the horizontal axis it lies and <em>b</em> how far up the vertical axis. The symbol i marks the vertical direction and obeys one special rule: i × i = −1. That rule is all that is needed to add and multiply such numbers consistently.</p>
+
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="A complex number drawn as an arrow in a plane. The horizontal axis is the real part and the vertical axis the imaginary part. The arrow has a length r and makes an angle theta with the horizontal axis."><defs><marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--warm)"/></marker><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--green)"/></marker></defs><circle cx="170" cy="150" r="110" fill="none" stroke="var(--line)" stroke-dasharray="3 4"/><line x1="40" y1="150" x2="304" y2="150" stroke="var(--muted)" marker-end="url(#am)"/><line x1="170" y1="280" x2="170" y2="16" stroke="var(--muted)" marker-end="url(#am)"/><text x="308.0" y="154.0" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="400" >real part</text><text x="170.0" y="10.0" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400" >imaginary part</text><line x1="237.4" y1="93.4" x2="237.4" y2="150" stroke="var(--accent)" stroke-dasharray="4 4"/><line x1="237.4" y1="93.4" x2="170" y2="93.4" stroke="var(--accent)" stroke-dasharray="4 4"/><polyline points="204.0,150.0 203.9,148.0 203.8,146.1 203.5,144.1 203.1,142.2 202.6,140.2 201.9,138.4 201.2,136.5 200.4,134.7 199.4,133.0 198.4,131.3 197.3,129.7 196.0,128.1" fill="none" stroke="var(--green)" stroke-width="2"/><text x="214.0" y="138.0" font-size="15" fill="var(--green)" text-anchor="start" font-weight="700" >θ</text><line x1="170" y1="150" x2="237.4" y2="93.4" stroke="var(--warm)" stroke-width="3" marker-end="url(#aw)"/><text x="191.7" y="111.7" font-size="15" fill="var(--warm)" text-anchor="middle" font-weight="700" >r</text><text x="237.4" y="168.0" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" >a</text><text x="160.0" y="98.4" font-size="14" fill="var(--accent)" text-anchor="end" font-weight="700" >b</text><text x="284.0" y="168.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >1</text><text x="162.0" y="36.0" font-size="12" fill="var(--muted)" text-anchor="end" font-weight="400" >i</text><text x="400.0" y="62.0" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="600" >One number, two descriptions</text><text x="400.0" y="102.0" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600" >By its parts:</text><text x="400.0" y="120.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >z = a + bi</text><text x="400.0" y="142.0" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600" >By its arrow:</text><text x="400.0" y="160.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >z = r (cos θ + i sin θ) = r e^(iθ)</text><text x="400.0" y="182.0" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600" >Length (size):</text><text x="400.0" y="200.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >r = √(a² + b²)</text><text x="400.0" y="222.0" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600" >Squared size:</text><text x="400.0" y="240.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >|z|² = a² + b², always a plain positive number</text><text x="400.0" y="262.0" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600" >Angle (phase):</text><text x="400.0" y="280.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >θ, measured anticlockwise</text></svg><figcaption><b>Figure 3.1.</b> A complex number is an arrow in a plane. It can be given by its horizontal and vertical parts, or by its length and its angle. The angle is called the <strong>phase</strong>. Multiplying two complex numbers multiplies their lengths and adds their angles.</figcaption></figure>
+
+<p>Three facts are worth holding on to. The <em>size</em> of a complex number is the length of its arrow. Its <em>squared size</em> is always an ordinary positive number, which is why the Born rule can turn amplitudes into probabilities. And multiplying by a complex number of size 1 does nothing but rotate an arrow, without changing its length. Such a rotation is called a <strong>phase shift</strong>, and is what the glass plate did to the photon in the interferometer of Chapter 2.</p>
+
+<div class="box plain"><h4>In plain words</h4>
+<p>Do not be put off by the word "imaginary". Complex numbers are simply the right bookkeeping for things that have both a size and an angle. Engineers use them every day to describe alternating currents and radio waves, for exactly the same reason that physicists use them for amplitudes: both are things that oscillate and can be in or out of step.</p></div>
+
+<h3 id="s3-1-3"><span class="n">3.1.3</span>Kets and the state of one qubit</h3>
+
+<p>In 1939 the English physicist Paul Dirac introduced a notation for quantum states that has been used ever since.<sup class="c"><a href="#r2">2</a></sup> A state is written inside a symbol called a <strong>ket</strong>, which looks like this: |ψ⟩. The label inside is only a name. The two basic states of a qubit are written |0⟩ and |1⟩ and are called the <strong>computational basis</strong> states.</p>
+
+<p>The general state of a qubit is then written</p>
+
+<div class="box math" style="text-align:center"><span class="eq" style="font-size:1.25rem;background:none;text-align:center">|ψ⟩ = α|0⟩ + β|1⟩</span></div>
+
+<p>Read it aloud as: "the state psi has amplitude alpha for the outcome 0 and amplitude beta for the outcome 1". Here α and β are complex numbers. The Born rule says that a measurement gives 0 with probability equal to the squared size of α, and 1 with probability equal to the squared size of β. Since one or other must happen, the two squared sizes must add up to one. That requirement is called <strong>normalization</strong>.</p>
+
+<p>That short line is the whole description of a qubit. An ordinary bit is the special case in which one of the two amplitudes is 1 and the other 0.</p>
+
+<div class="box math"><h4>The mathematics: kets as vectors</h4>
+<p>A ket is a column of amplitudes, one for each basic outcome:</p>
+<span class="eq">|0⟩ = (1, 0)ᵀ,&nbsp;&nbsp; |1⟩ = (0, 1)ᵀ,&nbsp;&nbsp; |ψ⟩ = α|0⟩ + β|1⟩ = (α, β)ᵀ</span>
+<p>To each ket corresponds a <em>bra</em>, ⟨ψ| = (α*, β*), a row in which every amplitude is replaced by its complex conjugate (the same arrow reflected in the horizontal axis). A bra placed against a ket gives a single complex number, the <em>inner product</em>:</p>
+<span class="eq">⟨φ|ψ⟩ = γ*α + δ*β&nbsp;&nbsp; for |φ⟩ = γ|0⟩ + δ|1⟩</span>
+<p>Normalization is the statement ⟨ψ|ψ⟩ = |α|² + |β|² = 1. Two states are <em>orthogonal</em>, meaning perfectly distinguishable, when ⟨φ|ψ⟩ = 0. The general form of the Born rule is: if the system is in state |ψ⟩ and a measurement asks "are you in state |φ⟩?", the probability of yes is |⟨φ|ψ⟩|².</p></div>
+
+<div class="tw"><table>
+<caption><b>Table 3.2.</b> Dirac notation at a glance.</caption>
+<thead><tr><th>Symbol</th><th>Name</th><th>What it is</th><th>What it is for</th></tr></thead><tbody>
+<tr><td>|ψ⟩</td><td>ket</td><td>A column of amplitudes</td><td>Describing a state</td></tr>
+<tr><td>⟨φ|</td><td>bra</td><td>A row of conjugated amplitudes</td><td>Asking a question of a state</td></tr>
+<tr><td>⟨φ|ψ⟩</td><td>bracket, or inner product</td><td>A single complex number</td><td>The amplitude for finding |φ⟩ when the state is |ψ⟩</td></tr>
+<tr><td>|φ⟩⟨ψ|</td><td>outer product</td><td>A matrix</td><td>Building operations and density matrices</td></tr>
+<tr><td>|ψ⟩|φ⟩ or |ψφ⟩</td><td>tensor product</td><td>A longer column of amplitudes</td><td>Describing two systems together</td></tr></tbody></table></div>
+
+<h3 id="s3-1-4"><span class="n">3.1.4</span>Other bases, and a worked example</h3>
+
+<p>The states |0⟩ and |1⟩ are not the only pair we can measure against. In Chapter 2 the silver atoms could be sorted by a vertical magnet or by a horizontal one. Each choice of measurement has its own pair of definite outcomes, and each such pair is called a <strong>basis</strong>. Three bases are used so often that their states have standard names.</p>
+
+<div class="tw"><table>
+<caption><b>Table 3.3.</b> The six standard states of a qubit, in three bases. The basis names Z, X and Y will be explained by the picture in the next section.</caption>
+<thead><tr><th>Basis</th><th>State</th><th>Written in terms of |0⟩ and |1⟩</th><th>Chance of reading 0</th></tr></thead><tbody>
+<tr><td rowspan="2"><b>Z</b> (computational)</td><td>|0⟩</td><td>|0⟩</td><td>100%</td></tr>
+<tr><td>|1⟩</td><td>|1⟩</td><td>0%</td></tr>
+<tr><td rowspan="2"><b>X</b></td><td>|+⟩</td><td>(|0⟩ + |1⟩)/√2</td><td>50%</td></tr>
+<tr><td>|−⟩</td><td>(|0⟩ − |1⟩)/√2</td><td>50%</td></tr>
+<tr><td rowspan="2"><b>Y</b></td><td>|+i⟩</td><td>(|0⟩ + i|1⟩)/√2</td><td>50%</td></tr>
+<tr><td>|−i⟩</td><td>(|0⟩ − i|1⟩)/√2</td><td>50%</td></tr></tbody></table></div>
+
+<p>Look at the last four rows. All four states give 0 or 1 with even chances, so a measurement in the computational basis cannot tell them apart. They differ only in the <em>relative phase</em> between the two amplitudes: the angle between the arrow for 0 and the arrow for 1. Yet they are quite different states. |+⟩ and |−⟩ can be told apart with certainty by a measurement in the X basis, and are as distinct from each other as 0 is from 1.</p>
+
+<p>A worked example shows how the pieces fit. Take the state</p>
+
+<div class="box math"><h4>Worked example</h4>
+<span class="eq">|ψ⟩ = 0.6|0⟩ + 0.8i|1⟩</span>
+<p><b>Is it normalized?</b> The squared sizes are 0.6² = 0.36 and 0.8² = 0.64. They add to 1, so yes.</p>
+<p><b>Measured in the Z basis:</b> 0 with probability 36%, 1 with probability 64%.</p>
+<p><b>Measured in the X basis:</b> the amplitude for |+⟩ is ⟨+|ψ⟩ = (0.6 + 0.8i)/√2, whose squared size is (0.36 + 0.64)/2 = 0.5. So |+⟩ and |−⟩ each occur half the time.</p>
+<p><b>Measured in the Y basis:</b> the amplitude for |+i⟩ is ⟨+i|ψ⟩ = (0.6 + (−i)(0.8i))/√2 = (0.6 + 0.8)/√2, whose squared size is 1.96/2 = 0.98. So |+i⟩ occurs 98% of the time.</p>
+<p>The same state is fairly undecided in one basis, completely undecided in a second, and almost certain in a third. The factor i in front of the second amplitude, which made no difference to the Z measurement, decided the other two.</p></div>
+
+<p>One last point of bookkeeping. If both amplitudes of a state are multiplied by the same phase factor, turning both arrows through the same angle, no measurement of any kind can detect the change. Such an overall factor is called a <strong>global phase</strong> and has no physical meaning. Only the relative phase between amplitudes matters. So the description of a qubit has less in it than first appears. Two complex numbers are four ordinary numbers. Normalization removes one and the global phase removes another. Two remain.</p>
+
+<p>Two numbers can be drawn as a point on a surface. That observation leads to the most useful picture in the subject.</p>
+
+<h2 id="s3-2"><span class="n">3.2</span>The Bloch sphere</h2>
+
+<p>Every possible state of a single qubit corresponds to exactly one point on the surface of a sphere, and every point on the sphere to exactly one state. The picture is called the <strong>Bloch sphere</strong>, after the Swiss-American physicist Felix Bloch, who used it in 1946 to describe atomic nuclei in a magnetic field.<sup class="c"><a href="#r3">3</a></sup> In 1957 Richard Feynman and two colleagues showed that it applies to any two-level quantum system whatever.<sup class="c"><a href="#r4">4</a></sup></p>
+
+<figure><svg viewBox="0 0 680 400" role="img" aria-label="The Bloch sphere. The north pole is the state zero, the south pole the state one. Four more labelled states sit on the equator. An arrow from the centre to a point on the surface represents a general qubit state, located by a polar angle theta measured from the north pole and an angle phi around the equator."><defs><marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--warm)"/></marker><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--green)"/></marker></defs><circle cx="215" cy="200" r="140" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" opacity=".55"/><polyline points="167.1,234.0 174.1,234.7 181.1,235.2 188.3,235.6 195.5,235.9 202.8,236.1 210.1,236.2 217.4,236.2 224.8,236.1 232.1,236.0 239.3,235.7 246.5,235.3 253.6,234.8 260.6,234.3 267.4,233.6 274.2,232.8 280.7,232.0 287.1,231.1 293.3,230.0 299.3,228.9 305.0,227.8 310.5,226.5 315.7,225.2 320.7,223.8 325.3,222.3 329.7,220.8 333.7,219.2 337.4,217.6 340.8,215.9 343.9,214.2 346.6,212.4 348.9,210.6 350.8,208.8 352.4,206.9 353.6,205.0 354.5,203.2 354.9,201.3 355.0,199.4" fill="none" stroke="var(--accent)" stroke-width="1.1" opacity="1.0"/><polyline points="355.0,199.4 354.7,197.5 354.0,195.6 352.9,193.7 351.4,191.8 349.6,190.0 347.4,188.2 344.8,186.4 341.9,184.7 338.6,183.0 335.0,181.3 331.1,179.7 326.8,178.2 322.2,176.7 317.4,175.3 312.3,173.9 306.8,172.7 301.2,171.4 295.3,170.3 289.2,169.3 282.9,168.3 276.4,167.4 269.7,166.6 262.9,166.0 255.9,165.3 248.9,164.8 241.7,164.4 234.5,164.1 227.2,163.9 219.9,163.8 212.6,163.8 205.2,163.9 197.9,164.0 190.7,164.3 183.5,164.7 176.4,165.2 169.4,165.7 162.6,166.4 155.8,167.2 149.3,168.0 142.9,168.9 136.7,170.0 130.7,171.1 125.0,172.2 119.5,173.5 114.3,174.8 109.3,176.2 104.7,177.7 100.3,179.2 96.3,180.8 92.6,182.4 89.2,184.1 86.1,185.8 83.4,187.6 81.1,189.4 79.2,191.2 77.6,193.1 76.4,195.0 75.5,196.8 75.1,198.7 75.0,200.6" fill="none" stroke="var(--accent)" stroke-width="1.1" stroke-dasharray="3 4" opacity="0.7"/><polyline points="75.0,200.6 75.3,202.5 76.0,204.4 77.1,206.3 78.6,208.2 80.4,210.0 82.6,211.8 85.2,213.6 88.1,215.3 91.4,217.0 95.0,218.7 98.9,220.3 103.2,221.8 107.8,223.3 112.6,224.7 117.7,226.1 123.2,227.3 128.8,228.6 134.7,229.7 140.8,230.7 147.1,231.7 153.6,232.6 160.3,233.4 167.1,234.0" fill="none" stroke="var(--accent)" stroke-width="1.1" opacity="1.0"/><line x1="215.0" y1="359.6" x2="215.0" y2="40.4" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 4"/><line x1="274.9" y1="157.4" x2="155.1" y2="242.6" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 4"/><line x1="54.5" y1="184.9" x2="375.5" y2="215.1" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 4"/><text x="215.0" y="32.4" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="Georgia,serif" font-style="italic">|0⟩</text><text x="215.0" y="377.6" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="Georgia,serif" font-style="italic">|1⟩</text><text x="147.1" y="256.6" font-size="15" fill="var(--ink)" text-anchor="end" font-weight="600" font-family="Georgia,serif" font-style="italic">|+⟩</text><text x="264.9" y="149.4" font-size="15" fill="var(--ink)" text-anchor="end" font-weight="600" font-family="Georgia,serif" font-style="italic">|−⟩</text><text x="383.5" y="220.1" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="600" font-family="Georgia,serif" font-style="italic">|+i⟩</text><text x="46.5" y="189.9" font-size="15" fill="var(--ink)" text-anchor="end" font-weight="600" font-family="Georgia,serif" font-style="italic">|−i⟩</text><circle cx="215.0" cy="64.8" r="3.2" fill="var(--accent)"/><circle cx="215.0" cy="335.2" r="3.2" fill="var(--accent)"/><circle cx="167.1" cy="234.0" r="3.2" fill="var(--accent)"/><circle cx="262.9" cy="166.0" r="3.2" fill="var(--accent)"/><circle cx="346.6" cy="212.4" r="3.2" fill="var(--accent)"/><circle cx="83.4" cy="187.6" r="3.2" fill="var(--accent)"/><line x1="215" y1="200" x2="296.1" y2="214.7" stroke="var(--warm)" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="296.1" y1="119.1" x2="296.1" y2="214.7" stroke="var(--warm)" stroke-width="1.2" stroke-dasharray="4 4"/><polyline points="215.0,154.0 216.5,154.3 218.1,154.7 219.6,155.2 221.1,155.7 222.6,156.3 224.1,156.9 225.6,157.7 227.0,158.5 228.5,159.3 229.9,160.2 231.3,161.2 232.7,162.2 234.1,163.3 235.4,164.5 236.7,165.7 237.9,167.0 239.1,168.3 240.3,169.6 241.5,171.0 242.6,172.5" fill="none" stroke="var(--green)" stroke-width="2" opacity="1.0"/><polyline points="194.9,214.3 198.5,214.6 202.3,214.9 206.1,215.0 209.9,215.2 213.7,215.2 217.6,215.2 221.4,215.1 225.2,215.0 229.0,214.8 232.7,214.5 236.3,214.2 239.8,213.8 243.3,213.3 246.6,212.8 249.8,212.3 252.8,211.7 255.7,211.0 258.4,210.3 260.9,209.5 263.2,208.7" fill="none" stroke="var(--green)" stroke-width="2" opacity="1.0"/><line x1="215" y1="200" x2="296.1" y2="119.1" stroke="var(--warm)" stroke-width="3" marker-end="url(#aw)"/><text x="306.1" y="113.1" font-size="17" fill="var(--warm)" text-anchor="start" font-weight="700" font-family="Georgia,serif" font-style="italic">|ψ⟩</text><text x="241.9" y="147.4" font-size="15" fill="var(--green)" text-anchor="start" font-weight="700" >θ</text><text x="238.6" y="233.4" font-size="15" fill="var(--green)" text-anchor="middle" font-weight="700" >φ</text><text x="420.0" y="60.0" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="600" >Reading the sphere</text><text x="420.0" y="92.0" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600" >North pole</text><text x="420.0" y="110.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >the state 0, with certainty</text><text x="420.0" y="138.0" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600" >South pole</text><text x="420.0" y="156.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >the state 1, with certainty</text><text x="420.0" y="184.0" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600" >Equator</text><text x="420.0" y="202.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >0 and 1 equally likely</text><text x="420.0" y="230.0" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600" >Angle θ, down from the pole</text><text x="420.0" y="248.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >sets the odds of 0 against 1</text><text x="420.0" y="276.0" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600" >Angle φ, around the axis</text><text x="420.0" y="294.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >sets the relative phase</text><text x="420.0" y="322.0" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600" >Opposite points</text><text x="420.0" y="340.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >perfectly distinguishable states</text></svg><figcaption><b>Figure 3.2.</b> The Bloch sphere. The state of a qubit is an arrow from the centre to a point on the surface. The six standard states of Table 3.3 sit at the ends of three axes, which are named Z (vertical), X (toward the viewer) and Y (to the right).</figcaption></figure>
+
+<p>The two definite states |0⟩ and |1⟩ sit at the north and south poles. Every other point is a superposition. How far down from the north pole the point lies decides the odds between 0 and 1: near the top, 0 is likely; on the equator the chances are even; near the bottom, 1 is likely. How far round the sphere it lies decides the relative phase, which is invisible to a measurement of 0 against 1 but, as the worked example showed, decides the result of other measurements.</p>
+
+<div class="box math"><h4>The mathematics: coordinates on the sphere</h4>
+<p>Using up the freedom of global phase to make the first amplitude real, any qubit state can be written</p>
+<span class="eq">|ψ⟩ = cos(θ/2)|0⟩ + e<sup>iφ</sup> sin(θ/2)|1⟩,&nbsp;&nbsp; 0 ≤ θ ≤ π,&nbsp; 0 ≤ φ &lt; 2π</span>
+<p>The angles θ and φ are the usual polar and azimuthal angles of a point on a sphere of radius 1, whose coordinates are</p>
+<span class="eq">x = sin θ cos φ,&nbsp;&nbsp; y = sin θ sin φ,&nbsp;&nbsp; z = cos θ</span>
+<p>The arrow (x, y, z) is the <em>Bloch vector</em>. For the worked example above, cos(θ/2) = 0.6 and φ = 90°, giving (x, y, z) = (0, 0.96, −0.28): a point just below the equator, almost on the Y axis.</p></div>
+
+<h3 id="s3-2-1"><span class="n">3.2.1</span>Reading measurements off the sphere</h3>
+
+<p>The sphere turns the Born rule into geometry. To find the outcome probabilities for a measurement in the Z basis, look only at the height of the state above the equator.</p>
+
+<figure><svg viewBox="0 0 680 360" role="img" aria-label="A Bloch sphere marked with five horizontal circles of latitude. At the north pole a measurement gives zero 100 percent of the time; a quarter of the way down 75 percent; at the equator 50 percent; three quarters down 25 percent; at the south pole never."><circle cx="200" cy="180" r="130" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" opacity=".55"/><polyline points="155.5,211.6 162.0,212.2 168.6,212.6 175.2,213.0 181.9,213.3 188.7,213.5 195.5,213.6 202.3,213.6 209.1,213.6 215.8,213.4 222.6,213.1 229.2,212.8 235.8,212.3 242.3,211.8 248.7,211.2 254.9,210.5 261.0,209.7 267.0,208.8 272.7,207.9 278.2,206.9 283.6,205.8 288.7,204.6 293.5,203.4 298.1,202.1 302.4,200.7 306.5,199.3 310.2,197.8 313.7,196.3 316.8,194.7 319.7,193.1 322.2,191.5 324.3,189.8 326.1,188.1 327.6,186.4 328.7,184.7 329.5,182.9 329.9,181.2 330.0,179.4" fill="none" stroke="var(--accent)" stroke-width="1.1" opacity="1.0"/><polyline points="330.0,179.4 329.7,177.7 329.0,175.9 328.0,174.2 326.7,172.4 325.0,170.7 322.9,169.0 320.5,167.4 317.8,165.8 314.8,164.2 311.4,162.7 307.8,161.2 303.8,159.8 299.6,158.4 295.1,157.1 290.3,155.8 285.3,154.6 280.0,153.5 274.6,152.4 268.9,151.5 263.0,150.6 257.0,149.8 250.8,149.0 244.5,148.4 238.0,147.8 231.4,147.4 224.8,147.0 218.1,146.7 211.3,146.5 204.5,146.4 197.7,146.4 190.9,146.4 184.2,146.6 177.4,146.9 170.8,147.2 164.2,147.7 157.7,148.2 151.3,148.8 145.1,149.5 139.0,150.3 133.0,151.2 127.3,152.1 121.8,153.1 116.4,154.2 111.3,155.4 106.5,156.6 101.9,157.9 97.6,159.3 93.5,160.7 89.8,162.2 86.3,163.7 83.2,165.3 80.3,166.9 77.8,168.5 75.7,170.2 73.9,171.9 72.4,173.6 71.3,175.3 70.5,177.1 70.1,178.8 70.0,180.6" fill="none" stroke="var(--accent)" stroke-width="1.1" stroke-dasharray="3 4" opacity="0.7"/><polyline points="70.0,180.6 70.3,182.3 71.0,184.1 72.0,185.8 73.3,187.6 75.0,189.3 77.1,191.0 79.5,192.6 82.2,194.2 85.2,195.8 88.6,197.3 92.2,198.8 96.2,200.2 100.4,201.6 104.9,202.9 109.7,204.2 114.7,205.4 120.0,206.5 125.4,207.6 131.1,208.5 137.0,209.4 143.0,210.2 149.2,211.0 155.5,211.6" fill="none" stroke="var(--accent)" stroke-width="1.1" opacity="1.0"/><line x1="200.0" y1="328.2" x2="200.0" y2="31.8" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 4"/><line x1="255.6" y1="140.5" x2="144.4" y2="219.5" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 4"/><line x1="51.0" y1="166.0" x2="349.0" y2="194.0" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 4"/><circle cx="200.0" cy="54.4" r="3.5" fill="var(--warm)"/><line x1="206.0" y1="54.4" x2="388" y2="50.0" stroke="var(--line)"/><text x="396.0" y="55.0" font-size="15" fill="var(--warm)" text-anchor="start" font-weight="700" >100%</text><text x="450.0" y="55.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >reads 0   ·   0% reads 1</text><polyline points="161.5,144.6 167.1,145.1 172.8,145.5 178.5,145.8 184.3,146.1 190.2,146.2 196.1,146.3 202.0,146.3 207.9,146.3 213.7,146.1 219.5,145.9 225.3,145.6 231.0,145.2 236.7,144.8 242.2,144.2 247.6,143.6 252.9,142.9 258.0,142.2 263.0,141.4 267.8,140.5 272.4,139.5 276.8,138.5 281.0,137.5 285.0,136.3 288.7,135.2 292.2,133.9 295.5,132.7 298.5,131.3 301.2,130.0 303.6,128.6 305.8,127.2 307.7,125.7 309.2,124.3 310.5,122.8 311.5,121.3 312.2,119.8 312.5,118.2 312.6,116.7 312.3,115.2 311.7,113.7 310.9,112.2" fill="none" stroke="var(--warm)" stroke-width="1.6" opacity="1.0"/><polyline points="310.9,112.2 309.7,110.7 308.2,109.2 306.4,107.7 304.4,106.3 302.0,104.9 299.4,103.5 296.5,102.2 293.3,100.9 289.9,99.7 286.2,98.5 282.3,97.3 278.2,96.3 273.9,95.2 269.3,94.3 264.6,93.3 259.7,92.5 254.6,91.7 249.4,91.0 244.0,90.4 238.5,89.8 232.9,89.3 227.2,88.9 221.5,88.6 215.7,88.4 209.8,88.2 203.9,88.1 198.0,88.1 192.1,88.1 186.3,88.3 180.5,88.5 174.7,88.8 169.0,89.2 163.3,89.7 157.8,90.2 152.4,90.8 147.1,91.5 142.0,92.2 137.0,93.1 132.2,93.9 127.6,94.9 123.2,95.9 119.0,97.0 115.0,98.1 111.3,99.3 107.8,100.5 104.5,101.8 101.5,103.1 98.8,104.4 96.4,105.8 94.2,107.2 92.3,108.7 90.8,110.2 89.5,111.7 88.5,113.2" fill="none" stroke="var(--warm)" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.7"/><polyline points="88.5,113.2 87.8,114.7 87.5,116.2 87.4,117.7 87.7,119.2 88.3,120.8 89.1,122.3 90.3,123.8 91.8,125.2 93.6,126.7 95.6,128.1 98.0,129.5 100.6,130.9 103.5,132.2 106.7,133.5 110.1,134.8 113.8,135.9 117.7,137.1 121.8,138.2 126.1,139.2 130.7,140.2 135.4,141.1 140.3,141.9 145.4,142.7 150.6,143.4 156.0,144.0 161.5,144.6" fill="none" stroke="var(--warm)" stroke-width="1.6" opacity="1.0"/><circle cx="305.8" cy="127.2" r="3.5" fill="var(--warm)"/><line x1="311.8" y1="127.2" x2="388" y2="115.0" stroke="var(--line)"/><text x="396.0" y="120.0" font-size="15" fill="var(--warm)" text-anchor="start" font-weight="700" >75%</text><text x="450.0" y="120.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >reads 0   ·   25% reads 1</text><polyline points="155.5,211.6 162.0,212.2 168.6,212.6 175.2,213.0 181.9,213.3 188.7,213.5 195.5,213.6 202.3,213.6 209.1,213.6 215.8,213.4 222.6,213.1 229.2,212.8 235.8,212.3 242.3,211.8 248.7,211.2 254.9,210.5 261.0,209.7 267.0,208.8 272.7,207.9 278.2,206.9 283.6,205.8 288.7,204.6 293.5,203.4 298.1,202.1 302.4,200.7 306.5,199.3 310.2,197.8 313.7,196.3 316.8,194.7 319.7,193.1 322.2,191.5 324.3,189.8 326.1,188.1 327.6,186.4 328.7,184.7 329.5,182.9 329.9,181.2 330.0,179.4" fill="none" stroke="var(--warm)" stroke-width="1.6" opacity="1.0"/><polyline points="330.0,179.4 329.7,177.7 329.0,175.9 328.0,174.2 326.7,172.4 325.0,170.7 322.9,169.0 320.5,167.4 317.8,165.8 314.8,164.2 311.4,162.7 307.8,161.2 303.8,159.8 299.6,158.4 295.1,157.1 290.3,155.8 285.3,154.6 280.0,153.5 274.6,152.4 268.9,151.5 263.0,150.6 257.0,149.8 250.8,149.0 244.5,148.4 238.0,147.8 231.4,147.4 224.8,147.0 218.1,146.7 211.3,146.5 204.5,146.4 197.7,146.4 190.9,146.4 184.2,146.6 177.4,146.9 170.8,147.2 164.2,147.7 157.7,148.2 151.3,148.8 145.1,149.5 139.0,150.3 133.0,151.2 127.3,152.1 121.8,153.1 116.4,154.2 111.3,155.4 106.5,156.6 101.9,157.9 97.6,159.3 93.5,160.7 89.8,162.2 86.3,163.7 83.2,165.3 80.3,166.9 77.8,168.5 75.7,170.2 73.9,171.9 72.4,173.6 71.3,175.3 70.5,177.1 70.1,178.8 70.0,180.6" fill="none" stroke="var(--warm)" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.7"/><polyline points="70.0,180.6 70.3,182.3 71.0,184.1 72.0,185.8 73.3,187.6 75.0,189.3 77.1,191.0 79.5,192.6 82.2,194.2 85.2,195.8 88.6,197.3 92.2,198.8 96.2,200.2 100.4,201.6 104.9,202.9 109.7,204.2 114.7,205.4 120.0,206.5 125.4,207.6 131.1,208.5 137.0,209.4 143.0,210.2 149.2,211.0 155.5,211.6" fill="none" stroke="var(--warm)" stroke-width="1.6" opacity="1.0"/><circle cx="322.2" cy="191.5" r="3.5" fill="var(--warm)"/><line x1="328.2" y1="191.5" x2="388" y2="180.0" stroke="var(--line)"/><text x="396.0" y="185.0" font-size="15" fill="var(--warm)" text-anchor="start" font-weight="700" >50%</text><text x="450.0" y="185.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >reads 0   ·   50% reads 1</text><polyline points="161.5,270.2 167.1,270.7 172.8,271.1 178.5,271.4 184.3,271.6 190.2,271.8 196.1,271.9 202.0,271.9 207.9,271.9 213.7,271.7 219.5,271.5 225.3,271.2 231.0,270.8 236.7,270.3 242.2,269.8 247.6,269.2 252.9,268.5 258.0,267.8 263.0,266.9 267.8,266.1 272.4,265.1 276.8,264.1 281.0,263.0 285.0,261.9 288.7,260.7 292.2,259.5 295.5,258.2 298.5,256.9 301.2,255.6 303.6,254.2 305.8,252.8 307.7,251.3 309.2,249.8 310.5,248.3 311.5,246.8" fill="none" stroke="var(--warm)" stroke-width="1.6" opacity="1.0"/><polyline points="311.5,246.8 312.2,245.3 312.5,243.8 312.6,242.3 312.3,240.8 311.7,239.2 310.9,237.7 309.7,236.2 308.2,234.8 306.4,233.3 304.4,231.9 302.0,230.5 299.4,229.1 296.5,227.8 293.3,226.5 289.9,225.2 286.2,224.1 282.3,222.9 278.2,221.8 273.9,220.8 269.3,219.8 264.6,218.9 259.7,218.1 254.6,217.3 249.4,216.6 244.0,216.0 238.5,215.4 232.9,214.9 227.2,214.5 221.5,214.2 215.7,213.9 209.8,213.8 203.9,213.7 198.0,213.7 192.1,213.7 186.3,213.9 180.5,214.1 174.7,214.4 169.0,214.8 163.3,215.2 157.8,215.8 152.4,216.4 147.1,217.1 142.0,217.8 137.0,218.6 132.2,219.5 127.6,220.5 123.2,221.5 119.0,222.5 115.0,223.7 111.3,224.8 107.8,226.1 104.5,227.3 101.5,228.7 98.8,230.0 96.4,231.4 94.2,232.8 92.3,234.3 90.8,235.7 89.5,237.2 88.5,238.7 87.8,240.2 87.5,241.8 87.4,243.3 87.7,244.8 88.3,246.3 89.1,247.8" fill="none" stroke="var(--warm)" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.7"/><polyline points="89.1,247.8 90.3,249.3 91.8,250.8 93.6,252.3 95.6,253.7 98.0,255.1 100.6,256.5 103.5,257.8 106.7,259.1 110.1,260.3 113.8,261.5 117.7,262.7 121.8,263.7 126.1,264.8 130.7,265.7 135.4,266.7 140.3,267.5 145.4,268.3 150.6,269.0 156.0,269.6 161.5,270.2" fill="none" stroke="var(--warm)" stroke-width="1.6" opacity="1.0"/><circle cx="305.8" cy="252.8" r="3.5" fill="var(--warm)"/><line x1="311.8" y1="252.8" x2="388" y2="245.0" stroke="var(--line)"/><text x="396.0" y="250.0" font-size="15" fill="var(--warm)" text-anchor="start" font-weight="700" >25%</text><text x="450.0" y="250.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >reads 0   ·   75% reads 1</text><circle cx="200.0" cy="305.6" r="3.5" fill="var(--warm)"/><line x1="206.0" y1="305.6" x2="388" y2="310.0" stroke="var(--line)"/><text x="396.0" y="315.0" font-size="15" fill="var(--warm)" text-anchor="start" font-weight="700" >0%</text><text x="450.0" y="315.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >reads 0   ·   100% reads 1</text><text x="200.0" y="26.0" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="Georgia,serif" font-style="italic">|0⟩</text><text x="200.0" y="348.0" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="Georgia,serif" font-style="italic">|1⟩</text></svg><figcaption><b>Figure 3.3.</b> Circles of equal probability. Every state on the same horizontal circle gives the same odds in a measurement of 0 against 1. The states on a circle differ from one another only in phase.</figcaption></figure>
+
+<p>The same works for any measurement. Each basis corresponds to an axis through the sphere, with its two outcomes at the two ends. The probability of each outcome depends only on how far along that axis the state lies. A state at the end of the axis gives that outcome with certainty. A state on the "equator" belonging to that axis gives either outcome with even chances.</p>
+
+<div class="box math"><h4>The mathematics: the Born rule on the sphere</h4>
+<p>For a state with Bloch vector <b>r</b> and a measurement along the axis with unit vector <b>n</b>, the probabilities of the two outcomes are</p>
+<span class="eq">P(+n) = (1 + r·n)/2,&nbsp;&nbsp;&nbsp; P(−n) = (1 − r·n)/2</span>
+<p>Along Z this is P(0) = (1 + z)/2 = cos²(θ/2). For the worked example, P(+i) = (1 + 0.96)/2 = 0.98 and P(0) = (1 − 0.28)/2 = 0.36, as computed before.</p></div>
+
+<p>Two features of the picture surprise newcomers, and both are worth a moment.</p>
+
+<p>First, states that are perfectly distinguishable, such as |0⟩ and |1⟩, lie at <em>opposite</em> points of the sphere, 180 degrees apart. In the algebra, such states are described as being at right angles to one another. Both statements are true. The angles on the Bloch sphere are twice the angles between the kets, which is why the formula has θ/2 in it.</p>
+
+<p>Second, after a measurement the state is no longer where it was. The measurement rule of Chapter 2 says the state jumps to whichever end of the measurement axis was the result. A state on the equator, measured along Z, jumps to one pole or the other.</p>
+
+<h3 id="s3-2-2"><span class="n">3.2.2</span>Motion on the sphere</h3>
+
+<p>If measurement is a jump, everything else that happens to a qubit is a smooth motion. Left alone or acted on by a control signal, the qubit's arrow turns about some axis, carrying the state from one point of the sphere to another. This is the reversible evolution of Chapter 2 in visible form: a rotation can always be undone by rotating back.</p>
+
+<p>Chapter 4 will show that every operation on a single qubit, every <em>gate</em>, is a rotation of the Bloch sphere. To flip a bit is to turn the sphere half a revolution about a horizontal axis, carrying the north pole to the south. To create an even superposition from |0⟩ is to turn it a quarter of a revolution, carrying the pole to the equator.</p>
+
+<p>There is one motion that a physical qubit performs without being asked. If its two states differ in energy, as they do in almost every kind of hardware, then its relative phase advances steadily, and the arrow circles the vertical axis at a rate set by the energy difference. For the superconducting qubits of Chapter 6 that rate is typically around five billion revolutions per second. Engineers deal with it by describing the qubit from a viewpoint that rotates along with it, much as we describe events on Earth without mentioning that the ground is spinning.</p>
+
+<h3 id="s3-2-3"><span class="n">3.2.3</span>A bit, a random bit and a qubit</h3>
+
+<p>It is now possible to say exactly how a qubit differs from the two things it is most often confused with.</p>
+
+<figure><svg viewBox="0 0 680 250" role="img" aria-label="Four pictures side by side. A bit is two separate points. A probabilistic bit is any point on the straight line joining them. A qubit in a pure state is any point on the surface of a sphere whose poles are those two points. A qubit in a mixed state is any point inside the sphere."><text x="90.0" y="24.0" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600" >An ordinary bit</text><text x="90.0" y="42.0" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400" >2 possible states</text><circle cx="90" cy="58" r="5" fill="var(--accent)"/><circle cx="90" cy="182" r="5" fill="var(--accent)"/><text x="100.0" y="54.0" font-size="13" fill="var(--accent)" text-anchor="start" font-weight="700" >0</text><text x="100.0" y="196.0" font-size="13" fill="var(--accent)" text-anchor="start" font-weight="700" >1</text><text x="255.0" y="24.0" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600" >A random bit</text><text x="255.0" y="42.0" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400" >a line of states</text><line x1="255" y1="58" x2="255" y2="182" stroke="var(--warm)" stroke-width="3"/><circle cx="255" cy="102" r="4.5" fill="var(--warm)" stroke="var(--card)" stroke-width="1.5"/><circle cx="255" cy="58" r="5" fill="var(--accent)"/><circle cx="255" cy="182" r="5" fill="var(--accent)"/><text x="265.0" y="54.0" font-size="13" fill="var(--accent)" text-anchor="start" font-weight="700" >0</text><text x="265.0" y="196.0" font-size="13" fill="var(--accent)" text-anchor="start" font-weight="700" >1</text><text x="420.0" y="24.0" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600" >A qubit</text><text x="420.0" y="42.0" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400" >a sphere of states</text><circle cx="420" cy="120" r="62" fill="var(--paper)" stroke="var(--warm)" stroke-width="2.4"/><ellipse cx="420" cy="120" rx="62" ry="17.360000000000003" fill="none" stroke="var(--warm)" stroke-width="1" stroke-dasharray="3 4"/><circle cx="460" cy="84" r="4" fill="var(--warm)"/><circle cx="420" cy="58" r="5" fill="var(--accent)"/><circle cx="420" cy="182" r="5" fill="var(--accent)"/><text x="430.0" y="54.0" font-size="13" fill="var(--accent)" text-anchor="start" font-weight="700" >0</text><text x="430.0" y="196.0" font-size="13" fill="var(--accent)" text-anchor="start" font-weight="700" >1</text><text x="590.0" y="24.0" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="600" >A noisy qubit</text><text x="590.0" y="42.0" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400" >a solid ball of states</text><circle cx="590" cy="120" r="62" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.2"/><ellipse cx="590" cy="120" rx="62" ry="17.360000000000003" fill="none" stroke="var(--warm)" stroke-width="1" stroke-dasharray="3 4"/><circle cx="604" cy="130" r="4" fill="var(--warm)"/><circle cx="590" cy="58" r="5" fill="var(--accent)"/><circle cx="590" cy="182" r="5" fill="var(--accent)"/><text x="600.0" y="54.0" font-size="13" fill="var(--accent)" text-anchor="start" font-weight="700" >0</text><text x="600.0" y="196.0" font-size="13" fill="var(--accent)" text-anchor="start" font-weight="700" >1</text><text x="90.0" y="222.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >exactly one of two</text><text x="255.0" y="222.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >a 0 with some probability</text><text x="420.0" y="222.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >any point on the surface</text><text x="590.0" y="222.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >any point inside</text></svg><figcaption><b>Figure 3.4.</b> Four kinds of two-state system. A bit is at one pole or the other. A bit whose value is uncertain is described by a probability, a point on the line between the poles. A qubit can be anywhere on the surface. Section 3.4 will add the interior.</figcaption></figure>
+
+<div class="tw"><table>
+<caption><b>Table 3.4.</b> Bit, random bit and qubit compared.</caption>
+<thead><tr><th></th><th>Ordinary bit</th><th>Random bit</th><th>Qubit</th></tr></thead><tbody>
+<tr><td><b>Described by</b></td><td>One of two values</td><td>One probability</td><td>Two angles (or two complex amplitudes)</td></tr>
+<tr><td><b>Possible states</b></td><td>2</td><td>A line of them</td><td>A sphere of them</td></tr>
+<tr><td><b>Is there a fact before looking?</b></td><td>Yes</td><td>Yes, though unknown</td><td>No, except at the ends of the measured axis</td></tr>
+<tr><td><b>Can alternatives cancel?</b></td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td><b>Can it be copied?</b></td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td><b>What reading it gives</b></td><td>Its value</td><td>Its value</td><td>One bit, at random, after which the state has changed</td></tr></tbody></table></div>
+
+<div class="box note"><h4>A common misunderstanding</h4>
+<p>Since a point on a sphere needs two real numbers to locate it, and a real number has infinitely many digits, it is sometimes said that a qubit holds an infinite amount of information. It does not. A needle on a dial can also point in infinitely many directions, and nobody thinks a dial stores infinite data, because the direction cannot be read or set with infinite precision. For the qubit the limit is far tighter still: a measurement returns one bit and destroys the rest. Section 3.5 makes this exact.</p></div>
+
+<p>The Bloch sphere has one serious limitation, and it should be stated plainly. It is a picture of <em>one</em> qubit. Two qubits cannot be drawn as two spheres, except in the special case where they are not entangled. There is no comparably simple picture for many qubits, and the reason is the subject of the next section.</p>
+
+<h2 id="s3-3"><span class="n">3.3</span>Many qubits: tensor products and the exponential state space</h2>
+
+<h3 id="s3-3-1"><span class="n">3.3.1</span>Two qubits</h3>
+
+<p>Put two qubits side by side. Reading both gives one of four results: 00, 01, 10 or 11. The fourth rule of Chapter 2 says that the pair is described by one amplitude for each joint result. So the state of two qubits is</p>
+
+<div class="box math" style="text-align:center"><span class="eq" style="font-size:1.15rem;background:none;text-align:center">|ψ⟩ = a|00⟩ + b|01⟩ + c|10⟩ + d|11⟩</span></div>
+
+<p>with four complex amplitudes whose squared sizes add to one. The ket |01⟩ means "first qubit 0, second qubit 1".</p>
+
+<p>Suppose each qubit has been prepared separately, the first in some state of its own and the second in another. Then the joint amplitudes follow by multiplication: the amplitude for 01 is the first qubit's amplitude for 0 times the second qubit's amplitude for 1, just as the chance of two independent events is the product of their chances. A joint state built this way is a <strong>product state</strong>, and the operation that builds it is the <strong>tensor product</strong>, written ⊗.</p>
+
+<div class="box math"><h4>The mathematics: the tensor product</h4>
+<span class="eq">(α|0⟩ + β|1⟩) ⊗ (γ|0⟩ + δ|1⟩) = αγ|00⟩ + αδ|01⟩ + βγ|10⟩ + βδ|11⟩</span>
+<p>As columns, each entry of the first vector multiplies the whole of the second:</p>
+<span class="eq">(α, β)ᵀ ⊗ (γ, δ)ᵀ = (αγ, αδ, βγ, βδ)ᵀ</span>
+<p>For example, (0.6|0⟩ + 0.8|1⟩) ⊗ (0.8|0⟩ + 0.6|1⟩) = 0.48|00⟩ + 0.36|01⟩ + 0.64|10⟩ + 0.48|11⟩.</p></div>
+
+<p>Now turn the question round. Given four amplitudes, can they always be obtained by multiplying two single-qubit states together? Lay the four amplitudes out as a small table, with a row for each value of the first qubit and a column for each value of the second.</p>
+
+<figure><div style="display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;justify-content:center;font-family:var(--sans)"><div style="flex:1 1 14rem;max-width:19rem"><div style="font-weight:600;font-size:.9rem;margin-bottom:.5rem">A product state</div>
+<table style="text-align:center;font-size:.95rem;table-layout:fixed"><thead><tr><th style="text-align:center;white-space:normal;text-transform:none;letter-spacing:0;font-size:.8rem"></th><th style="text-align:center;white-space:normal;text-transform:none;letter-spacing:0;font-size:.8rem">second = 0<br><span style="color:var(--green)">× 0.8</span></th><th style="text-align:center;white-space:normal;text-transform:none;letter-spacing:0;font-size:.8rem">second = 1<br><span style="color:var(--green)">× 0.6</span></th></tr></thead><tbody>
+<tr><th style="text-align:center;white-space:normal;text-transform:none;letter-spacing:0;font-size:.8rem">first = 0<br><span style="color:var(--green)">0.6 ×</span></th><td style="text-align:center"><b>0.48</b></td><td style="text-align:center"><b>0.36</b></td></tr>
+<tr><th style="text-align:center;white-space:normal;text-transform:none;letter-spacing:0;font-size:.8rem">first = 1<br><span style="color:var(--green)">0.8 ×</span></th><td style="text-align:center"><b>0.64</b></td><td style="text-align:center"><b>0.48</b></td></tr></tbody></table>
+<div style="font-size:.82rem;color:var(--muted);margin-top:.5rem">Every entry is its row number times its column number. The table factors, so each qubit has a state of its own.</div></div><div style="flex:1 1 14rem;max-width:19rem"><div style="font-weight:600;font-size:.9rem;margin-bottom:.5rem">An entangled state</div>
+<table style="text-align:center;font-size:.95rem;table-layout:fixed"><thead><tr><th style="text-align:center;white-space:normal;text-transform:none;letter-spacing:0;font-size:.8rem"></th><th style="text-align:center;white-space:normal;text-transform:none;letter-spacing:0;font-size:.8rem">second = 0<br><span style="color:var(--warm)">× ?</span></th><th style="text-align:center;white-space:normal;text-transform:none;letter-spacing:0;font-size:.8rem">second = 1<br><span style="color:var(--warm)">× ?</span></th></tr></thead><tbody>
+<tr><th style="text-align:center;white-space:normal;text-transform:none;letter-spacing:0;font-size:.8rem">first = 0<br><span style="color:var(--warm)">? ×</span></th><td style="text-align:center"><b>0.707</b></td><td style="text-align:center"><b>0</b></td></tr>
+<tr><th style="text-align:center;white-space:normal;text-transform:none;letter-spacing:0;font-size:.8rem">first = 1<br><span style="color:var(--warm)">? ×</span></th><td style="text-align:center"><b>0</b></td><td style="text-align:center"><b>0.707</b></td></tr></tbody></table>
+<div style="font-size:.82rem;color:var(--muted);margin-top:.5rem">No choice of row and column numbers produces these four entries. The table does not factor, so neither qubit has a state of its own.</div></div></div><figcaption><b>Figure 3.5.</b> Product and entangled states as tables of amplitudes. A product state is a multiplication table. An entangled state is a table that cannot be produced by any multiplication.</figcaption></figure>
+
+<p>A product state needs four ordinary numbers to describe: two for each qubit's point on its own Bloch sphere. A general two-qubit state needs six. The extra two are the entanglement, and no pair of Bloch spheres can show them. Already with two qubits, the whole holds more than its parts.</p>
+
+<p>Four entangled states of two qubits are used so constantly that they have a collective name, the <strong>Bell states</strong>. In each of them, either qubit measured alone gives a perfectly random result, while the two results together are perfectly related.</p>
+
+<div class="tw"><table>
+<caption><b>Table 3.5.</b> The four Bell states.</caption>
+<thead><tr><th>Name</th><th>State</th><th>Measured in the Z basis, the two results are</th><th>Measured in the X basis, the two results are</th></tr></thead><tbody>
+<tr><td>|Φ⁺⟩</td><td>(|00⟩ + |11⟩)/√2</td><td>always the same</td><td>always the same</td></tr>
+<tr><td>|Φ⁻⟩</td><td>(|00⟩ − |11⟩)/√2</td><td>always the same</td><td>always different</td></tr>
+<tr><td>|Ψ⁺⟩</td><td>(|01⟩ + |10⟩)/√2</td><td>always different</td><td>always the same</td></tr>
+<tr><td>|Ψ⁻⟩</td><td>(|01⟩ − |10⟩)/√2</td><td>always different</td><td>always different</td></tr></tbody></table></div>
+
+<p>The table shows something that will be the key to error correction in Part IV. The four Bell states can be told apart by asking just two questions about the pair: "are the Z results the same?" and "are the X results the same?". Neither question asks what any individual result is. Information can be stored in the <em>relationships</em> between qubits without being present in any qubit alone.</p>
+
+<h3 id="s3-3-2"><span class="n">3.3.2</span>Measuring one qubit of several</h3>
+
+<p>What if only one qubit of a pair is measured? The rule extends in the natural way. The probability of reading 0 on the first qubit is the sum of the squared sizes of all amplitudes in which the first qubit is 0. Afterwards, the amplitudes that disagree with the result are struck out, and those that remain are scaled up so that their squared sizes again add to one.</p>
+
+<div class="box math"><h4>The mathematics: a partial measurement</h4>
+<p>Take |ψ⟩ = a|00⟩ + b|01⟩ + c|10⟩ + d|11⟩ and measure the first qubit.</p>
+<span class="eq">P(first = 0) = |a|² + |b|²,&nbsp;&nbsp; and then&nbsp; |ψ⟩ → (a|00⟩ + b|01⟩) / √(|a|² + |b|²)</span>
+<p>Apply this to the Bell state (|00⟩ + |11⟩)/√2. The first qubit gives 0 with probability ½, and the state becomes |00⟩. Or it gives 1 with probability ½, and the state becomes |11⟩. Either way the second qubit is now in a definite state that matches the first, though nothing was done to it.</p></div>
+
+<h3 id="s3-3-3"><span class="n">3.3.3</span>The general case: n qubits</h3>
+
+<p>Three qubits have eight joint outcomes, from 000 to 111, and need eight amplitudes. Each further qubit doubles the count. A collection of <em>n</em> qubits, which engineers call a <strong>register</strong>, is described by 2<sup>n</sup> complex amplitudes, one for every string of <em>n</em> bits.</p>
+
+<div class="tw"><table>
+<caption><b>Table 3.6.</b> The size of the description. A product state is one with no entanglement; a general state may have any amount.</caption>
+<thead><tr><th class="r">Qubits n</th><th class="r">Possible readings, 2ⁿ</th><th class="r">Numbers to describe a product state, 2n</th><th class="r">Numbers to describe a general state, 2ⁿ⁺¹ − 2</th></tr></thead><tbody>
+<tr><td class="r">1</td><td class="r">2</td><td class="r">2</td><td class="r">2</td></tr>
+<tr><td class="r">2</td><td class="r">4</td><td class="r">4</td><td class="r">6</td></tr>
+<tr><td class="r">3</td><td class="r">8</td><td class="r">6</td><td class="r">14</td></tr>
+<tr><td class="r">10</td><td class="r">1,024</td><td class="r">20</td><td class="r">2,046</td></tr>
+<tr><td class="r">50</td><td class="r">about 10¹⁵</td><td class="r">100</td><td class="r">about 2 × 10¹⁵</td></tr>
+<tr class="hl"><td class="r">300</td><td class="r">about 10⁹⁰</td><td class="r">600</td><td class="r">about 4 × 10⁹⁰</td></tr></tbody></table></div>
+
+<p>The two right-hand columns are the whole story of Chapter 1 in numbers. Without entanglement, three hundred qubits are described by six hundred numbers, and any laptop could keep track of them. With entanglement, the count passes the number of atoms in the observable universe. The gap between those columns is the room in which quantum computation happens.</p>
+
+<p>Three examples with three qubits show how differently that room can be used.</p>
+
+<figure><svg viewBox="0 0 680 250" role="img" aria-label="Three bar charts of the probability of each of the eight possible readings of three qubits. In the product state all eight are equal at one eighth. In the GHZ state only 000 and 111 occur, each half the time. In the W state only 001, 010 and 100 occur, each a third of the time."><text x="14.0" y="22.0" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600" >Product state</text><text x="14.0" y="38.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >every pattern equally likely</text><line x1="14" y1="196" x2="220" y2="196" stroke="var(--muted)"/><rect x="18.0" y="162.0" width="19" height="34.0" rx="2" fill="var(--accent)"/><text x="27.5" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >000</text><rect x="43.5" y="162.0" width="19" height="34.0" rx="2" fill="var(--accent)"/><text x="53.0" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >001</text><rect x="69.0" y="162.0" width="19" height="34.0" rx="2" fill="var(--accent)"/><text x="78.5" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >010</text><rect x="94.5" y="162.0" width="19" height="34.0" rx="2" fill="var(--accent)"/><text x="104.0" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >011</text><rect x="120.0" y="162.0" width="19" height="34.0" rx="2" fill="var(--accent)"/><text x="129.5" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >100</text><rect x="145.5" y="162.0" width="19" height="34.0" rx="2" fill="var(--accent)"/><text x="155.0" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >101</text><rect x="171.0" y="162.0" width="19" height="34.0" rx="2" fill="var(--accent)"/><text x="180.5" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >110</text><rect x="196.5" y="162.0" width="19" height="34.0" rx="2" fill="var(--accent)"/><text x="206.0" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >111</text><text x="220.0" y="156.0" font-size="11.5" fill="var(--accent)" text-anchor="end" font-weight="600" >12.5% each</text><text x="236.0" y="22.0" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600" >GHZ state</text><text x="236.0" y="38.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >all zeros or all ones</text><line x1="236" y1="196" x2="442" y2="196" stroke="var(--muted)"/><rect x="240.0" y="60.0" width="19" height="136.0" rx="2" fill="var(--warm)"/><text x="249.5" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >000</text><text x="275.0" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >001</text><text x="300.5" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >010</text><text x="326.0" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >011</text><text x="351.5" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >100</text><text x="377.0" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >101</text><text x="402.5" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >110</text><rect x="418.5" y="60.0" width="19" height="136.0" rx="2" fill="var(--warm)"/><text x="428.0" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >111</text><text x="442.0" y="58.0" font-size="11.5" fill="var(--warm)" text-anchor="end" font-weight="600" >50% each</text><text x="458.0" y="22.0" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600" >W state</text><text x="458.0" y="38.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >exactly one qubit reads 1</text><line x1="458" y1="196" x2="664" y2="196" stroke="var(--muted)"/><text x="471.5" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >000</text><rect x="487.5" y="105.3" width="19" height="90.7" rx="2" fill="var(--green)"/><text x="497.0" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >001</text><rect x="513.0" y="105.3" width="19" height="90.7" rx="2" fill="var(--green)"/><text x="522.5" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >010</text><text x="548.0" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >011</text><rect x="564.0" y="105.3" width="19" height="90.7" rx="2" fill="var(--green)"/><text x="573.5" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >100</text><text x="599.0" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >101</text><text x="624.5" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >110</text><text x="650.0" y="210.0" font-size="9.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >111</text><text x="664.0" y="99.3" font-size="11.5" fill="var(--green)" text-anchor="end" font-weight="600" >33% each</text><text x="14.0" y="238.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >Probability of each of the 8 possible readings of three qubits.</text></svg><figcaption><b>Figure 3.6.</b> Three states of three qubits. The first is a product state: each qubit is separately in |+⟩. The other two are entangled in different ways. The GHZ state, named after Daniel Greenberger, Michael Horne and Anton Zeilinger,<sup class="c"><a href="#r5">5</a></sup> loses all its entanglement if any one qubit is measured. The W state<sup class="c"><a href="#r6">6</a></sup> keeps some.</figcaption></figure>
+
+<div class="box math"><h4>The mathematics: n-qubit states</h4>
+<p>A register of <i>n</i> qubits has the general state</p>
+<span class="eq">|ψ⟩ = Σ c<sub>x</sub>|x⟩,&nbsp; x running over all 2ⁿ strings of n bits,&nbsp; Σ|c<sub>x</sub>|² = 1</span>
+<p>The basis state |x⟩ is the tensor product of single-qubit states, for example |101⟩ = |1⟩⊗|0⟩⊗|1⟩. It is often convenient to read the bit string as a number in binary and write |5⟩ for |101⟩. The states of Figure 3.6 are</p>
+<span class="eq">|+++⟩ = (1/√8) Σ|x⟩,&nbsp;&nbsp; |GHZ⟩ = (|000⟩ + |111⟩)/√2,&nbsp;&nbsp; |W⟩ = (|001⟩ + |010⟩ + |100⟩)/√3</span></div>
+
+<div class="box note"><h4>Honest labels: the size of the space is partly an illusion</h4>
+<p>It is tempting to picture a quantum computer roaming freely through its enormous space of states. It cannot. Starting from all zeros and applying operations one or two qubits at a time, a machine can reach only a tiny part of that space in any reasonable time. A counting argument shows that almost all states of a few hundred qubits would take longer than the age of the universe to prepare, on any quantum computer.<sup class="c"><a href="#r7">7</a></sup> The states that matter are the comparatively few that can be reached in a modest number of steps. Fortunately, the states that occur in nature are of that kind too, because nature also builds them step by step. That is why Feynman's proposal works.</p></div>
+
+<h2 id="s3-4"><span class="n">3.4</span>Pure and mixed states: the density matrix</h2>
+
+<p>Everything so far has assumed that we know the state of our qubit exactly: a definite arrow pointing to a definite spot on the sphere. Such a state is called <strong>pure</strong>. In a real laboratory that assumption fails all the time, and for two different reasons.</p>
+
+<p>The first is plain ignorance. Suppose a device is meant to prepare the state |0⟩ but one time in ten, without telling us, it produces |1⟩ instead. We then hold a qubit that is in one definite state or the other, and we do not know which. This is a matter of ordinary probability, of the hidden-coin kind that Chapter 2 was careful to distinguish from superposition.</p>
+
+<p>The second reason is entanglement. Suppose our qubit is one half of a Bell pair, and the other half is somewhere we cannot reach. Chapter 2 said that in this case our qubit has no state of its own. So what can we say about it?</p>
+
+<p>Both situations are handled by one mathematical object, introduced by John von Neumann in 1927: the <strong>density matrix</strong>.<sup class="c"><a href="#r8">8</a></sup> A state that needs a density matrix to describe it, because no single ket will do, is called a <strong>mixed state</strong>.</p>
+
+<h3 id="s3-4-1"><span class="n">3.4.1</span>Superposition against mixture</h3>
+
+<p>The clearest way in is to compare two qubits that look alike at first. One is in the pure state |+⟩, the even superposition of 0 and 1. The other was prepared by tossing a fair coin and setting it to |0⟩ for heads and |1⟩ for tails, and we have not been told how the coin fell.</p>
+
+<div class="tw"><table>
+<caption><b>Table 3.7.</b> An even superposition and an even mixture.</caption>
+<thead><tr><th></th><th>Pure state |+⟩</th><th>Coin-toss mixture of |0⟩ and |1⟩</th></tr></thead><tbody>
+<tr><td><b>Measured in the Z basis</b></td><td>0 or 1, half and half</td><td>0 or 1, half and half</td></tr>
+<tr class="hl"><td><b>Measured in the X basis</b></td><td>|+⟩ every time</td><td>|+⟩ or |−⟩, half and half</td></tr>
+<tr><td><b>Can it show interference?</b></td><td>Yes</td><td>No</td></tr>
+<tr><td><b>Position in the Bloch picture</b></td><td>On the surface, at the end of the X axis</td><td>At the exact centre</td></tr>
+<tr><td><b>Density matrix</b></td><td>½ in all four places</td><td>½ on the diagonal, 0 elsewhere</td></tr></tbody></table></div>
+
+<p>The first row cannot tell them apart. The second can. This is the test of Chapter 2 again: only a superposition can give a certain result in some other basis.</p>
+
+<p>The last row shows how the density matrix records the difference. For a single qubit it is a small table of four numbers. The two on the diagonal are the probabilities of reading 0 and of reading 1. The two off the diagonal say whether, and with what phase, the two alternatives can still interfere. Physicists call those off-diagonal entries the <strong>coherences</strong>. In the superposition they are as large as they can be. In the mixture they are zero.</p>
+
+<div class="box math"><h4>The mathematics: the density matrix</h4>
+<p>If a system is in state |ψ<sub>i</sub>⟩ with probability p<sub>i</sub>, its density matrix is</p>
+<span class="eq">ρ = Σ p<sub>i</sub> |ψ<sub>i</sub>⟩⟨ψ<sub>i</sub>|</span>
+<p>For a pure state there is one term, ρ = |ψ⟩⟨ψ|. With |ψ⟩ = α|0⟩ + β|1⟩, written as a matrix with rows separated by a semicolon,</p>
+<span class="eq">ρ = [ |α|², αβ* ; α*β, |β|² ]</span>
+<p>The two cases of Table 3.7 are</p>
+<span class="eq">ρ<sub>pure</sub> = [ ½, ½ ; ½, ½ ],&nbsp;&nbsp;&nbsp; ρ<sub>mixed</sub> = [ ½, 0 ; 0, ½ ]</span>
+<p>Every density matrix is Hermitian, has trace 1 and has no negative eigenvalues. The probability of obtaining the outcome |φ⟩ is ⟨φ|ρ|φ⟩. The quantity Tr ρ², called the <em>purity</em>, equals 1 for a pure state and is smaller for a mixed one; for a single qubit its lowest value is ½.</p></div>
+
+<h3 id="s3-4-2"><span class="n">3.4.2</span>The Bloch ball</h3>
+
+<p>The Bloch picture extends neatly. Pure states are the points on the surface of the sphere. Mixed states are the points <em>inside</em> it. The length of the arrow now measures how pure the state is: full length on the surface, shorter within, and no length at all at the centre. The centre is the <strong>maximally mixed state</strong>, about which nothing whatever is known and for which every measurement gives even chances.</p>
+
+<div class="box math"><h4>The mathematics: the Bloch vector of a mixed state</h4>
+<p>Any single-qubit density matrix can be written with a Bloch vector <b>r</b> = (x, y, z) of length at most 1:</p>
+<span class="eq">ρ = ½ (I + xX + yY + zZ)</span>
+<p>where I is the identity and X, Y, Z are the three Pauli matrices that Chapter 4 will introduce as gates. The state is pure when |<b>r</b>| = 1. The formula P(±n) = (1 ± <b>r</b>·<b>n</b>)/2 of section 3.2 holds unchanged.</p></div>
+
+<p>A curious fact follows. The centre of the ball is reached by mixing |0⟩ and |1⟩ half and half. It is equally reached by mixing |+⟩ and |−⟩ half and half, or any other pair of opposite points. These are different recipes, and yet no experiment performed on the resulting qubits can tell which was used. The density matrix contains everything that can be learned about a system by measuring it, and nothing about how it came to be that way.</p>
+
+<h3 id="s3-4-3"><span class="n">3.4.3</span>Half of an entangled pair</h3>
+
+<p>Now return to the qubit that is one half of a Bell pair. There is a definite procedure, called the <em>partial trace</em>, for working out the density matrix of a part when the state of the whole is known. Applied to either half of any Bell state, it gives the maximally mixed state: the dead centre of the Bloch ball.</p>
+
+<p>The pair, taken together, is in a pure state about which we know everything there is to know. Either member, taken alone, is in the state of greatest possible ignorance. We have complete knowledge of the whole and none of the parts. In an ordinary system that would be impossible. It is the cleanest statement there is of what entanglement means.</p>
+
+<div class="box math"><h4>The mathematics: the reduced state of a Bell pair</h4>
+<p>For |Φ⁺⟩ = (|00⟩ + |11⟩)/√2 the density matrix of the pair is</p>
+<span class="eq">ρ<sub>AB</sub> = ½ (|00⟩⟨00| + |00⟩⟨11| + |11⟩⟨00| + |11⟩⟨11|)</span>
+<p>Tracing out qubit B keeps only the terms in which B's ket and bra agree:</p>
+<span class="eq">ρ<sub>A</sub> = Tr<sub>B</sub> ρ<sub>AB</sub> = ½ (|0⟩⟨0| + |1⟩⟨1|) = I/2</span>
+<p>The amount of entanglement between two parts of a pure state is measured by the <em>von Neumann entropy</em> of either part, S(ρ) = −Tr(ρ log₂ ρ). It is 0 for a product state and 1 for a Bell pair, which is said to contain one <em>ebit</em> of entanglement.</p></div>
+
+<h3 id="s3-4-4"><span class="n">3.4.4</span>Decoherence, seen in the ball</h3>
+
+<p>This gives a precise picture of the decoherence described at the end of Chapter 2. A qubit that interacts with its surroundings becomes entangled with them. The surroundings are out of our reach, so the qubit on its own is now half of an entangled pair, and its state moves from the surface of the Bloch sphere into the interior. The arrow shrinks. Engineers distinguish two ways in which it does so.</p>
+
+<figure><svg viewBox="0 0 680 330" role="img" aria-label="A cross-section of the Bloch ball. A state starting on the equator at the surface moves straight inward toward the vertical axis under dephasing, and along a curve to the north pole under energy relaxation."><defs><marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--warm)"/></marker><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--green)"/></marker></defs><circle cx="190" cy="165" r="125" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" opacity=".6"/><line x1="190" y1="26" x2="190" y2="304" stroke="var(--muted)" stroke-dasharray="2 4"/><line x1="51" y1="165" x2="329" y2="165" stroke="var(--muted)" stroke-dasharray="2 4"/><text x="190.0" y="20.0" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="Georgia,serif" font-style="italic">|0⟩</text><text x="190.0" y="320.0" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="600" font-family="Georgia,serif" font-style="italic">|1⟩</text><text x="333.0" y="170.0" font-size="15" fill="var(--ink)" text-anchor="start" font-weight="600" font-family="Georgia,serif" font-style="italic">|+⟩</text><circle cx="190" cy="165" r="4" fill="var(--muted)"/><text x="182.0" y="183.0" font-size="11.5" fill="var(--muted)" text-anchor="end" font-weight="400" >fully mixed</text><line x1="311" y1="165" x2="202" y2="165" stroke="var(--warm)" stroke-width="2.6" marker-end="url(#aw)"/><text x="258.5" y="185.0" font-size="12" fill="var(--warm)" text-anchor="middle" font-weight="700" >dephasing</text><polyline points="315.0,165.0 308.6,152.5 302.5,141.3 296.8,131.2 291.3,122.1 286.1,113.9 281.2,106.6 276.6,99.9 272.1,94.0 267.9,88.6 263.9,83.7 260.2,79.4 256.6,75.5 253.2,71.9 249.9,68.7 246.9,65.9 244.0,63.3 241.2,61.0 238.6,58.9 236.1,57.0 233.7,55.3 231.5,53.8 229.4,52.4 227.4,51.2 225.5,50.1 223.6,49.1 221.9,48.2 220.3,47.3 218.7,46.6 217.3,45.9 215.9,45.4 214.6,44.8 213.3,44.3 212.1,43.9 211.0,43.5 209.9,43.2 208.9,42.9 207.9,42.6 207.0,42.3" fill="none" stroke="var(--green)" stroke-width="2.6" marker-end="url(#ag)"/><text x="270.0" y="113.0" font-size="12" fill="var(--green)" text-anchor="end" font-weight="700" >energy loss</text><circle cx="315" cy="165" r="5.5" fill="var(--ink)"/><text x="400.0" y="70.0" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="600" >Two ways a qubit decays</text><text x="400.0" y="104.0" font-size="12.5" fill="var(--warm)" text-anchor="start" font-weight="700" >Dephasing (time T₂)</text><text x="400.0" y="122.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >The phase φ becomes uncertain. The state</text><text x="400.0" y="139.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >drifts inward toward the vertical axis.</text><text x="400.0" y="172.0" font-size="12.5" fill="var(--green)" text-anchor="start" font-weight="700" >Energy relaxation (time T₁)</text><text x="400.0" y="190.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >The qubit gives up its energy and falls</text><text x="400.0" y="207.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >toward its lowest state, |0⟩.</text><text x="400.0" y="240.0" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700" >Either way</text><text x="400.0" y="258.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >The arrow gets shorter: the state</text><text x="400.0" y="275.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="400" >leaves the surface and enters the ball.</text></svg><figcaption><b>Figure 3.7.</b> A slice through the Bloch ball, showing the two basic kinds of damage to a qubit that starts in the state |+⟩. The times T₁ and T₂ are the headline figures of merit of any physical qubit, and Chapter 5 examines them in detail.</figcaption></figure>
+
+<p>In <strong>dephasing</strong>, the surroundings disturb the rate at which the qubit's phase advances, by amounts we cannot track. The phase angle becomes more and more uncertain, and the state drifts in toward the vertical axis. The odds of reading 0 or 1 are untouched, but the off-diagonal entries of the density matrix, the coherences, decay away, and with them the ability to interfere. The characteristic time is called T₂.</p>
+
+<p>In <strong>energy relaxation</strong>, the qubit hands its energy to the surroundings and drops to its lower state. On the sphere, every state is drawn toward the north pole. The characteristic time is called T₁. Because relaxation also destroys phase, the two times are linked: T₂ can never be more than twice T₁.</p>
+
+<div class="box plain"><h4>In plain words</h4>
+<p>A pure qubit is an arrow of full length. Noise makes the arrow shorter. A shorter arrow means the qubit is less able to interfere and its measurements are closer to coin tosses. The whole of quantum engineering can be described as the effort to keep arrows long for long enough to finish the calculation.</p></div>
+
+<h2 id="s3-5"><span class="n">3.5</span>How much information a qubit holds: Holevo's bound</h2>
+
+<p>We come to the question promised at the start. A register of <em>n</em> qubits takes 2<sup>n</sup> complex numbers to describe. For three hundred qubits that is more numbers than there are atoms in the universe. Does this mean that three hundred atoms could store more data than all the hard disks that could ever be built?</p>
+
+<p>The answer was given in 1973, years before anyone spoke of quantum computers, by the Russian mathematician Alexander Holevo.<sup class="c"><a href="#r9">9</a></sup> He considered the most general possible scheme. A sender wishes to convey a message, encodes it in any way at all into the state of some quantum systems, and passes them to a receiver, who may make any measurement the laws of physics allow. Holevo proved a limit on how much the receiver can learn. For <em>n</em> qubits, it is <em>n</em> bits.</p>
+
+<div class="box q"><strong>Holevo's bound, in plain words:</strong> however cleverly the information is put in, no more than n bits of ordinary information can ever be got out of n qubits.</div>
+
+<figure><svg viewBox="0 0 680 344" role="img" aria-label="Chart on a logarithmic scale. The number of amplitudes needed to describe n qubits rises in a straight line to ten to the thirty at n equals 100, while the number of classical bits that can be read from them stays near the bottom, equal to n.">
+<text x="16" y="22" font-size="13.5" font-weight="600" fill="var(--ink)">Numbers needed to describe n qubits, against bits that can be read from them</text>
+<line x1="84" y1="300.0" x2="640" y2="300.0" stroke="var(--muted)"/>
+<text x="76" y="304.0" font-size="12" fill="var(--muted)" text-anchor="end">1</text>
+<line x1="84" y1="248.8" x2="640" y2="248.8" stroke="var(--line)"/>
+<text x="76" y="252.8" font-size="12" fill="var(--muted)" text-anchor="end">1 million</text>
+<line x1="84" y1="197.6" x2="640" y2="197.6" stroke="var(--line)"/>
+<text x="76" y="201.6" font-size="12" fill="var(--muted)" text-anchor="end">1 trillion</text>
+<line x1="84" y1="146.4" x2="640" y2="146.4" stroke="var(--line)"/>
+<text x="76" y="150.4" font-size="12" fill="var(--muted)" text-anchor="end">10¹⁸</text>
+<line x1="84" y1="95.2" x2="640" y2="95.2" stroke="var(--line)"/>
+<text x="76" y="99.2" font-size="12" fill="var(--muted)" text-anchor="end">10²⁴</text>
+<line x1="84" y1="44.0" x2="640" y2="44.0" stroke="var(--line)"/>
+<text x="76" y="48.0" font-size="12" fill="var(--muted)" text-anchor="end">10³⁰</text>
+<text x="84.0" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">0</text>
+<text x="195.2" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">20</text>
+<text x="306.4" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">40</text>
+<text x="417.6" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">60</text>
+<text x="528.8" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">80</text>
+<text x="640.0" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">100</text>
+<text x="362.0" y="338" font-size="12" fill="var(--muted)" text-anchor="middle">Number of qubits, n</text>
+<polyline points="89.6,297.4 95.1,294.9 100.7,292.3 106.2,289.7 111.8,287.2 117.4,284.6 122.9,282.0 128.5,279.4 134.0,276.9 139.6,274.3 145.2,271.7 150.7,269.2 156.3,266.6 161.8,264.0 167.4,261.5 173.0,258.9 178.5,256.3 184.1,253.8 189.6,251.2 195.2,248.6 200.8,246.1 206.3,243.5 211.9,240.9 217.4,238.3 223.0,235.8 228.6,233.2 234.1,230.6 239.7,228.1 245.2,225.5 250.8,222.9 256.4,220.4 261.9,217.8 267.5,215.2 273.0,212.7 278.6,210.1 284.2,207.5 289.7,205.0 295.3,202.4 300.8,199.8 306.4,197.2 312.0,194.7 317.5,192.1 323.1,189.5 328.6,187.0 334.2,184.4 339.8,181.8 345.3,179.3 350.9,176.7 356.4,174.1 362.0,171.6 367.6,169.0 373.1,166.4 378.7,163.9 384.2,161.3 389.8,158.7 395.4,156.1 400.9,153.6 406.5,151.0 412.0,148.4 417.6,145.9 423.2,143.3 428.7,140.7 434.3,138.2 439.8,135.6 445.4,133.0 451.0,130.5 456.5,127.9 462.1,125.3 467.6,122.8 473.2,120.2 478.8,117.6 484.3,115.0 489.9,112.5 495.4,109.9 501.0,107.3 506.6,104.8 512.1,102.2 517.7,99.6 523.2,97.1 528.8,94.5 534.4,91.9 539.9,89.4 545.5,86.8 551.0,84.2 556.6,81.7 562.2,79.1 567.7,76.5 573.3,73.9 578.8,71.4 584.4,68.8 590.0,66.2 595.5,63.7 601.1,61.1 606.6,58.5 612.2,56.0 617.8,53.4 623.3,50.8 628.9,48.3 634.4,45.7 640.0,43.1" fill="none" stroke="var(--warm)" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="400.0" y="142.4" font-size="12" font-weight="600" fill="var(--warm)" text-anchor="end">amplitudes needed to describe the state: 2ⁿ</text>
+<polyline points="89.6,300.0 95.1,297.4 100.7,295.9 106.2,294.9 111.8,294.0 117.4,293.4 122.9,292.8 128.5,292.3 134.0,291.9 139.6,291.5 145.2,291.1 150.7,290.8 156.3,290.5 161.8,290.2 167.4,290.0 173.0,289.7 178.5,289.5 184.1,289.3 189.6,289.1 195.2,288.9 200.8,288.7 206.3,288.5 211.9,288.4 217.4,288.2 223.0,288.1 228.6,287.9 234.1,287.8 239.7,287.7 245.2,287.5 250.8,287.4 256.4,287.3 261.9,287.2 267.5,287.0 273.0,286.9 278.6,286.8 284.2,286.7 289.7,286.6 295.3,286.5 300.8,286.4 306.4,286.3 312.0,286.2 317.5,286.1 323.1,286.1 328.6,286.0 334.2,285.9 339.8,285.8 345.3,285.7 350.9,285.7 356.4,285.6 362.0,285.5 367.6,285.4 373.1,285.4 378.7,285.3 384.2,285.2 389.8,285.1 395.4,285.1 400.9,285.0 406.5,285.0 412.0,284.9 417.6,284.8 423.2,284.8 428.7,284.7 434.3,284.6 439.8,284.6 445.4,284.5 451.0,284.5 456.5,284.4 462.1,284.4 467.6,284.3 473.2,284.3 478.8,284.2 484.3,284.2 489.9,284.1 495.4,284.0 501.0,284.0 506.6,284.0 512.1,283.9 517.7,283.9 523.2,283.8 528.8,283.8 534.4,283.7 539.9,283.7 545.5,283.6 551.0,283.6 556.6,283.5 562.2,283.5 567.7,283.4 573.3,283.4 578.8,283.4 584.4,283.3 590.0,283.3 595.5,283.2 601.1,283.2 606.6,283.2 612.2,283.1 617.8,283.1 623.3,283.0 628.9,283.0 634.4,283.0 640.0,282.9" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="634.0" y="272.9" font-size="12" font-weight="600" fill="var(--green)" text-anchor="end">bits that can be read out: n</text>
+</svg><figcaption><b>Figure 3.8.</b> The central contrast of quantum information. The description of a register of qubits grows exponentially with its size. The amount of ordinary information that can be read from it grows only in proportion.</figcaption></figure>
+
+<p>A qubit, then, is no better than a bit as a storage device. One qubit holds one retrievable bit. The vast list of amplitudes is real in the sense that nature needs every entry to get the statistics right, and a computer imitating nature has to track every entry. But the list cannot be read back.</p>
+
+<div class="box math"><h4>The mathematics: Holevo's bound</h4>
+<p>Let a sender prepare state ρ<sub>i</sub> with probability p<sub>i</sub>, so that the average state is ρ = Σ p<sub>i</sub> ρ<sub>i</sub>. Let the receiver measure, obtaining a result Y, and let I(X:Y) be the mutual information between the message X and the result. Then</p>
+<span class="eq">I(X:Y) ≤ χ = S(ρ) − Σ p<sub>i</sub> S(ρ<sub>i</sub>) ≤ log₂ d</span>
+<p>where S is the von Neumann entropy and <i>d</i> is the dimension of the system. For <i>n</i> qubits, d = 2ⁿ and the limit is <i>n</i> bits.</p></div>
+
+<p>One might hope to get round the limit with a little cunning. Suppose the sender packs many bits into a few qubits and lets the receiver choose which single bit to read, accepting that the others will be destroyed. Even this fails. In 1999 Ashwin Nayak proved that to store <em>m</em> bits so that any chosen one can be recovered with good probability, the number of qubits needed is still proportional to <em>m</em>.<sup class="c"><a href="#r10">10</a></sup> Small gains are possible, and they are instructive: two bits can be packed into one qubit so that either one, as chosen afterwards, is read correctly about 85 percent of the time. But that is a constant-factor saving, and the exponential store remains out of reach.</p>
+
+<h3 id="s3-5-1"><span class="n">3.5.1</span>Two things that seem to break the rule and do not</h3>
+
+<p>Two famous procedures from the early 1990s appear at first to contradict what has just been said. Looking at why they do not is the best way to understand what a qubit is worth.</p>
+
+<p><strong>Superdense coding.</strong> In 1992 Charles Bennett and Stephen Wiesner showed that a sender can convey <em>two</em> bits by transmitting <em>one</em> qubit, provided the sender and receiver each already hold one half of a Bell pair.<sup class="c"><a href="#r11">11</a></sup> The sender performs one of four operations on their half, which turns the pair into one of the four Bell states of Table 3.5, and sends that half across. The receiver, now holding both, identifies which Bell state it is and so recovers two bits. The scheme was first demonstrated with photons in 1996.<sup class="c"><a href="#r12">12</a></sup> There is no conflict with Holevo: the receiver ends up with two qubits and extracts two bits. One of the qubits simply travelled in advance, before the message was chosen.</p>
+
+<p><strong>Teleportation.</strong> In 1993 Bennett and five colleagues found the opposite trade.<sup class="c"><a href="#r13">13</a></sup> A sender who holds a qubit in a state unknown to them can transfer that state perfectly to a distant receiver by sending just <em>two ordinary bits</em>, again provided the two already share a Bell pair. The sender makes a joint measurement on the unknown qubit and their half of the pair, and sends the two-bit result. The receiver applies one of four corresponding operations to their half, which is thereby left in the original state. The two ordinary bits do not contain the state. Without the shared entanglement they are worthless. And the original is destroyed in the process, as the no-cloning theorem requires.</p>
+
+<div class="tw"><table>
+<caption><b>Table 3.8.</b> The exchange rates of quantum information. An "ebit" is one shared Bell pair.</caption>
+<thead><tr><th>Procedure</th><th>What is used up</th><th>What is achieved</th></tr></thead><tbody>
+<tr><td>Plain transmission</td><td>1 qubit sent</td><td>At most 1 bit conveyed (Holevo)</td></tr>
+<tr><td>Superdense coding</td><td>1 qubit sent + 1 ebit</td><td>2 bits conveyed</td></tr>
+<tr><td>Teleportation</td><td>2 bits sent + 1 ebit</td><td>1 qubit state transferred</td></tr>
+<tr><td>Learning an unknown state</td><td>Many identical copies</td><td>An estimate of its amplitudes</td></tr></tbody></table></div>
+
+<p>These exchange rates will reappear as engineering. Teleportation is how the fault-tolerant machines of Part V move information about and even how they perform some of their gates.</p>
+
+<h3 id="s3-5-2"><span class="n">3.5.2</span>Learning a state takes many copies</h3>
+
+<p>The last row of the table is the practical face of Holevo's bound. To find out what state a device produces, one must run the device again and again and measure each fresh copy, in several different bases, building up statistics. The procedure is called <strong>tomography</strong>. For one qubit it means estimating three numbers, the coordinates of the Bloch vector, and the precision improves only as the square root of the number of copies measured: a hundred times more copies for ten times the accuracy.</p>
+
+<p>For many qubits the cost is forbidding. Determining the full state of <em>n</em> qubits to a fixed accuracy requires a number of copies that grows as 4<sup>n</sup>.<sup class="c"><a href="#r14">14</a></sup> This is why, as Chapter 14 will describe, engineers cannot simply inspect the state of a large quantum processor to see whether it is working, and have had to invent cleverer and more indirect tests.</p>
+
+<h3 id="s3-5-3"><span class="n">3.5.3</span>A space to compute in</h3>
+
+<p>So what is the exponentially large state space good for, if it cannot be used for storage and cannot even be examined?</p>
+
+<p>It is working space. During a computation, the amplitudes are manipulated all together by each operation, and interfere with one another according to the design of the algorithm. At the end, a measurement extracts <em>n</em> bits. If the algorithm has been well designed, those few bits are the answer to a question that depended on the whole pattern of amplitudes, a pattern that an ordinary computer could have followed only by writing out all 2<sup>n</sup> of them.</p>
+
+<div class="box plain"><h4>In plain words</h4>
+<p>Think of a great orchestra playing in a sealed hall. You cannot go in, and you cannot hear the individual players. All you may do, once, at the end, is learn a single fact: say, the final note. If the piece is composed with enough skill, that one note can depend on what every player did. A quantum computer is the hall, the amplitudes are the players, and the quantum algorithm is the composition. The qubit's two-number description is not a store of data. It is one player's part.</p></div>
+
+<p>This settles the description of the qubit. It leaves open how the "playing" is done. We have said that operations move states about on the Bloch sphere and create entanglement between qubits. The next chapter makes those operations precise, shows that a small set of them is enough to carry out any quantum computation whatever, and meets the first algorithms in which the cancellation of wrong answers can be followed line by line.</p>
+
+<div class="brief"><h4>The chapter in brief</h4><ul>
+<li>A qubit is any quantum system with two distinguishable states. Its state is |ψ⟩ = α|0⟩ + β|1⟩, with complex amplitudes whose squared sizes are the probabilities of reading 0 and 1.</li>
+<li>After allowing for normalization and the unobservable global phase, a qubit's state is fixed by two angles, and can be drawn as a point on the Bloch sphere. Height gives the odds of 0 against 1. Position around the axis gives the relative phase.</li>
+<li>Operations on a qubit are rotations of the sphere. Measurement is a jump to one end of the measured axis.</li>
+<li>A register of <em>n</em> qubits needs 2<sup>n</sup> amplitudes. Without entanglement it would need only 2<em>n</em> numbers. The difference is the working space of a quantum computer.</li>
+<li>A state known only imperfectly, or belonging to part of an entangled whole, is a mixed state, described by a density matrix and drawn as a point inside the Bloch ball. Noise shortens the Bloch vector, by dephasing (time T₂) and by energy relaxation (time T₁).</li>
+<li>Holevo's bound: <em>n</em> qubits can deliver at most <em>n</em> bits of ordinary information. The exponential state space is for computing in, not for storing data.</li>
+<li>Shared entanglement changes the exchange rates: one qubit can carry two bits (superdense coding), and two bits can carry one qubit (teleportation).</li>
+</ul></div>
+
+<p><strong>What the next chapter must solve.</strong> We can now describe any state of any number of qubits. We cannot yet change one. Chapter 4 introduces the quantum gate, shows how gates are strung together into circuits, establishes which small sets of gates are enough to build everything, and asks precisely which problems the resulting machines can solve faster than ordinary ones.</p>
+
+<h2 id="refs">Sources for this chapter</h2>
+<ol class="refs">
+<li id="r1">B. Schumacher, "Quantum coding", <i>Physical Review A</i> 51, 2738–2747 (1995).</li>
+<li id="r2">P. A. M. Dirac, "A new notation for quantum mechanics", <i>Mathematical Proceedings of the Cambridge Philosophical Society</i> 35, 416–418 (1939).</li>
+<li id="r3">F. Bloch, "Nuclear induction", <i>Physical Review</i> 70, 460–474 (1946).</li>
+<li id="r4">R. P. Feynman, F. L. Vernon and R. W. Hellwarth, "Geometrical representation of the Schrödinger equation for solving maser problems", <i>Journal of Applied Physics</i> 28, 49–52 (1957).</li>
+<li id="r5">D. M. Greenberger, M. A. Horne and A. Zeilinger, "Going beyond Bell's theorem", in <i>Bell's Theorem, Quantum Theory and Conceptions of the Universe</i>, edited by M. Kafatos, Kluwer, 69–72 (1989).</li>
+<li id="r6">W. Dür, G. Vidal and J. I. Cirac, "Three qubits can be entangled in two inequivalent ways", <i>Physical Review A</i> 62, 062314 (2000).</li>
+<li id="r7">D. Poulin, A. Qarry, R. Somma and F. Verstraete, "Quantum simulation of time-dependent Hamiltonians and the convenient illusion of Hilbert space", <i>Physical Review Letters</i> 106, 170501 (2011).</li>
+<li id="r8">J. von Neumann, "Wahrscheinlichkeitstheoretischer Aufbau der Quantenmechanik", <i>Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen</i>, 245–272 (1927).</li>
+<li id="r9">A. S. Holevo, "Bounds for the quantity of information transmitted by a quantum communication channel", <i>Problems of Information Transmission</i> 9, 177–183 (1973).</li>
+<li id="r10">A. Nayak, "Optimal lower bounds for quantum automata and random access codes", <i>Proceedings of the 40th Annual Symposium on Foundations of Computer Science</i>, 369–376 (1999); A. Ambainis, A. Nayak, A. Ta-Shma and U. Vazirani, "Dense quantum coding and quantum finite automata", <i>Journal of the ACM</i> 49, 496–511 (2002).</li>
+<li id="r11">C. H. Bennett and S. J. Wiesner, "Communication via one- and two-particle operators on Einstein–Podolsky–Rosen states", <i>Physical Review Letters</i> 69, 2881–2884 (1992).</li>
+<li id="r12">K. Mattle, H. Weinfurter, P. G. Kwiat and A. Zeilinger, "Dense coding in experimental quantum communication", <i>Physical Review Letters</i> 76, 4656–4659 (1996).</li>
+<li id="r13">C. H. Bennett, G. Brassard, C. Crépeau, R. Jozsa, A. Peres and W. K. Wootters, "Teleporting an unknown quantum state via dual classical and Einstein–Podolsky–Rosen channels", <i>Physical Review Letters</i> 70, 1895–1899 (1993).</li>
+<li id="r14">J. Haah, A. W. Harrow, Z. Ji, X. Wu and N. Yu, "Sample-optimal tomography of quantum states", <i>IEEE Transactions on Information Theory</i> 63, 5628–5641 (2017).</li>
+<li id="r15">General reference for the whole chapter: M. A. Nielsen and I. L. Chuang, <i>Quantum Computation and Quantum Information</i>, Cambridge University Press (2000).</li>
+</ol>
+
+</article>
+<div class="pager"><a class="pv" href="chapter-02.html"><small>Previous</small>Chapter 2. The quantum rules</a><a class="nx" href="chapter-04.html"><small>Next</small>Chapter 4. Gates, circuits and computation</a></div>
+</main>
+</div>
+<footer><div class="in">
+  <p><strong>The Quantum Processor: From Noisy Qubits to Fault-Tolerant Machines</strong></p>
+  <p>Mainaksh NP Singh. M.Tech, National University of Singapore. B.Tech, National Institute of Technology, Hamirpur (HP).</p>
+  <p><strong>Copyright © 2026 Mainaksh NP Singh. All rights reserved.</strong> This chapter is copyrighted material. No part of it may be reproduced, stored, distributed or transmitted in any form or by any means without prior written permission, except for brief quotations with attribution.</p>
+  <p>Permissions, corrections and correspondence: <a href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a></p>
+</div></footer>
+<script>
+(function(){var p=document.getElementById('prog'),links=[].slice.call(document.querySelectorAll('.side a')),
+heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function tick(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;p.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+var cur=0;for(var i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<120)cur=i;}
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});}
+window.addEventListener('scroll',tick,{passive:true});tick();})();
+</script>
+<div id="protect-wm" aria-hidden="true"></div>
+<script id="protect-js">
+(function(){
+  var NOTICE='Copyright © 2026 Mainaksh NP Singh. All rights reserved. Copying, saving and printing of this book are not permitted.';
+  function stop(e){e.preventDefault();e.stopPropagation();return false;}
+  ['contextmenu','selectstart','dragstart','cut'].forEach(function(t){document.addEventListener(t,stop,true);});
+  document.addEventListener('copy',function(e){try{e.clipboardData.setData('text/plain',NOTICE);}catch(x){}e.preventDefault();},true);
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+    if(k==='f12'||k==='printscreen'||(m&&!e.shiftKey&&['c','x','s','p','u','a'].indexOf(k)>=0)||(m&&e.shiftKey&&['i','j','c','s','k'].indexOf(k)>=0)||(e.metaKey&&e.altKey&&['i','j','c','u'].indexOf(k)>=0)){return stop(e);}
+  },true);
+  window.addEventListener('beforeprint',function(){document.documentElement.setAttribute('data-printing','1');});
+  window.addEventListener('afterprint',function(){document.documentElement.removeAttribute('data-printing');});
+  setInterval(function(){var s=window.getSelection&&window.getSelection();if(s&&s.rangeCount&&!s.isCollapsed){s.removeAllRanges();}},400);
+})();
+</script>
+</body>
+</html>

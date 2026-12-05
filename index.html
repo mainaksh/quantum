@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Quantum Processor: From Noisy Qubits to Fault-Tolerant Machines</title>
+<meta name="description" content="A free online book on how a quantum computer is built, from today's noisy processors to fault-tolerant machines, and what it will be used for. Rigorous science, written for everyone.">
+<style>
+:root{
+  --paper:#faf7f1; --card:#ffffff; --ink:#1b1d2a; --muted:#5d6172; --line:#e2dccf;
+  --accent:#2b3a8c; --accent-soft:#e8ebfa; --warm:#b4532a; --warm-soft:#fbeee6; --green:#1f7a5c; --green-soft:#e3f3ec;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#12131b; --card:#1a1c27; --ink:#ecebe6; --muted:#a2a6b8; --line:#2c2f3f;
+  --accent:#9aa8ff; --accent-soft:#232848; --warm:#f0a078; --warm-soft:#3a251c; --green:#6fd0ab; --green-soft:#17332a;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.125rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.narrow{max-width:42rem}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:600;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin-bottom:.6rem}
+.eyebrow{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);font-weight:600;margin-bottom:.6rem;display:block}
+section.block{padding:4rem 0;border-top:1px solid var(--line)}
+p.lead{font-size:1.2rem;color:var(--muted);margin:.4rem 0 0}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:.9rem}
+.bar .wrap{display:flex;align-items:center;gap:1.2rem;height:3.4rem}
+.bar .brand{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.bar nav{display:flex;gap:1.1rem;overflow-x:auto}
+.bar nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+.bar nav a:hover{color:var(--accent)}
+
+/* hero */
+.hero{padding:5rem 0 4rem;overflow:hidden}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(2.5rem,6vw,3.9rem);letter-spacing:-.025em}
+.hero .sub{font-size:clamp(1.25rem,3vw,1.7rem);color:var(--accent);font-style:italic;margin:.5rem 0 1.6rem}
+.hero p{max-width:36rem}
+.hero .orb{position:absolute;right:0;top:-1.5rem;width:21rem;max-width:55vw;opacity:.9;pointer-events:none}
+@media (max-width:760px){.hero .orb{opacity:.18;right:-8rem}}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem;font-family:var(--sans)}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:.5rem;text-decoration:none;font-weight:600;font-size:.98rem;border:1px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--paper)}
+.btn.ghost{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem;font-family:var(--sans)}
+.stats div{border-top:2px solid var(--ink);padding-top:.6rem}
+.stats b{display:block;font-family:var(--serif);font-size:2.2rem;line-height:1.1}
+.stats span{font-size:.85rem;color:var(--muted)}
+@media (max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* journey */
+.journey{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:.5rem;font-family:var(--sans)}
+.journey li{position:relative}
+.journey a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.8rem .7rem;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.journey a:hover{transform:translateY(-3px);border-color:var(--accent)}
+.journey li:not(:last-child)::after{content:"→";position:absolute;right:-.48rem;top:50%;transform:translate(50%,-50%);color:var(--muted);font-size:.9rem;z-index:1}
+.journey .j-n{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block}
+.journey strong{display:block;font-family:var(--serif);font-size:1.08rem;margin:.15rem 0}
+.journey .j-d{font-size:.8rem;color:var(--muted);line-height:1.35;display:block}
+.journey .now a{background:var(--warm-soft);border-color:var(--warm)}
+.journey .key a{background:var(--accent-soft);border-color:var(--accent)}
+@media (max-width:860px){.journey{grid-template-columns:1fr}.journey li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-.25rem;transform:translate(50%,50%)}}
+.legend{display:flex;flex-wrap:wrap;gap:1.2rem;font-family:var(--sans);font-size:.85rem;color:var(--muted);margin-top:1rem}
+.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:.2rem;margin-right:.4rem;vertical-align:-.05rem;border:1px solid}
+.legend .l-now{background:var(--warm-soft);border-color:var(--warm)}
+.legend .l-key{background:var(--accent-soft);border-color:var(--accent)}
+
+/* layers */
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+@media (max-width:860px){.layers{grid-template-columns:1fr}}
+.layer{background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.3rem;display:flex;flex-direction:column}
+.layer .k{font-family:var(--sans);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.layer h3{font-size:1.3rem;margin:.3rem 0 .2rem}
+.layer .who{font-family:var(--sans);font-size:.85rem;color:var(--muted);margin:0 0 .9rem}
+.layer .ex{margin:auto 0 0;padding-top:.9rem;border-top:1px dashed var(--line);font-size:1rem}
+.layer:nth-child(1) .k{color:var(--green)}.layer:nth-child(2) .k{color:var(--accent)}.layer:nth-child(3) .k{color:var(--warm)}
+.layer .math{font-family:var(--mono);font-size:.95rem;background:var(--paper);border-radius:.4rem;padding:.6rem .7rem;display:block;margin-top:.5rem;overflow-x:auto;white-space:nowrap}
+
+/* chart */
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:2.5rem;align-items:center;margin-top:1.5rem}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.1rem 1.1rem .8rem}
+figure svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+figcaption{font-family:var(--sans);font-size:.8rem;color:var(--muted);margin-top:.5rem;line-height:1.45}
+.badges{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.7rem;font-size:1rem}
+.badges li{display:grid;grid-template-columns:7.2rem 1fr;gap:.8rem;align-items:baseline}
+.badge{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .5rem;border-radius:.3rem;text-align:center}
+.b-demo{background:var(--green-soft);color:var(--green)}.b-road{background:var(--accent-soft);color:var(--accent)}.b-est{background:var(--warm-soft);color:var(--warm)}
+
+/* contents */
+.tools{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.6rem 0 0;font-family:var(--sans)}
+.tools input{flex:1 1 16rem;padding:.7rem .9rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink);font-size:1rem;font-family:inherit}
+.tools input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.tools button{padding:.7rem 1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer}
+.tools button:hover{border-color:var(--accent);color:var(--accent)}
+#nohit{display:none;font-family:var(--sans);color:var(--muted);margin-top:1.5rem}
+.part{margin-top:3rem}
+.part-head{display:grid;grid-template-columns:auto 1fr auto;column-gap:1rem;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:.7rem;margin-bottom:.4rem}
+.part-num{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);font-weight:700}
+.part-head h3{font-size:1.55rem}
+.part-range{font-family:var(--sans);font-size:.82rem;color:var(--muted)}
+.part-head p{grid-column:1/-1;margin:.4rem 0 0;color:var(--muted);font-size:1.02rem;max-width:46rem}
+@media (max-width:600px){.part-head{grid-template-columns:1fr}.part-range{display:none}}
+.chapter{border-bottom:1px solid var(--line)}
+.chapter summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3rem 1fr auto;gap:.6rem;align-items:center;padding:.95rem .3rem}
+.chapter summary::-webkit-details-marker{display:none}
+.chapter summary:hover .ch-title{color:var(--accent)}
+.ch-num{font-family:var(--sans);font-weight:700;font-size:1.25rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.chapter[open] .ch-num{color:var(--accent)}
+.ch-title{display:block;font-size:1.22rem;font-weight:600;line-height:1.25}
+.ch-hook{display:block;color:var(--muted);font-size:.98rem;line-height:1.4;margin-top:.1rem}
+.soon,.read{font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .55rem;border-radius:2rem;white-space:nowrap;text-decoration:none}
+.soon{color:var(--muted);border:1px solid var(--line)}
+.read{background:var(--accent);color:var(--paper)}
+@media (max-width:520px){.soon{display:none}.chapter summary{grid-template-columns:2.4rem 1fr auto}}
+.secs,.subs{list-style:none;margin:0;padding:0}
+.secs{padding:.2rem .3rem 1.2rem 3.6rem;font-size:1.02rem}
+@media (max-width:520px){.secs{padding-left:.3rem}}
+.secs li{display:grid;grid-template-columns:3.2rem 1fr;gap:.4rem;padding:.22rem 0}
+.sn{font-family:var(--sans);font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:.22rem}
+.subs{margin-top:.15rem;font-size:.95rem;color:var(--muted)}
+.subs li{grid-template-columns:3.6rem 1fr;padding:.1rem 0}
+.secs a{color:inherit;text-decoration:none}
+.secs a:hover{color:var(--accent);text-decoration:underline}
+.boxes{list-style:none;margin:.12rem 0 .3rem;padding:0;font-family:var(--sans);font-size:.8rem;color:var(--muted)}
+.secs .boxes li{display:block;padding:.04rem 0 .04rem .95rem;position:relative}
+.boxes li::before{content:"";position:absolute;left:.15rem;top:.62em;width:.34rem;height:.34rem;border-radius:50%;background:var(--accent);opacity:.7}
+.boxes li.bx-note::before{background:var(--warm)}
+.toc-key{font-family:var(--sans);font-size:.85rem;color:var(--muted);margin:.9rem 0 0}
+.toc-key i{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin:0 .3rem 0 .9rem;vertical-align:.05em}
+.hero .byline{font-family:var(--sans);margin:-.9rem 0 1.5rem;font-size:1.05rem;font-weight:600}
+.hero .byline span{display:block;font-weight:400;font-size:.88rem;color:var(--muted);margin-top:.15rem}
+.backm{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+@media (max-width:860px){.backm{grid-template-columns:1fr}}
+.backm li{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1rem}
+.backm .b-k{font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--warm);font-weight:700;display:block}
+.backm strong{display:block;font-size:1.1rem;margin:.15rem 0}
+.backm a{color:var(--accent)}
+.backm span:last-child{font-size:.93rem;color:var(--muted);line-height:1.4;display:block}
+
+footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;font-family:var(--sans);font-size:.88rem;color:var(--muted)}
+footer p{margin:.3rem 0;max-width:46rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.journey a{transition:none}}
+@media print{.bar,.tools,.cta{display:none}details.chapter>ol{display:block}}
+</style>
+<meta name="robots" content="index, follow, noarchive, noimageindex">
+<meta name="googlebot" content="noarchive">
+<style id="protect-css">
+html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,svg,a{-webkit-user-drag:none;user-drag:none}
+#protect-wm{position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Georgia,serif' font-size='17' fill='%23808080'>© 2026 Mainaksh NP Singh · do not copy</text></svg>");background-repeat:repeat}
+@media print{html body>*{display:none!important}html body::before{content:"Copyright © 2026 Mainaksh NP Singh. All rights reserved. Copying, saving and printing of this book are not permitted.";display:block!important;padding:3cm 2cm;font:16pt Georgia,serif;color:#000}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <a class="brand" href="#top">The Quantum Processor</a>
+  <nav aria-label="On this page">
+    <a href="#journey">The journey</a>
+    <a href="#how">How to read</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#contents">Contents</a>
+  </nav>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+  <svg class="orb" viewBox="0 0 400 400" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="1.2" style="color:var(--accent)">
+      <circle cx="200" cy="200" r="150"/>
+      <ellipse cx="200" cy="200" rx="150" ry="48"/>
+      <ellipse cx="200" cy="200" rx="48" ry="150" opacity=".45"/>
+      <line x1="200" y1="30" x2="200" y2="370" stroke-dasharray="4 5" opacity=".6"/>
+    </g>
+    <line x1="200" y1="200" x2="292" y2="96" stroke="var(--warm)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="292" cy="96" r="8" fill="var(--warm)"/>
+    <circle cx="200" cy="200" r="4" fill="var(--accent)"/>
+    <g font-family="Georgia,serif" font-size="20" fill="var(--muted)" font-style="italic">
+      <text x="190" y="24">|0⟩</text><text x="190" y="396">|1⟩</text><text x="304" y="88">|ψ⟩</text>
+    </g>
+  </svg>
+  <span class="eyebrow">A free book, readable online</span>
+  <h1>The Quantum Processor</h1>
+  <p class="sub">From Noisy Qubits to Fault-Tolerant Machines</p>
+  <p class="byline">Mainaksh NP Singh<span>M.Tech, National University of Singapore · B.Tech, National Institute of Technology, Hamirpur (HP)</span></p>
+  <p>Somewhere tonight, inside a refrigerator colder than outer space, a chip is holding a quantum state together for less than a thousandth of a second. Then the state falls apart, and the machine begins again.</p>
+  <p>This book is about that chip. It explains how it is built, why it fails, and what it will take to make it fail so rarely that it can do work no other machine can. You need no physics to start. You will have a good deal of it by the end.</p>
+  <div class="cta">
+    <a class="btn primary" href="#contents">See the contents</a>
+    <a class="btn ghost" href="#how">How to read this book</a>
+  </div>
+  <div class="stats">
+    <div><b>7</b><span>parts, one continuous story</span></div>
+    <div><b>32</b><span>chapters</span></div>
+    <div><b>164</b><span>sections, with 611 sub-sections</span></div>
+    <div><b>0</b><span>prerequisites beyond school mathematics</span></div>
+  </div>
+</div></header>
+
+<section class="block" id="journey"><div class="wrap">
+  <span class="eyebrow">The journey</span>
+  <h2>One machine, built in seven steps</h2>
+  <p class="lead narrow">The book is written in the order you would build the machine. Each part exists because the one before it left a problem unsolved.</p>
+  <ol class="journey"><li class=""><a href="#part-i"><span class="j-n">Part I</span><strong>Why</strong><span class="j-d">The limits of ordinary computers</span></a></li><li class=""><a href="#part-ii"><span class="j-n">Part II</span><strong>The qubit</strong><span class="j-d">Atoms, circuits and light</span></a></li><li class="now"><a href="#part-iii"><span class="j-n">Part III</span><strong>NISQ</strong><span class="j-d">Today&#x27;s noisy processors</span></a></li><li class="key"><a href="#part-iv"><span class="j-n">Part IV</span><strong>Error correction</strong><span class="j-d">Reliability from unreliable parts</span></a></li><li class="key"><a href="#part-v"><span class="j-n">Part V</span><strong>FTQC</strong><span class="j-d">The fault-tolerant machine</span></a></li><li class=""><a href="#part-vi"><span class="j-n">Part VI</span><strong>Applications</strong><span class="j-d">What it is good for</span></a></li><li class=""><a href="#part-vii"><span class="j-n">Part VII</span><strong>Ahead</strong><span class="j-d">What is still unsolved</span></a></li></ol>
+  <div class="legend">
+    <span><i class="l-now"></i>Where the technology is today</span>
+    <span><i class="l-key"></i>The heart of the book: the step from noisy to reliable</span>
+  </div>
+  <div class="narrow" style="margin-top:2rem">
+    <p><strong>NISQ</strong> stands for <em>noisy intermediate-scale quantum</em>: machines with tens to thousands of qubits that make an error roughly once in every few hundred to few thousand operations. <strong>FTQC</strong> stands for <em>fault-tolerant quantum computing</em>: machines that detect and repair their own errors as they run, so a calculation can go on for billions of steps.</p>
+    <p>Getting from the first to the second is the hardest engineering problem in computing today. Parts IV and V walk through it piece by piece.</p>
+  </div>
+</div></section>
+
+<section class="block" id="how"><div class="wrap">
+  <span class="eyebrow">How to read this book</span>
+  <h2>Every idea, told three times</h2>
+  <p class="lead narrow">Each section is written in three layers. Stop at whichever one suits you; the story continues either way. Here is one idea, superposition, in all three.</p>
+  <div class="layers">
+    <article class="layer">
+      <span class="k">Layer 1</span><h3>The picture</h3>
+      <p class="who">Plain language. For every reader.</p>
+      <p class="ex">A spinning coin is neither heads nor tails until it lands. A qubit is a little like that, with one difference that turns out to matter enormously: its two possibilities can cancel each other out, the way two water waves can.</p>
+    </article>
+    <article class="layer">
+      <span class="k">Layer 2</span><h3>The statement</h3>
+      <p class="who">Precise terms. For students and engineers.</p>
+      <p class="ex">A qubit's state is a weighted combination of 0 and 1. The weights are complex numbers called amplitudes. A measurement returns 0 or 1, with probability equal to the squared magnitude of the matching amplitude.</p>
+    </article>
+    <article class="layer">
+      <span class="k">Layer 3</span><h3>The mathematics</h3>
+      <p class="who">In a marked box. Skip it freely.</p>
+      <p class="ex">The state and its normalization:
+        <span class="math">|ψ⟩ = α|0⟩ + β|1⟩</span>
+        <span class="math">|α|² + |β|² = 1,&nbsp; α, β ∈ ℂ</span></p>
+    </article>
+  </div>
+  <p class="narrow" style="margin-top:1.6rem">Along the way you will find diagrams of every device, flowcharts of every procedure, tables that put competing technologies side by side, and graphs drawn from published measurements.</p>
+</div></section>
+
+<section class="block" id="evidence"><div class="wrap">
+  <span class="eyebrow">Evidence</span>
+  <h2>A field that moves this fast needs honest labels</h2>
+  <div class="two">
+    <figure>
+      <svg viewBox="0 0 680 360" role="img" aria-label="Chart: estimated physical qubits needed to factor a 2048-bit RSA number, falling from about one billion in 2012 to twenty million in 2019, under one million in 2025, and about 22,600 in a 2026 estimate for cat-qubit hardware.">
+        <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Physical qubits estimated to factor a 2048-bit RSA number</text>
+        <g stroke="var(--line)" stroke-width="1">
+          <line x1="70" y1="50" x2="640" y2="50"/><line x1="70" y1="102" x2="640" y2="102"/>
+          <line x1="70" y1="154" x2="640" y2="154"/><line x1="70" y1="206" x2="640" y2="206"/>
+          <line x1="70" y1="258" x2="640" y2="258"/><line x1="70" y1="310" x2="640" y2="310" stroke="var(--muted)"/>
+        </g>
+        <g font-size="12" fill="var(--muted)" text-anchor="end">
+          <text x="62" y="54">1 billion</text><text x="62" y="106">100 million</text><text x="62" y="158">10 million</text>
+          <text x="62" y="210">1 million</text><text x="62" y="262">100,000</text><text x="62" y="314">10,000</text>
+        </g>
+        <g font-size="12" fill="var(--muted)" text-anchor="middle">
+          <text x="80" y="332">2012</text><text x="350" y="332">2019</text><text x="581" y="332">2025</text><text x="620" y="332">2026</text>
+        </g>
+        <polyline points="80,50 350,138.3 581,206" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+        <line x1="581" y1="206" x2="620" y2="291.6" stroke="var(--warm)" stroke-width="2.5" stroke-dasharray="5 5"/>
+        <g fill="var(--accent)"><circle cx="80" cy="50" r="6"/><circle cx="350" cy="138.3" r="6"/><circle cx="581" cy="206" r="6"/></g>
+        <circle cx="620" cy="291.6" r="6" fill="var(--card)" stroke="var(--warm)" stroke-width="2.5"/>
+        <g font-size="13" font-weight="600" fill="var(--ink)">
+          <text x="94" y="46">about 1 billion</text>
+          <text x="362" y="132">20 million</text>
+          <text x="571" y="228" text-anchor="end">under 1 million</text>
+          <text x="606" y="288" text-anchor="end" fill="var(--warm)">22,593 (cat qubits)</text>
+        </g>
+        <text x="16" y="354" font-size="11" fill="var(--muted)">Vertical scale is logarithmic: each gridline is ten times the one below.</text>
+      </svg>
+      <figcaption>Every point is a theoretical estimate; no such computation has been run. The first three use one family of hardware assumptions, as summarised by <a href="https://blog.google/security/tracking-cost-of-quantum-factori/">Google Quantum AI</a> (2025). The open marker is an October 2026 estimate by <a href="https://www.hpcwire.com/off-the-wire/alice-bob-reports-lower-quantum-resource-estimates-for-breaking-rsa-2048/">Alice &amp; Bob</a> for a different qubit type, so it is not directly comparable.</figcaption>
+    </figure>
+    <div>
+      <p>In fourteen years, the estimated size of the machine needed to break a common form of internet encryption has fallen more than a thousandfold. The hardware did not shrink. The ideas improved.</p>
+      <p>Numbers like these are easy to misread, so every result in this book carries one of three labels.</p>
+      <ul class="badges">
+        <li><span class="badge b-demo">Demonstrated</span><span>Measured on a real machine and published.</span></li>
+        <li><span class="badge b-road">Roadmap</span><span>What a builder says it plans to deliver, and by when.</span></li>
+        <li><span class="badge b-est">Estimate</span><span>A calculation of what a future machine would need.</span></li>
+      </ul>
+      <p style="margin-top:1.2rem">Each fast-changing figure is dated, and every claim points to its original source.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="contents"><div class="wrap">
+  <span class="eyebrow">Contents</span>
+  <h2>The full index</h2>
+  <p class="lead narrow">Open any chapter to see every section and sub-section, and under each the titled boxes it contains. Every entry is a link to that place in the chapter. All 32 chapters are published. The appendices are in writing.</p>
+  <p class="toc-key">Under each sub-section:<i style="background:var(--accent)"></i>a mathematics box<i style="background:var(--warm)"></i>an “honest labels” note</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search the contents, e.g. surface code, Shor, transmon" aria-label="Search the contents">
+    <button id="openall" type="button">Expand all</button>
+    <button id="closeall" type="button">Collapse all</button>
+  </div>
+  <p id="nohit">Nothing in the index matches that. Try a shorter word.</p>
+
+<section class="part" id="part-i">
+<header class="part-head"><span class="part-num">Part I</span><h3>Why a quantum computer</h3><span class="part-range">Chapters 1–4</span><p>Before building anything, we ask what ordinary computers cannot do, and what rules of nature offer a way past them.</p></header>
+<details class="chapter" id="ch-1"><summary><span class="ch-num">01</span><span class="ch-text"><span class="ch-title">The limits of the classical machine</span><span class="ch-hook">Seventy years of faster chips, and the problems that never got easier.</span></span><a class="read" href="chapter-01.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">1.1</span><span><a href="chapter-01.html#s1-1">What a computer is: bits, logic gates and the transistor</a>
+
+<ol class="subs">
+<li><span class="sn">1.1.1</span><span><a href="chapter-01.html#s1-1-1">The bit</a></span></li>
+<li><span class="sn">1.1.2</span><span><a href="chapter-01.html#s1-1-2">Logic gates</a></span></li>
+<li><span class="sn">1.1.3</span><span><a href="chapter-01.html#s1-1-3">The transistor</a><ol class="boxes"><li class="bx-note"><a href="chapter-01.html#s1-1-3">A point worth pausing on</a></li></ol></span></li>
+<li><span class="sn">1.1.4</span><span><a href="chapter-01.html#s1-1-4">One machine for every task</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">1.2</span><span><a href="chapter-01.html#s1-2">Seventy years of scaling</a>
+
+<ol class="subs">
+<li><span class="sn">1.2.1</span><span><a href="chapter-01.html#s1-2-1">Moore&#x27;s law and Dennard scaling</a><ol class="boxes"><li class="bx-math"><a href="chapter-01.html#s1-2-1">The mathematics: Dennard&#x27;s scaling rules</a></li></ol></span></li>
+<li><span class="sn">1.2.2</span><span><a href="chapter-01.html#s1-2-2">Where the atom ends the road</a><ol class="boxes"><li class="bx-math"><a href="chapter-01.html#s1-2-2">The mathematics: why thin barriers leak</a></li><li class="bx-math"><a href="chapter-01.html#s1-2-2">The mathematics: the Landauer limit</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">1.3</span><span><a href="chapter-01.html#s1-3">Problems that stay hard</a>
+
+<ol class="subs">
+<li><span class="sn">1.3.1</span><span><a href="chapter-01.html#s1-3-1">Complexity in plain terms: polynomial versus exponential</a><ol class="boxes"><li class="bx-note"><a href="chapter-01.html#s1-3-1">Honest labels</a></li></ol></span></li>
+<li><span class="sn">1.3.2</span><span><a href="chapter-01.html#s1-3-2">The many-electron problem: why nature is expensive to simulate</a><ol class="boxes"><li class="bx-math"><a href="chapter-01.html#s1-3-2">The mathematics: the size of a quantum state</a></li><li class="bx-note"><a href="chapter-01.html#s1-3-2">Honest labels</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">1.4</span><span><a href="chapter-01.html#s1-4">Feynman&#x27;s proposal and Deutsch&#x27;s universal quantum computer</a>
+<ol class="boxes"><li class="bx-note"><a href="chapter-01.html#s1-4">What a quantum computer is not</a></li></ol>
+</span></li>
+<li><span class="sn">1.5</span><span><a href="chapter-01.html#s1-5">The plan of the book</a>
+
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-2"><summary><span class="ch-num">02</span><span class="ch-text"><span class="ch-title">The quantum rules</span><span class="ch-hook">The handful of strange, well-tested rules that everything else is built on.</span></span><a class="read" href="chapter-02.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">2.1</span><span><a href="chapter-02.html#s2-1">The experiments that forced a new physics</a>
+
+<ol class="subs">
+<li><span class="sn">2.1.1</span><span><a href="chapter-02.html#s2-1-1">The double slit</a></span></li>
+<li><span class="sn">2.1.2</span><span><a href="chapter-02.html#s2-1-2">The Stern–Gerlach experiment</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">2.2</span><span><a href="chapter-02.html#s2-2">State, amplitude and probability: the Born rule</a>
+<ol class="boxes"><li class="bx-math"><a href="chapter-02.html#s2-2">The mathematics: states and the Born rule</a></li></ol>
+</span></li>
+<li><span class="sn">2.3</span><span><a href="chapter-02.html#s2-3">Superposition, and what it does not mean</a>
+
+</span></li>
+<li><span class="sn">2.4</span><span><a href="chapter-02.html#s2-4">Interference: the real source of quantum advantage</a>
+<ol class="boxes"><li class="bx-math"><a href="chapter-02.html#s2-4">The mathematics: two beam splitters make a certainty</a></li><li class="bx-note"><a href="chapter-02.html#s2-4">Why &quot;it tries every answer at once&quot; is wrong</a></li><li class="bx-note"><a href="chapter-02.html#s2-4">Honest labels</a></li></ol>
+</span></li>
+<li><span class="sn">2.5</span><span><a href="chapter-02.html#s2-5">Measurement and its disturbance</a>
+<ol class="boxes"><li class="bx-note"><a href="chapter-02.html#s2-5">What does a measurement really do?</a></li></ol>
+</span></li>
+<li><span class="sn">2.6</span><span><a href="chapter-02.html#s2-6">Entanglement</a>
+<ol class="boxes"><li class="bx-math"><a href="chapter-02.html#s2-6">The mathematics: a state that cannot be factored</a></li></ol>
+<ol class="subs">
+<li><span class="sn">2.6.1</span><span><a href="chapter-02.html#s2-6-1">Einstein, Podolsky, Rosen and Bell</a><ol class="boxes"><li class="bx-math"><a href="chapter-02.html#s2-6-1">The mathematics: the CHSH inequality</a></li></ol></span></li>
+<li><span class="sn">2.6.2</span><span><a href="chapter-02.html#s2-6-2">The Bell-test experiments</a><ol class="boxes"><li class="bx-note"><a href="chapter-02.html#s2-6-2">Entanglement does not send messages</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">2.7</span><span><a href="chapter-02.html#s2-7">No-cloning: why quantum information cannot be copied</a>
+<ol class="boxes"><li class="bx-math"><a href="chapter-02.html#s2-7">The mathematics: the no-cloning theorem</a></li></ol>
+</span></li>
+<li><span class="sn">2.8</span><span><a href="chapter-02.html#s2-8">Decoherence: how the quantum world turns classical</a>
+<ol class="boxes"><li class="bx-math"><a href="chapter-02.html#s2-8">The mathematics: how the environment removes interference</a></li><li class="bx-note"><a href="chapter-02.html#s2-8">Honest labels</a></li></ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-3"><summary><span class="ch-num">03</span><span class="ch-text"><span class="ch-title">The qubit</span><span class="ch-hook">One unit of quantum information, drawn, written down and counted.</span></span><a class="read" href="chapter-03.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">3.1</span><span><a href="chapter-03.html#s3-1">From bit to qubit: Dirac notation</a>
+
+<ol class="subs">
+<li><span class="sn">3.1.1</span><span><a href="chapter-03.html#s3-1-1">Two levels are enough</a></span></li>
+<li><span class="sn">3.1.2</span><span><a href="chapter-03.html#s3-1-2">A short course in complex numbers</a></span></li>
+<li><span class="sn">3.1.3</span><span><a href="chapter-03.html#s3-1-3">Kets and the state of one qubit</a><ol class="boxes"><li class="bx-math"><a href="chapter-03.html#s3-1-3">The mathematics: kets as vectors</a></li></ol></span></li>
+<li><span class="sn">3.1.4</span><span><a href="chapter-03.html#s3-1-4">Other bases, and a worked example</a><ol class="boxes"><li class="bx-math"><a href="chapter-03.html#s3-1-4">Worked example</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">3.2</span><span><a href="chapter-03.html#s3-2">The Bloch sphere</a>
+<ol class="boxes"><li class="bx-math"><a href="chapter-03.html#s3-2">The mathematics: coordinates on the sphere</a></li></ol>
+<ol class="subs">
+<li><span class="sn">3.2.1</span><span><a href="chapter-03.html#s3-2-1">Reading measurements off the sphere</a><ol class="boxes"><li class="bx-math"><a href="chapter-03.html#s3-2-1">The mathematics: the Born rule on the sphere</a></li></ol></span></li>
+<li><span class="sn">3.2.2</span><span><a href="chapter-03.html#s3-2-2">Motion on the sphere</a></span></li>
+<li><span class="sn">3.2.3</span><span><a href="chapter-03.html#s3-2-3">A bit, a random bit and a qubit</a><ol class="boxes"><li class="bx-note"><a href="chapter-03.html#s3-2-3">A common misunderstanding</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">3.3</span><span><a href="chapter-03.html#s3-3">Many qubits: tensor products and the exponential state space</a>
+
+<ol class="subs">
+<li><span class="sn">3.3.1</span><span><a href="chapter-03.html#s3-3-1">Two qubits</a><ol class="boxes"><li class="bx-math"><a href="chapter-03.html#s3-3-1">The mathematics: the tensor product</a></li></ol></span></li>
+<li><span class="sn">3.3.2</span><span><a href="chapter-03.html#s3-3-2">Measuring one qubit of several</a><ol class="boxes"><li class="bx-math"><a href="chapter-03.html#s3-3-2">The mathematics: a partial measurement</a></li></ol></span></li>
+<li><span class="sn">3.3.3</span><span><a href="chapter-03.html#s3-3-3">The general case: n qubits</a><ol class="boxes"><li class="bx-math"><a href="chapter-03.html#s3-3-3">The mathematics: n-qubit states</a></li><li class="bx-note"><a href="chapter-03.html#s3-3-3">Honest labels: the size of the space is partly an illusion</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">3.4</span><span><a href="chapter-03.html#s3-4">Pure and mixed states: the density matrix</a>
+
+<ol class="subs">
+<li><span class="sn">3.4.1</span><span><a href="chapter-03.html#s3-4-1">Superposition against mixture</a><ol class="boxes"><li class="bx-math"><a href="chapter-03.html#s3-4-1">The mathematics: the density matrix</a></li></ol></span></li>
+<li><span class="sn">3.4.2</span><span><a href="chapter-03.html#s3-4-2">The Bloch ball</a><ol class="boxes"><li class="bx-math"><a href="chapter-03.html#s3-4-2">The mathematics: the Bloch vector of a mixed state</a></li></ol></span></li>
+<li><span class="sn">3.4.3</span><span><a href="chapter-03.html#s3-4-3">Half of an entangled pair</a><ol class="boxes"><li class="bx-math"><a href="chapter-03.html#s3-4-3">The mathematics: the reduced state of a Bell pair</a></li></ol></span></li>
+<li><span class="sn">3.4.4</span><span><a href="chapter-03.html#s3-4-4">Decoherence, seen in the ball</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">3.5</span><span><a href="chapter-03.html#s3-5">How much information a qubit holds: Holevo&#x27;s bound</a>
+<ol class="boxes"><li class="bx-math"><a href="chapter-03.html#s3-5">The mathematics: Holevo&#x27;s bound</a></li></ol>
+<ol class="subs">
+<li><span class="sn">3.5.1</span><span><a href="chapter-03.html#s3-5-1">Two things that seem to break the rule and do not</a></span></li>
+<li><span class="sn">3.5.2</span><span><a href="chapter-03.html#s3-5-2">Learning a state takes many copies</a></span></li>
+<li><span class="sn">3.5.3</span><span><a href="chapter-03.html#s3-5-3">A space to compute in</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-4"><summary><span class="ch-num">04</span><span class="ch-text"><span class="ch-title">Gates, circuits and computation</span><span class="ch-hook">How you steer quantum states to make a calculation happen.</span></span><a class="read" href="chapter-04.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">4.1</span><span><a href="chapter-04.html#s4-1">Unitary evolution and reversibility</a>
+<ol class="boxes"><li class="bx-math"><a href="chapter-04.html#s4-1">The mathematics: unitary matrices</a></li></ol>
+</span></li>
+<li><span class="sn">4.2</span><span><a href="chapter-04.html#s4-2">Single-qubit gates: Pauli, Hadamard, phase and T</a>
+<ol class="boxes"><li class="bx-math"><a href="chapter-04.html#s4-2">The mathematics: rotations and useful identities</a></li></ol>
+<ol class="subs">
+<li><span class="sn">4.2.1</span><span><a href="chapter-04.html#s4-2-1">How a gate is physically performed</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">4.3</span><span><a href="chapter-04.html#s4-3">Two-qubit gates: CNOT, CZ and the creation of entanglement</a>
+
+<ol class="subs">
+<li><span class="sn">4.3.1</span><span><a href="chapter-04.html#s4-3-1">The CNOT gate</a></span></li>
+<li><span class="sn">4.3.2</span><span><a href="chapter-04.html#s4-3-2">Circuit diagrams</a></span></li>
+<li><span class="sn">4.3.3</span><span><a href="chapter-04.html#s4-3-3">Making entanglement, step by step</a><ol class="boxes"><li class="bx-note"><a href="chapter-04.html#s4-3-3">The CNOT does not copy</a></li></ol></span></li>
+<li><span class="sn">4.3.4</span><span><a href="chapter-04.html#s4-3-4">Phase kickback</a><ol class="boxes"><li class="bx-math"><a href="chapter-04.html#s4-3-4">The mathematics: phase kickback</a></li></ol></span></li>
+<li><span class="sn">4.3.5</span><span><a href="chapter-04.html#s4-3-5">Other two-qubit gates, and what hardware actually provides</a></span></li>
+<li><span class="sn">4.3.6</span><span><a href="chapter-04.html#s4-3-6">A complete example: teleportation as a circuit</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">4.4</span><span><a href="chapter-04.html#s4-4">Universality</a>
+
+<ol class="subs">
+<li><span class="sn">4.4.1</span><span><a href="chapter-04.html#s4-4-1">Universal gate sets and the Solovay–Kitaev theorem</a><ol class="boxes"><li class="bx-note"><a href="chapter-04.html#s4-4-1">Honest labels: universal does not mean efficient</a></li></ol></span></li>
+<li><span class="sn">4.4.2</span><span><a href="chapter-04.html#s4-4-2">The Clifford group and the Gottesman–Knill theorem</a><ol class="boxes"><li class="bx-math"><a href="chapter-04.html#s4-4-2">The mathematics: stabilizers</a></li></ol></span></li>
+<li><span class="sn">4.4.3</span><span><a href="chapter-04.html#s4-4-3">Why the T gate is the expensive one</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">4.5</span><span><a href="chapter-04.html#s4-5">The circuit model and its alternatives</a>
+
+</span></li>
+<li><span class="sn">4.6</span><span><a href="chapter-04.html#s4-6">What quantum computers can and cannot do: BQP among the complexity classes</a>
+<ol class="boxes"><li class="bx-note"><a href="chapter-04.html#s4-6">Honest labels: where the strongest evidence comes from</a></li></ol>
+</span></li>
+<li><span class="sn">4.7</span><span><a href="chapter-04.html#s4-7">First algorithms: Deutsch–Jozsa, Bernstein–Vazirani, Simon</a>
+
+<ol class="subs">
+<li><span class="sn">4.7.1</span><span><a href="chapter-04.html#s4-7-1">The rules of the game: black boxes and queries</a><ol class="boxes"><li class="bx-math"><a href="chapter-04.html#s4-7-1">The mathematics: the quantum oracle</a></li></ol></span></li>
+<li><span class="sn">4.7.2</span><span><a href="chapter-04.html#s4-7-2">Deutsch&#x27;s algorithm: one question instead of two</a><ol class="boxes"><li class="bx-math"><a href="chapter-04.html#s4-7-2">The mathematics: Deutsch&#x27;s algorithm</a></li></ol></span></li>
+<li><span class="sn">4.7.3</span><span><a href="chapter-04.html#s4-7-3">Deutsch–Jozsa: the same trick on many bits</a><ol class="boxes"><li class="bx-note"><a href="chapter-04.html#s4-7-3">Honest labels</a></li></ol></span></li>
+<li><span class="sn">4.7.4</span><span><a href="chapter-04.html#s4-7-4">Bernstein–Vazirani: reading a hidden number in one go</a></span></li>
+<li><span class="sn">4.7.5</span><span><a href="chapter-04.html#s4-7-5">Simon&#x27;s algorithm: the first exponential advantage</a><ol class="boxes"><li class="bx-math"><a href="chapter-04.html#s4-7-5">The mathematics: the Hadamard transform and Simon&#x27;s clue</a></li></ol></span></li>
+</ol>
+</span></li>
+</ol></details>
+</section>
+<section class="part" id="part-ii">
+<header class="part-head"><span class="part-num">Part II</span><h3>The physical qubit</h3><span class="part-range">Chapters 5–12</span><p>A qubit on paper is perfect. A qubit in a laboratory is an atom, a circuit or a particle of light, and each has its own temper.</p></header>
+<details class="chapter" id="ch-5"><summary><span class="ch-num">05</span><span class="ch-text"><span class="ch-title">What makes a good qubit</span><span class="ch-hook">The scorecard every candidate must face.</span></span><a class="read" href="chapter-05.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">5.1</span><span><a href="chapter-05.html#s5-1">The DiVincenzo criteria</a>
+<ol class="boxes"><li class="bx-math"><a href="chapter-05.html#s5-1">The mathematics: why some qubits must be so cold</a></li></ol>
+<ol class="subs">
+<li><span class="sn">5.1.1</span><span><a href="chapter-05.html#s5-1-1">What fault tolerance adds to the list</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">5.2</span><span><a href="chapter-05.html#s5-2">Coherence: T₁, T₂ and their physical origins</a>
+
+<ol class="subs">
+<li><span class="sn">5.2.1</span><span><a href="chapter-05.html#s5-2-1">T₁: how long a qubit holds its energy</a></span></li>
+<li><span class="sn">5.2.2</span><span><a href="chapter-05.html#s5-2-2">T₂: how long a qubit keeps its phase</a><ol class="boxes"><li class="bx-math"><a href="chapter-05.html#s5-2-2">The mathematics: how T₁ and T₂ are related</a></li></ol></span></li>
+<li><span class="sn">5.2.3</span><span><a href="chapter-05.html#s5-2-3">The number that matters: gates per lifetime</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">5.3</span><span><a href="chapter-05.html#s5-3">Fidelity: gate, state preparation and measurement errors</a>
+<ol class="boxes"><li class="bx-math"><a href="chapter-05.html#s5-3">The mathematics: fidelity</a></li></ol>
+<ol class="subs">
+<li><span class="sn">5.3.1</span><span><a href="chapter-05.html#s5-3-1">Four kinds of operation, four error rates</a><ol class="boxes"><li class="bx-note"><a href="chapter-05.html#s5-3-1">Honest labels: the best pair is not the whole processor</a></li></ol></span></li>
+<li><span class="sn">5.3.2</span><span><a href="chapter-05.html#s5-3-2">Why the numbers have to be so good</a></span></li>
+<li><span class="sn">5.3.3</span><span><a href="chapter-05.html#s5-3-3">Two kinds of error that fidelity does not distinguish</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">5.4</span><span><a href="chapter-05.html#s5-4">Noise as mathematics: quantum channels, Pauli errors, leakage and erasure</a>
+
+<ol class="subs">
+<li><span class="sn">5.4.1</span><span><a href="chapter-05.html#s5-4-1">The standard channels</a><ol class="boxes"><li class="bx-math"><a href="chapter-05.html#s5-4-1">The mathematics: quantum channels</a></li></ol></span></li>
+<li><span class="sn">5.4.2</span><span><a href="chapter-05.html#s5-4-2">Why every error can be treated as a Pauli error</a></span></li>
+<li><span class="sn">5.4.3</span><span><a href="chapter-05.html#s5-4-3">Errors that are not Pauli errors: leakage and loss</a></span></li>
+<li><span class="sn">5.4.4</span><span><a href="chapter-05.html#s5-4-4">Erasure: the error that tells you where it is</a></span></li>
+<li><span class="sn">5.4.5</span><span><a href="chapter-05.html#s5-4-5">Errors that come together</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">5.5</span><span><a href="chapter-05.html#s5-5">Speed, connectivity and scale: the trade-offs every platform faces</a>
+
+<ol class="subs">
+<li><span class="sn">5.5.1</span><span><a href="chapter-05.html#s5-5-1">Speed</a></span></li>
+<li><span class="sn">5.5.2</span><span><a href="chapter-05.html#s5-5-2">Connectivity</a></span></li>
+<li><span class="sn">5.5.3</span><span><a href="chapter-05.html#s5-5-3">Scale</a></span></li>
+<li><span class="sn">5.5.4</span><span><a href="chapter-05.html#s5-5-4">How to read a qubit&#x27;s data sheet</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-6"><summary><span class="ch-num">06</span><span class="ch-text"><span class="ch-title">Superconducting circuits</span><span class="ch-hook">Electrical circuits, cooled until they behave like single atoms.</span></span><a class="read" href="chapter-06.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">6.1</span><span><a href="chapter-06.html#s6-1">Superconductivity and the Josephson junction</a>
+
+<ol class="subs">
+<li><span class="sn">6.1.1</span><span><a href="chapter-06.html#s6-1-1">Metal without resistance</a></span></li>
+<li><span class="sn">6.1.2</span><span><a href="chapter-06.html#s6-1-2">The Josephson junction</a><ol class="boxes"><li class="bx-math"><a href="chapter-06.html#s6-1-2">The mathematics: the Josephson relations</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">6.2</span><span><a href="chapter-06.html#s6-2">From LC oscillator to artificial atom</a>
+
+<ol class="subs">
+<li><span class="sn">6.2.0</span><span><a href="chapter-06.html#s6-2-0">Why an ordinary circuit will not do</a></span></li>
+<li><span class="sn">6.2.1</span><span><a href="chapter-06.html#s6-2-1">The Cooper-pair box and charge noise</a></span></li>
+<li><span class="sn">6.2.2</span><span><a href="chapter-06.html#s6-2-2">The transmon</a><ol class="boxes"><li class="bx-math"><a href="chapter-06.html#s6-2-2">The mathematics: the transmon</a></li></ol></span></li>
+<li><span class="sn">6.2.3</span><span><a href="chapter-06.html#s6-2-3">Fluxonium and other protected designs</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">6.3</span><span><a href="chapter-06.html#s6-3">Circuit quantum electrodynamics: control and readout</a>
+
+<ol class="subs">
+<li><span class="sn">6.3.1</span><span><a href="chapter-06.html#s6-3-1">Control</a></span></li>
+<li><span class="sn">6.3.2</span><span><a href="chapter-06.html#s6-3-2">Readout</a><ol class="boxes"><li class="bx-math"><a href="chapter-06.html#s6-3-2">The mathematics: dispersive readout</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">6.4</span><span><a href="chapter-06.html#s6-4">Two-qubit gates: fixed-frequency, tunable and coupler-based</a>
+
+</span></li>
+<li><span class="sn">6.5</span><span><a href="chapter-06.html#s6-5">Fabrication: materials, junctions and loss</a>
+
+<ol class="subs">
+<li><span class="sn">6.5.1</span><span><a href="chapter-06.html#s6-5-1">Making junctions</a></span></li>
+<li><span class="sn">6.5.2</span><span><a href="chapter-06.html#s6-5-2">Where the energy goes</a></span></li>
+<li><span class="sn">6.5.3</span><span><a href="chapter-06.html#s6-5-3">Building upward</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">6.6</span><span><a href="chapter-06.html#s6-6">The dilution refrigerator and the cryogenic stack</a>
+
+<ol class="subs">
+<li><span class="sn">6.6.1</span><span><a href="chapter-06.html#s6-6-1">How it cools</a></span></li>
+<li><span class="sn">6.6.2</span><span><a href="chapter-06.html#s6-6-2">The heat budget</a><ol class="boxes"><li class="bx-note"><a href="chapter-06.html#s6-6-2">Honest labels</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">6.7</span><span><a href="chapter-06.html#s6-7">Bosonic qubits: cat and dual-rail encodings in a cavity</a>
+
+<ol class="subs">
+<li><span class="sn">6.7.1</span><span><a href="chapter-06.html#s6-7-1">Cat qubits</a></span></li>
+<li><span class="sn">6.7.2</span><span><a href="chapter-06.html#s6-7-2">Dual-rail qubits</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-7"><summary><span class="ch-num">07</span><span class="ch-text"><span class="ch-title">Trapped ions</span><span class="ch-hook">Single charged atoms, held in empty space by electric fields.</span></span><a class="read" href="chapter-07.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">7.1</span><span><a href="chapter-07.html#s7-1">Trapping a single atom: the Paul trap</a>
+
+<ol class="subs">
+<li><span class="sn">7.1.1</span><span><a href="chapter-07.html#s7-1-1">Why a charge cannot simply be held still</a><ol class="boxes"><li class="bx-math"><a href="chapter-07.html#s7-1-1">The mathematics: the trapping potential</a></li></ol></span></li>
+<li><span class="sn">7.1.2</span><span><a href="chapter-07.html#s7-1-2">From one ion to a row of them</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">7.2</span><span><a href="chapter-07.html#s7-2">Hyperfine and optical qubits</a>
+
+<ol class="subs">
+<li><span class="sn">7.2.1</span><span><a href="chapter-07.html#s7-2-1">Hyperfine qubits</a></span></li>
+<li><span class="sn">7.2.2</span><span><a href="chapter-07.html#s7-2-2">Optical qubits</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">7.3</span><span><a href="chapter-07.html#s7-3">Laser cooling, state preparation and readout</a>
+
+<ol class="subs">
+<li><span class="sn">7.3.1</span><span><a href="chapter-07.html#s7-3-1">Cooling with light</a></span></li>
+<li><span class="sn">7.3.2</span><span><a href="chapter-07.html#s7-3-2">Setting the state</a></span></li>
+<li><span class="sn">7.3.3</span><span><a href="chapter-07.html#s7-3-3">Reading the state</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">7.4</span><span><a href="chapter-07.html#s7-4">Entangling through shared motion: the Mølmer–Sørensen gate</a>
+
+<ol class="subs">
+<li><span class="sn">7.4.1</span><span><a href="chapter-07.html#s7-4-1">The motion as a messenger</a></span></li>
+<li><span class="sn">7.4.2</span><span><a href="chapter-07.html#s7-4-2">A gate that works on warm ions</a><ol class="boxes"><li class="bx-math"><a href="chapter-07.html#s7-4-2">The mathematics: the Mølmer–Sørensen gate</a></li></ol></span></li>
+<li><span class="sn">7.4.3</span><span><a href="chapter-07.html#s7-4-3">What limits the gate, and gates without lasers</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">7.5</span><span><a href="chapter-07.html#s7-5">Scaling: the QCCD architecture, junctions and ion shuttling</a>
+
+<ol class="subs">
+<li><span class="sn">7.5.1</span><span><a href="chapter-07.html#s7-5-1">Why a long row will not do</a></span></li>
+<li><span class="sn">7.5.2</span><span><a href="chapter-07.html#s7-5-2">The quantum charge-coupled device</a><ol class="boxes"><li class="bx-note"><a href="chapter-07.html#s7-5-2">Honest labels</a></li></ol></span></li>
+<li><span class="sn">7.5.3</span><span><a href="chapter-07.html#s7-5-3">The price of moving atoms</a></span></li>
+<li><span class="sn">7.5.4</span><span><a href="chapter-07.html#s7-5-4">Beyond one chip</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-8"><summary><span class="ch-num">08</span><span class="ch-text"><span class="ch-title">Neutral atoms</span><span class="ch-hook">Hundreds of atoms arranged by laser light, and moved mid-calculation.</span></span><a class="read" href="chapter-08.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">8.1</span><span><a href="chapter-08.html#s8-1">Optical tweezers and atom arrays</a>
+
+<ol class="subs">
+<li><span class="sn">8.1.1</span><span><a href="chapter-08.html#s8-1-1">Holding an atom with light</a></span></li>
+<li><span class="sn">8.1.2</span><span><a href="chapter-08.html#s8-1-2">From a random catch to a perfect array</a></span></li>
+<li><span class="sn">8.1.3</span><span><a href="chapter-08.html#s8-1-3">Which atoms, and which qubit</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">8.2</span><span><a href="chapter-08.html#s8-2">Rydberg states and the blockade gate</a>
+
+<ol class="subs">
+<li><span class="sn">8.2.1</span><span><a href="chapter-08.html#s8-2-1">Giant atoms</a></span></li>
+<li><span class="sn">8.2.2</span><span><a href="chapter-08.html#s8-2-2">The blockade</a></span></li>
+<li><span class="sn">8.2.3</span><span><a href="chapter-08.html#s8-2-3">From blockade to gate</a><ol class="boxes"><li class="bx-math"><a href="chapter-08.html#s8-2-3">The mathematics: the blockade and the CZ gate</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">8.3</span><span><a href="chapter-08.html#s8-3">Reconfigurable arrays: moving qubits during a computation</a>
+
+<ol class="subs">
+<li><span class="sn">8.3.1</span><span><a href="chapter-08.html#s8-3-1">The zoned architecture</a></span></li>
+<li><span class="sn">8.3.2</span><span><a href="chapter-08.html#s8-3-2">Why mobility matters so much</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">8.4</span><span><a href="chapter-08.html#s8-4">Atom loss, mid-circuit readout and continuous reloading</a>
+
+<ol class="subs">
+<li><span class="sn">8.4.1</span><span><a href="chapter-08.html#s8-4-1">Reading atoms</a></span></li>
+<li><span class="sn">8.4.2</span><span><a href="chapter-08.html#s8-4-2">The leaking register</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">8.5</span><span><a href="chapter-08.html#s8-5">Analog simulation versus digital operation</a>
+
+<ol class="subs">
+<li><span class="sn">8.5.1</span><span><a href="chapter-08.html#s8-5-1">Letting the atoms be the model</a><ol class="boxes"><li class="bx-math"><a href="chapter-08.html#s8-5-1">The mathematics: the Rydberg array as a model magnet</a></li></ol></span></li>
+<li><span class="sn">8.5.2</span><span><a href="chapter-08.html#s8-5-2">The two modes compared</a><ol class="boxes"><li class="bx-note"><a href="chapter-08.html#s8-5-2">Honest labels</a></li></ol></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-9"><summary><span class="ch-num">09</span><span class="ch-text"><span class="ch-title">Photons</span><span class="ch-hook">Computing with particles of light that never sit still.</span></span><a class="read" href="chapter-09.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">9.1</span><span><a href="chapter-09.html#s9-1">The photon as a qubit: path, polarization and time-bin encodings</a>
+
+</span></li>
+<li><span class="sn">9.2</span><span><a href="chapter-09.html#s9-2">Sources, detectors and loss</a>
+
+<ol class="subs">
+<li><span class="sn">9.2.1</span><span><a href="chapter-09.html#s9-2-1">When two photons do affect each other</a><ol class="boxes"><li class="bx-math"><a href="chapter-09.html#s9-2-1">The mathematics: two photons at a beam splitter</a></li></ol></span></li>
+<li><span class="sn">9.2.2</span><span><a href="chapter-09.html#s9-2-2">Making single photons</a></span></li>
+<li><span class="sn">9.2.3</span><span><a href="chapter-09.html#s9-2-3">Detecting single photons</a><ol class="boxes"><li class="bx-note"><a href="chapter-09.html#s9-2-3">Honest labels: &quot;room temperature&quot; needs a footnote</a></li></ol></span></li>
+<li><span class="sn">9.2.4</span><span><a href="chapter-09.html#s9-2-4">Loss</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">9.3</span><span><a href="chapter-09.html#s9-3">Linear-optical computing: the KLM scheme</a>
+
+<ol class="subs">
+<li><span class="sn">9.3.1</span><span><a href="chapter-09.html#s9-3-1">Measurement as a substitute for interaction</a></span></li>
+<li><span class="sn">9.3.2</span><span><a href="chapter-09.html#s9-3-2">The price: gates that usually fail</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">9.4</span><span><a href="chapter-09.html#s9-4">Measurement-based and fusion-based computation</a>
+
+<ol class="subs">
+<li><span class="sn">9.4.1</span><span><a href="chapter-09.html#s9-4-1">Computing by measurement alone</a></span></li>
+<li><span class="sn">9.4.2</span><span><a href="chapter-09.html#s9-4-2">Fusion</a></span></li>
+<li><span class="sn">9.4.3</span><span><a href="chapter-09.html#s9-4-3">Fusion-based quantum computing</a><ol class="boxes"><li class="bx-note"><a href="chapter-09.html#s9-4-3">Honest labels: where the difficulty has gone</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">9.5</span><span><a href="chapter-09.html#s9-5">Continuous variables and the GKP state</a>
+
+<ol class="subs">
+<li><span class="sn">9.5.1</span><span><a href="chapter-09.html#s9-5-1">Light as a wave: squeezing</a></span></li>
+<li><span class="sn">9.5.2</span><span><a href="chapter-09.html#s9-5-2">Why that is not enough</a></span></li>
+<li><span class="sn">9.5.3</span><span><a href="chapter-09.html#s9-5-3">The GKP state</a><ol class="boxes"><li class="bx-math"><a href="chapter-09.html#s9-5-3">The mathematics: the GKP code</a></li></ol></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-10"><summary><span class="ch-num">10</span><span class="ch-text"><span class="ch-title">Spins in solids</span><span class="ch-hook">Qubits made the way transistors are made.</span></span><a class="read" href="chapter-10.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">10.1</span><span><a href="chapter-10.html#s10-1">Silicon quantum dots and donor spins</a>
+
+<ol class="subs">
+<li><span class="sn">10.1.1</span><span><a href="chapter-10.html#s10-1-1">The qubit that nature provides</a><ol class="boxes"><li class="bx-math"><a href="chapter-10.html#s10-1-1">The mathematics: the Zeeman energy</a></li></ol></span></li>
+<li><span class="sn">10.1.2</span><span><a href="chapter-10.html#s10-1-2">A transistor that holds one electron</a></span></li>
+<li><span class="sn">10.1.3</span><span><a href="chapter-10.html#s10-1-3">The hostile crystal</a></span></li>
+<li><span class="sn">10.1.4</span><span><a href="chapter-10.html#s10-1-4">Turning one spin</a></span></li>
+<li><span class="sn">10.1.5</span><span><a href="chapter-10.html#s10-1-5">Two spins: the exchange gate</a><ol class="boxes"><li class="bx-math"><a href="chapter-10.html#s10-1-5">The mathematics: exchange</a></li></ol></span></li>
+<li><span class="sn">10.1.6</span><span><a href="chapter-10.html#s10-1-6">Reading a single spin</a></span></li>
+<li><span class="sn">10.1.7</span><span><a href="chapter-10.html#s10-1-7">Donors: a qubit that is a single atom</a></span></li>
+<li><span class="sn">10.1.8</span><span><a href="chapter-10.html#s10-1-8">Other spins: holes, germanium and encoded qubits</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">10.2</span><span><a href="chapter-10.html#s10-2">Compatibility with semiconductor manufacturing</a>
+
+<ol class="subs">
+<li><span class="sn">10.2.1</span><span><a href="chapter-10.html#s10-2-1">The argument from size</a></span></li>
+<li><span class="sn">10.2.2</span><span><a href="chapter-10.html#s10-2-2">What the factories have shown</a></span></li>
+<li><span class="sn">10.2.3</span><span><a href="chapter-10.html#s10-2-3">Hot qubits</a></span></li>
+<li><span class="sn">10.2.4</span><span><a href="chapter-10.html#s10-2-4">What the argument leaves out</a><ol class="boxes"><li class="bx-note"><a href="chapter-10.html#s10-2-4">Honest labels: the size of the gap</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">10.3</span><span><a href="chapter-10.html#s10-3">Colour centres in diamond and silicon carbide</a>
+
+<ol class="subs">
+<li><span class="sn">10.3.1</span><span><a href="chapter-10.html#s10-3-1">An atom trapped in a gemstone</a><ol class="boxes"><li class="bx-math"><a href="chapter-10.html#s10-3-1">The mathematics: the NV spin</a></li></ol></span></li>
+<li><span class="sn">10.3.2</span><span><a href="chapter-10.html#s10-3-2">A register of nuclear spins</a></span></li>
+<li><span class="sn">10.3.3</span><span><a href="chapter-10.html#s10-3-3">Linking nodes with light</a></span></li>
+<li><span class="sn">10.3.4</span><span><a href="chapter-10.html#s10-3-4">Better emitters, and other crystals</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-11"><summary><span class="ch-num">11</span><span class="ch-text"><span class="ch-title">Topological qubits</span><span class="ch-hook">The boldest idea in the field, and its most disputed evidence.</span></span><a class="read" href="chapter-11.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">11.1</span><span><a href="chapter-11.html#s11-1">Protection by topology: anyons and braiding</a>
+
+<ol class="subs">
+<li><span class="sn">11.1.1</span><span><a href="chapter-11.html#s11-1-1">What &quot;topological&quot; means</a></span></li>
+<li><span class="sn">11.1.2</span><span><a href="chapter-11.html#s11-1-2">The proof that nature allows it</a></span></li>
+<li><span class="sn">11.1.3</span><span><a href="chapter-11.html#s11-1-3">Particles that remember being exchanged</a><ol class="boxes"><li class="bx-math"><a href="chapter-11.html#s11-1-3">The mathematics: exchange</a></li></ol></span></li>
+<li><span class="sn">11.1.4</span><span><a href="chapter-11.html#s11-1-4">Non-Abelian anyons</a><ol class="boxes"><li class="bx-math"><a href="chapter-11.html#s11-1-4">The mathematics: the simplest non-Abelian anyons</a></li></ol></span></li>
+<li><span class="sn">11.1.5</span><span><a href="chapter-11.html#s11-1-5">Computing with braids</a></span></li>
+<li><span class="sn">11.1.6</span><span><a href="chapter-11.html#s11-1-6">How strong is the protection?</a><ol class="boxes"><li class="bx-math"><a href="chapter-11.html#s11-1-6">The mathematics: the two exponentials</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">11.2</span><span><a href="chapter-11.html#s11-2">Majorana zero modes in nanowires</a>
+
+<ol class="subs">
+<li><span class="sn">11.2.1</span><span><a href="chapter-11.html#s11-2-1">Majorana&#x27;s particle</a></span></li>
+<li><span class="sn">11.2.2</span><span><a href="chapter-11.html#s11-2-2">Half an electron</a><ol class="boxes"><li class="bx-math"><a href="chapter-11.html#s11-2-2">The mathematics: Majorana operators</a></li></ol></span></li>
+<li><span class="sn">11.2.3</span><span><a href="chapter-11.html#s11-2-3">Kitaev&#x27;s chain</a></span></li>
+<li><span class="sn">11.2.4</span><span><a href="chapter-11.html#s11-2-4">The recipe</a><ol class="boxes"><li class="bx-math"><a href="chapter-11.html#s11-2-4">The mathematics: the condition</a></li></ol></span></li>
+<li><span class="sn">11.2.5</span><span><a href="chapter-11.html#s11-2-5">How such a computer would work</a></span></li>
+<li><span class="sn">11.2.6</span><span><a href="chapter-11.html#s11-2-6">The numbers that decide it</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">11.3</span><span><a href="chapter-11.html#s11-3">The experimental record and the scientific dispute</a>
+
+<ol class="subs">
+<li><span class="sn">11.3.1</span><span><a href="chapter-11.html#s11-3-1">2012: a peak at zero</a></span></li>
+<li><span class="sn">11.3.2</span><span><a href="chapter-11.html#s11-3-2">2018 to 2021: the retraction</a><ol class="boxes"><li class="bx-note"><a href="chapter-11.html#s11-3-2">Honest labels: what the retraction does and does not show</a></li></ol></span></li>
+<li><span class="sn">11.3.3</span><span><a href="chapter-11.html#s11-3-3">A protocol in place of a peak</a></span></li>
+<li><span class="sn">11.3.4</span><span><a href="chapter-11.html#s11-3-4">2025: Majorana 1</a></span></li>
+<li><span class="sn">11.3.5</span><span><a href="chapter-11.html#s11-3-5">2026: the critique in print, and Majorana 2</a></span></li>
+<li><span class="sn">11.3.6</span><span><a href="chapter-11.html#s11-3-6">What would settle it</a></span></li>
+<li><span class="sn">11.3.7</span><span><a href="chapter-11.html#s11-3-7">Other routes to the same physics</a><ol class="boxes"><li class="bx-note"><a href="chapter-11.html#s11-3-7">Honest labels: simulated anyons are not protected qubits</a></li></ol></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-12"><summary><span class="ch-num">12</span><span class="ch-text"><span class="ch-title">The platforms compared</span><span class="ch-hook">One table, every contender, no favourites.</span></span><a class="read" href="chapter-12.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">12.1</span><span><a href="chapter-12.html#s12-1">A common scorecard: fidelity, speed, connectivity, scale</a>
+
+<ol class="subs">
+<li><span class="sn">12.1.1</span><span><a href="chapter-12.html#s12-1-1">How to read a number</a></span></li>
+<li><span class="sn">12.1.2</span><span><a href="chapter-12.html#s12-1-2">Fidelity</a><ol class="boxes"><li class="bx-math"><a href="chapter-12.html#s12-1-2">The mathematics: what a better gate buys</a></li></ol></span></li>
+<li><span class="sn">12.1.3</span><span><a href="chapter-12.html#s12-1-3">Speed</a><ol class="boxes"><li class="bx-math"><a href="chapter-12.html#s12-1-3">The mathematics: the cost of a slow clock</a></li></ol></span></li>
+<li><span class="sn">12.1.4</span><span><a href="chapter-12.html#s12-1-4">Connectivity</a><ol class="boxes"><li class="bx-math"><a href="chapter-12.html#s12-1-4">The mathematics: the cost of distance on a grid</a></li></ol></span></li>
+<li><span class="sn">12.1.5</span><span><a href="chapter-12.html#s12-1-5">Scale</a></span></li>
+<li><span class="sn">12.1.6</span><span><a href="chapter-12.html#s12-1-6">The whole scorecard</a></span></li>
+<li><span class="sn">12.1.7</span><span><a href="chapter-12.html#s12-1-7">The supporting operations</a></span></li>
+<li><span class="sn">12.1.8</span><span><a href="chapter-12.html#s12-1-8">The machine around the qubit</a></span></li>
+<li><span class="sn">12.1.9</span><span><a href="chapter-12.html#s12-1-9">The direction of travel</a></span></li>
+<li><span class="sn">12.1.10</span><span><a href="chapter-12.html#s12-1-10">The scoreboard that will decide</a><ol class="boxes"><li class="bx-note"><a href="chapter-12.html#s12-1-10">Honest labels: counting logical qubits</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">12.2</span><span><a href="chapter-12.html#s12-2">Why no platform has yet won</a>
+
+<ol class="subs">
+<li><span class="sn">12.2.1</span><span><a href="chapter-12.html#s12-2-1">The trade-offs are physics, not accident</a></span></li>
+<li><span class="sn">12.2.2</span><span><a href="chapter-12.html#s12-2-2">Each platform has a different wall</a></span></li>
+<li><span class="sn">12.2.3</span><span><a href="chapter-12.html#s12-2-3">The goalposts move</a></span></li>
+<li><span class="sn">12.2.4</span><span><a href="chapter-12.html#s12-2-4">What the evaluators concluded</a></span></li>
+<li><span class="sn">12.2.5</span><span><a href="chapter-12.html#s12-2-5">Contests within the contests</a></span></li>
+<li><span class="sn">12.2.6</span><span><a href="chapter-12.html#s12-2-6">Does one have to win?</a></span></li>
+<li><span class="sn">12.2.7</span><span><a href="chapter-12.html#s12-2-7">What to watch for</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">12.3</span><span><a href="chapter-12.html#s12-3">Hybrid and modular approaches</a>
+
+<ol class="subs">
+<li><span class="sn">12.3.1</span><span><a href="chapter-12.html#s12-3-1">Division of labour</a></span></li>
+<li><span class="sn">12.3.2</span><span><a href="chapter-12.html#s12-3-2">Why modules</a></span></li>
+<li><span class="sn">12.3.3</span><span><a href="chapter-12.html#s12-3-3">A gate without a connection</a><ol class="boxes"><li class="bx-math"><a href="chapter-12.html#s12-3-3">The mathematics: the price of a remote gate</a></li></ol></span></li>
+<li><span class="sn">12.3.4</span><span><a href="chapter-12.html#s12-3-4">How good must a link be?</a><ol class="boxes"><li class="bx-math"><a href="chapter-12.html#s12-3-4">The mathematics: how fast is fast enough</a></li></ol></span></li>
+<li><span class="sn">12.3.5</span><span><a href="chapter-12.html#s12-3-5">What modularity does to the comparison</a></span></li>
+<li><span class="sn">12.3.6</span><span><a href="chapter-12.html#s12-3-6">What the builders say they will do</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+</section>
+<section class="part" id="part-iii">
+<header class="part-head"><span class="part-num">Part III</span><h3>Building the NISQ processor</h3><span class="part-range">Chapters 13–16</span><p>Today&#x27;s machines: real, working, and noisy. This is how they are assembled, measured and pushed to their limit.</p></header>
+<details class="chapter" id="ch-13"><summary><span class="ch-num">13</span><span class="ch-text"><span class="ch-title">Anatomy of a quantum computer</span><span class="ch-hook">From the algorithm at the top to the atom at the bottom.</span></span><a class="read" href="chapter-13.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">13.1</span><span><a href="chapter-13.html#s13-1">The full stack, from physics to software</a>
+
+<ol class="subs">
+<li><span class="sn">13.1.1</span><span><a href="chapter-13.html#s13-1-1">Eight layers</a></span></li>
+<li><span class="sn">13.1.2</span><span><a href="chapter-13.html#s13-1-2">The journey of one gate</a></span></li>
+<li><span class="sn">13.1.3</span><span><a href="chapter-13.html#s13-1-3">The same stack on other platforms</a></span></li>
+<li><span class="sn">13.1.4</span><span><a href="chapter-13.html#s13-1-4">Counting the parts</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">13.2</span><span><a href="chapter-13.html#s13-2">The quantum processing unit: layout, coupling and packaging</a>
+
+<ol class="subs">
+<li><span class="sn">13.2.1</span><span><a href="chapter-13.html#s13-2-1">What is on the chip</a></span></li>
+<li><span class="sn">13.2.2</span><span><a href="chapter-13.html#s13-2-2">Arranging the qubits</a></span></li>
+<li><span class="sn">13.2.3</span><span><a href="chapter-13.html#s13-2-3">The third dimension</a></span></li>
+<li><span class="sn">13.2.4</span><span><a href="chapter-13.html#s13-2-4">The box</a><ol class="boxes"><li class="bx-math"><a href="chapter-13.html#s13-2-4">The mathematics: how large can a chip be?</a></li></ol></span></li>
+<li><span class="sn">13.2.5</span><span><a href="chapter-13.html#s13-2-5">The &quot;processor&quot; on other platforms</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">13.3</span><span><a href="chapter-13.html#s13-3">Control electronics and the wiring problem</a>
+
+<ol class="subs">
+<li><span class="sn">13.3.1</span><span><a href="chapter-13.html#s13-3-1">What a control signal is</a><ol class="boxes"><li class="bx-math"><a href="chapter-13.html#s13-3-1">The mathematics: I and Q</a></li></ol></span></li>
+<li><span class="sn">13.3.2</span><span><a href="chapter-13.html#s13-3-2">Generating it</a></span></li>
+<li><span class="sn">13.3.3</span><span><a href="chapter-13.html#s13-3-3">The refrigerator</a></span></li>
+<li><span class="sn">13.3.4</span><span><a href="chapter-13.html#s13-3-4">Why the signal is thrown away</a><ol class="boxes"><li class="bx-math"><a href="chapter-13.html#s13-3-4">The mathematics: cooling a cable</a></li></ol></span></li>
+<li><span class="sn">13.3.5</span><span><a href="chapter-13.html#s13-3-5">Ways out</a><ol class="boxes"><li class="bx-note"><a href="chapter-13.html#s13-3-5">Honest labels: the wiring problem is not solved</a></li></ol></span></li>
+<li><span class="sn">13.3.6</span><span><a href="chapter-13.html#s13-3-6">Control on other platforms</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">13.4</span><span><a href="chapter-13.html#s13-4">Readout chains and amplifiers</a>
+
+<ol class="subs">
+<li><span class="sn">13.4.1</span><span><a href="chapter-13.html#s13-4-1">How faint the signal is</a><ol class="boxes"><li class="bx-math"><a href="chapter-13.html#s13-4-1">The mathematics: a millionth of a billionth of a watt</a></li></ol></span></li>
+<li><span class="sn">13.4.2</span><span><a href="chapter-13.html#s13-4-2">The first amplifier</a><ol class="boxes"><li class="bx-math"><a href="chapter-13.html#s13-4-2">The mathematics: why the first stage decides</a></li></ol></span></li>
+<li><span class="sn">13.4.3</span><span><a href="chapter-13.html#s13-4-3">One-way streets</a></span></li>
+<li><span class="sn">13.4.4</span><span><a href="chapter-13.html#s13-4-4">From voltage to verdict</a></span></li>
+<li><span class="sn">13.4.5</span><span><a href="chapter-13.html#s13-4-5">Readout on other platforms</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">13.5</span><span><a href="chapter-13.html#s13-5">Calibration: keeping the processor in tune</a>
+
+<ol class="subs">
+<li><span class="sn">13.5.1</span><span><a href="chapter-13.html#s13-5-1">A machine that must be learned</a></span></li>
+<li><span class="sn">13.5.2</span><span><a href="chapter-13.html#s13-5-2">The experiments of calibration</a><ol class="boxes"><li class="bx-math"><a href="chapter-13.html#s13-5-2">The mathematics: error amplification</a></li></ol></span></li>
+<li><span class="sn">13.5.3</span><span><a href="chapter-13.html#s13-5-3">The frequency puzzle</a></span></li>
+<li><span class="sn">13.5.4</span><span><a href="chapter-13.html#s13-5-4">Drift</a></span></li>
+<li><span class="sn">13.5.5</span><span><a href="chapter-13.html#s13-5-5">Calibration with identical qubits</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">13.6</span><span><a href="chapter-13.html#s13-6">Compilation: from abstract circuits to native gates</a>
+
+<ol class="subs">
+<li><span class="sn">13.6.1</span><span><a href="chapter-13.html#s13-6-1">The gap between the program and the machine</a></span></li>
+<li><span class="sn">13.6.2</span><span><a href="chapter-13.html#s13-6-2">Native gates</a></span></li>
+<li><span class="sn">13.6.3</span><span><a href="chapter-13.html#s13-6-3">Placement and routing</a></span></li>
+<li><span class="sn">13.6.4</span><span><a href="chapter-13.html#s13-6-4">Optimisation</a></span></li>
+<li><span class="sn">13.6.5</span><span><a href="chapter-13.html#s13-6-5">Languages and tools</a></span></li>
+<li><span class="sn">13.6.6</span><span><a href="chapter-13.html#s13-6-6">One more layer to come</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-14"><summary><span class="ch-num">14</span><span class="ch-text"><span class="ch-title">Measuring a noisy machine</span><span class="ch-hook">How you find out how good a quantum computer really is.</span></span><a class="read" href="chapter-14.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">14.1</span><span><a href="chapter-14.html#s14-1">State and process tomography</a>
+
+<ol class="subs">
+<li><span class="sn">14.1.1</span><span><a href="chapter-14.html#s14-1-1">Rebuilding a state from its shadows</a><ol class="boxes"><li class="bx-math"><a href="chapter-14.html#s14-1-1">The mathematics: one qubit</a></li></ol></span></li>
+<li><span class="sn">14.1.2</span><span><a href="chapter-14.html#s14-1-2">The exponential wall</a></span></li>
+<li><span class="sn">14.1.3</span><span><a href="chapter-14.html#s14-1-3">Asking for less</a></span></li>
+<li><span class="sn">14.1.4</span><span><a href="chapter-14.html#s14-1-4">From states to gates</a><ol class="boxes"><li class="bx-math"><a href="chapter-14.html#s14-1-4">The mathematics: how much there is to know about a gate</a></li></ol></span></li>
+<li><span class="sn">14.1.5</span><span><a href="chapter-14.html#s14-1-5">The flaw at the centre</a></span></li>
+<li><span class="sn">14.1.6</span><span><a href="chapter-14.html#s14-1-6">A vocabulary of closeness</a></span></li>
+<li><span class="sn">14.1.7</span><span><a href="chapter-14.html#s14-1-7">Characterising the measurement itself</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">14.2</span><span><a href="chapter-14.html#s14-2">Randomized benchmarking</a>
+
+<ol class="subs">
+<li><span class="sn">14.2.1</span><span><a href="chapter-14.html#s14-2-1">The idea</a><ol class="boxes"><li class="bx-math"><a href="chapter-14.html#s14-2-1">The mathematics: the decay</a></li></ol></span></li>
+<li><span class="sn">14.2.2</span><span><a href="chapter-14.html#s14-2-2">Benchmarking one gate</a><ol class="boxes"><li class="bx-math"><a href="chapter-14.html#s14-2-2">The mathematics: reading a benchmarking result</a></li></ol></span></li>
+<li><span class="sn">14.2.3</span><span><a href="chapter-14.html#s14-2-3">Benchmarking gates together</a></span></li>
+<li><span class="sn">14.2.4</span><span><a href="chapter-14.html#s14-2-4">What the number hides</a><ol class="boxes"><li class="bx-math"><a href="chapter-14.html#s14-2-4">The mathematics: how bad can a small average be?</a></li></ol></span></li>
+<li><span class="sn">14.2.5</span><span><a href="chapter-14.html#s14-2-5">Benchmarking many qubits at once</a></span></li>
+<li><span class="sn">14.2.6</span><span><a href="chapter-14.html#s14-2-6">Measuring the very good and the very bad</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">14.3</span><span><a href="chapter-14.html#s14-3">Cross-entropy benchmarking</a>
+
+<ol class="subs">
+<li><span class="sn">14.3.1</span><span><a href="chapter-14.html#s14-3-1">Speckle</a></span></li>
+<li><span class="sn">14.3.2</span><span><a href="chapter-14.html#s14-3-2">The test</a><ol class="boxes"><li class="bx-math"><a href="chapter-14.html#s14-3-2">The mathematics: linear cross-entropy</a></li></ol></span></li>
+<li><span class="sn">14.3.3</span><span><a href="chapter-14.html#s14-3-3">A worked example: Sycamore</a><ol class="boxes"><li class="bx-math"><a href="chapter-14.html#s14-3-3">The mathematics: the digital error model</a></li></ol></span></li>
+<li><span class="sn">14.3.4</span><span><a href="chapter-14.html#s14-3-4">The catch</a><ol class="boxes"><li class="bx-note"><a href="chapter-14.html#s14-3-4">Honest labels: the headline fidelities are inferred</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">14.4</span><span><a href="chapter-14.html#s14-4">Quantum volume, layer fidelity and measures of speed</a>
+
+<ol class="subs">
+<li><span class="sn">14.4.1</span><span><a href="chapter-14.html#s14-4-1">The wish for one number</a></span></li>
+<li><span class="sn">14.4.2</span><span><a href="chapter-14.html#s14-4-2">Quantum volume</a><ol class="boxes"><li class="bx-math"><a href="chapter-14.html#s14-4-2">The mathematics: what quantum volume demands</a></li></ol></span></li>
+<li><span class="sn">14.4.3</span><span><a href="chapter-14.html#s14-4-3">The whole map</a></span></li>
+<li><span class="sn">14.4.4</span><span><a href="chapter-14.html#s14-4-4">Layer fidelity</a><ol class="boxes"><li class="bx-math"><a href="chapter-14.html#s14-4-4">The mathematics: error per layered gate</a></li></ol></span></li>
+<li><span class="sn">14.4.5</span><span><a href="chapter-14.html#s14-4-5">Benchmarks built from applications</a><ol class="boxes"><li class="bx-note"><a href="chapter-14.html#s14-4-5">Honest labels: how to read an algorithmic-qubit announcement</a></li></ol></span></li>
+<li><span class="sn">14.4.6</span><span><a href="chapter-14.html#s14-4-6">Speed</a></span></li>
+<li><span class="sn">14.4.7</span><span><a href="chapter-14.html#s14-4-7">Benchmarks for protected qubits</a></span></li>
+<li><span class="sn">14.4.8</span><span><a href="chapter-14.html#s14-4-8">Machines that are not gate-based</a></span></li>
+<li><span class="sn">14.4.9</span><span><a href="chapter-14.html#s14-4-9">When a measure becomes a target</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">14.5</span><span><a href="chapter-14.html#s14-5">The error budget of a processor</a>
+
+<ol class="subs">
+<li><span class="sn">14.5.1</span><span><a href="chapter-14.html#s14-5-1">Where does the error come from?</a></span></li>
+<li><span class="sn">14.5.2</span><span><a href="chapter-14.html#s14-5-2">The floor set by coherence</a><ol class="boxes"><li class="bx-math"><a href="chapter-14.html#s14-5-2">The mathematics: the coherence limit</a></li></ol></span></li>
+<li><span class="sn">14.5.3</span><span><a href="chapter-14.html#s14-5-3">The budget of an error-correction cycle</a></span></li>
+<li><span class="sn">14.5.4</span><span><a href="chapter-14.html#s14-5-4">Budgets on other platforms</a></span></li>
+<li><span class="sn">14.5.5</span><span><a href="chapter-14.html#s14-5-5">The arithmetic of improvement</a></span></li>
+<li><span class="sn">14.5.6</span><span><a href="chapter-14.html#s14-5-6">What a budget is for</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-15"><summary><span class="ch-num">15</span><span class="ch-text"><span class="ch-title">The NISQ era</span><span class="ch-hook">Supremacy claims, classical counter-attacks, and what was actually shown.</span></span><a class="read" href="chapter-15.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">15.1</span><span><a href="chapter-15.html#s15-1">Preskill&#x27;s 2018 definition</a>
+
+<ol class="subs">
+<li><span class="sn">15.1.1</span><span><a href="chapter-15.html#s15-1-1">A name for an awkward age</a></span></li>
+<li><span class="sn">15.1.2</span><span><a href="chapter-15.html#s15-1-2">What Preskill predicted</a></span></li>
+<li><span class="sn">15.1.3</span><span><a href="chapter-15.html#s15-1-3">The other phrase</a></span></li>
+<li><span class="sn">15.1.4</span><span><a href="chapter-15.html#s15-1-4">The machines of the era</a></span></li>
+<li><span class="sn">15.1.5</span><span><a href="chapter-15.html#s15-1-5">Why fifty qubits?</a><ol class="boxes"><li class="bx-math"><a href="chapter-15.html#s15-1-5">The mathematics: counting amplitudes</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">15.2</span><span><a href="chapter-15.html#s15-2">The supremacy experiments</a>
+
+<ol class="subs">
+<li><span class="sn">15.2.0</span><span><a href="chapter-15.html#s15-2-0">The design of a contest</a><ol class="boxes"><li class="bx-math"><a href="chapter-15.html#s15-2-0">The mathematics: an amplitude as a sum over paths</a></li></ol></span></li>
+<li><span class="sn">15.2.1</span><span><a href="chapter-15.html#s15-2-1">Sycamore and its successors</a><ol class="boxes"><li class="bx-note"><a href="chapter-15.html#s15-2-1">Honest labels: reading the third column</a></li></ol></span></li>
+<li><span class="sn">15.2.2</span><span><a href="chapter-15.html#s15-2-2">Boson sampling</a><ol class="boxes"><li class="bx-math"><a href="chapter-15.html#s15-2-2">The mathematics: two photons at a mirror</a></li></ol></span></li>
+<li><span class="sn">15.2.3</span><span><a href="chapter-15.html#s15-2-3">The classical counter-attack</a><ol class="boxes"><li class="bx-math"><a href="chapter-15.html#s15-2-3">The mathematics: approximate simulation is cheap</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">15.3</span><span><a href="chapter-15.html#s15-3">From supremacy to utility and verifiable advantage</a>
+
+<ol class="subs">
+<li><span class="sn">15.3.1</span><span><a href="chapter-15.html#s15-3-1">Two complaints</a></span></li>
+<li><span class="sn">15.3.2</span><span><a href="chapter-15.html#s15-3-2">The utility experiment</a></span></li>
+<li><span class="sn">15.3.3</span><span><a href="chapter-15.html#s15-3-3">Simulation as the proving ground</a></span></li>
+<li><span class="sn">15.3.4</span><span><a href="chapter-15.html#s15-3-4">A use for randomness</a></span></li>
+<li><span class="sn">15.3.5</span><span><a href="chapter-15.html#s15-3-5">The problem of checking</a></span></li>
+<li><span class="sn">15.3.6</span><span><a href="chapter-15.html#s15-3-6">Echoes, and a public scoreboard</a><ol class="boxes"><li class="bx-math"><a href="chapter-15.html#s15-3-6">The mathematics: what an echo measures</a></li><li class="bx-note"><a href="chapter-15.html#s15-3-6">Honest labels: what &quot;verifiable&quot; means here</a></li><li class="bx-note"><a href="chapter-15.html#s15-3-6">Honest labels: the newest claims</a></li></ol></span></li>
+<li><span class="sn">15.3.7</span><span><a href="chapter-15.html#s15-3-7">Where things stand</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">15.4</span><span><a href="chapter-15.html#s15-4">The depth and width that noise allows</a>
+
+<ol class="subs">
+<li><span class="sn">15.4.1</span><span><a href="chapter-15.html#s15-4-1">The gate budget</a><ol class="boxes"><li class="bx-math"><a href="chapter-15.html#s15-4-1">The mathematics: the budget</a></li></ol></span></li>
+<li><span class="sn">15.4.2</span><span><a href="chapter-15.html#s15-4-2">Squeezed from both sides</a></span></li>
+<li><span class="sn">15.4.3</span><span><a href="chapter-15.html#s15-4-3">Can patience substitute for precision?</a><ol class="boxes"><li class="bx-math"><a href="chapter-15.html#s15-4-3">The mathematics: the sampling overhead</a></li></ol></span></li>
+<li><span class="sn">15.4.4</span><span><a href="chapter-15.html#s15-4-4">Noise as the simulator&#x27;s friend</a></span></li>
+<li><span class="sn">15.4.5</span><span><a href="chapter-15.html#s15-4-5">The same arithmetic on different hardware</a></span></li>
+<li><span class="sn">15.4.6</span><span><a href="chapter-15.html#s15-4-6">Three ways to widen the window</a></span></li>
+<li><span class="sn">15.4.7</span><span><a href="chapter-15.html#s15-4-7">What the era established</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-16"><summary><span class="ch-num">16</span><span class="ch-text"><span class="ch-title">Algorithms without error correction</span><span class="ch-hook">Clever ways to compute on a noisy machine, and where they run out.</span></span><a class="read" href="chapter-16.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">16.1</span><span><a href="chapter-16.html#s16-1">Variational algorithms: VQE and QAOA</a>
+
+<ol class="subs">
+<li><span class="sn">16.1.1</span><span><a href="chapter-16.html#s16-1-1">The hybrid idea</a></span></li>
+<li><span class="sn">16.1.2</span><span><a href="chapter-16.html#s16-1-2">The variational quantum eigensolver</a><ol class="boxes"><li class="bx-math"><a href="chapter-16.html#s16-1-2">The mathematics: the cost of reading an energy</a></li><li class="bx-note"><a href="chapter-16.html#s16-1-2">Honest labels: what the large chemistry calculations show</a></li></ol></span></li>
+<li><span class="sn">16.1.3</span><span><a href="chapter-16.html#s16-1-3">The quantum approximate optimization algorithm</a><ol class="boxes"><li class="bx-math"><a href="chapter-16.html#s16-1-3">The mathematics: the algorithm in one line</a></li><li class="bx-note"><a href="chapter-16.html#s16-1-3">Honest labels: a scaling advantage on paper</a></li></ol></span></li>
+<li><span class="sn">16.1.4</span><span><a href="chapter-16.html#s16-1-4">Quantum machine learning</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">16.2</span><span><a href="chapter-16.html#s16-2">Barren plateaus and the limits of variational methods</a>
+
+<ol class="subs">
+<li><span class="sn">16.2.1</span><span><a href="chapter-16.html#s16-2-1">The optimiser&#x27;s view</a><ol class="boxes"><li class="bx-math"><a href="chapter-16.html#s16-2-1">The mathematics: measuring a slope</a></li></ol></span></li>
+<li><span class="sn">16.2.2</span><span><a href="chapter-16.html#s16-2-2">The discovery</a><ol class="boxes"><li class="bx-math"><a href="chapter-16.html#s16-2-2">The mathematics: how flat is flat?</a></li></ol></span></li>
+<li><span class="sn">16.2.3</span><span><a href="chapter-16.html#s16-2-3">Why it happens</a></span></li>
+<li><span class="sn">16.2.4</span><span><a href="chapter-16.html#s16-2-4">Traps</a></span></li>
+<li><span class="sn">16.2.5</span><span><a href="chapter-16.html#s16-2-5">Ways out, and what they cost</a><ol class="boxes"><li class="bx-note"><a href="chapter-16.html#s16-2-5">Honest labels: how firm is this conclusion?</a></li></ol></span></li>
+<li><span class="sn">16.2.6</span><span><a href="chapter-16.html#s16-2-6">What survives</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">16.3</span><span><a href="chapter-16.html#s16-3">Error mitigation</a>
+
+<ol class="subs">
+<li><span class="sn">16.3.1</span><span><a href="chapter-16.html#s16-3-1">A different bargain</a></span></li>
+<li><span class="sn">16.3.2</span><span><a href="chapter-16.html#s16-3-2">Correcting the readout</a><ol class="boxes"><li class="bx-math"><a href="chapter-16.html#s16-3-2">The mathematics: inverting the readout table</a></li></ol></span></li>
+<li><span class="sn">16.3.3</span><span><a href="chapter-16.html#s16-3-3">Extrapolating to zero noise</a></span></li>
+<li><span class="sn">16.3.4</span><span><a href="chapter-16.html#s16-3-4">Cancelling the noise</a><ol class="boxes"><li class="bx-math"><a href="chapter-16.html#s16-3-4">The mathematics: the overhead</a></li></ol></span></li>
+<li><span class="sn">16.3.5</span><span><a href="chapter-16.html#s16-3-5">Other methods</a></span></li>
+<li><span class="sn">16.3.6</span><span><a href="chapter-16.html#s16-3-6">The limits</a></span></li>
+<li><span class="sn">16.3.7</span><span><a href="chapter-16.html#s16-3-7">Speed decides who can afford it</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">16.4</span><span><a href="chapter-16.html#s16-4">Analog quantum simulation</a>
+
+<ol class="subs">
+<li><span class="sn">16.4.1</span><span><a href="chapter-16.html#s16-4-1">Feynman&#x27;s first idea</a></span></li>
+<li><span class="sn">16.4.2</span><span><a href="chapter-16.html#s16-4-2">The models worth simulating</a><ol class="boxes"><li class="bx-math"><a href="chapter-16.html#s16-4-2">The mathematics: two model Hamiltonians</a></li></ol></span></li>
+<li><span class="sn">16.4.3</span><span><a href="chapter-16.html#s16-4-3">The instruments</a></span></li>
+<li><span class="sn">16.4.4</span><span><a href="chapter-16.html#s16-4-4">What has been learned</a></span></li>
+<li><span class="sn">16.4.5</span><span><a href="chapter-16.html#s16-4-5">How far to trust them</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">16.5</span><span><a href="chapter-16.html#s16-5">The honest verdict on NISQ</a>
+
+<ol class="subs">
+<li><span class="sn">16.5.1</span><span><a href="chapter-16.html#s16-5-1">The scorecard</a></span></li>
+<li><span class="sn">16.5.2</span><span><a href="chapter-16.html#s16-5-2">Why the hopes were disappointed</a></span></li>
+<li><span class="sn">16.5.3</span><span><a href="chapter-16.html#s16-5-3">What the era gave</a></span></li>
+<li><span class="sn">16.5.4</span><span><a href="chapter-16.html#s16-5-4">What is still open</a></span></li>
+<li><span class="sn">16.5.5</span><span><a href="chapter-16.html#s16-5-5">The turn</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+</section>
+<section class="part" id="part-iv">
+<header class="part-head"><span class="part-num">Part IV</span><h3>Quantum error correction</h3><span class="part-range">Chapters 17–21</span><p>The central idea of the book: how to build a reliable machine out of unreliable parts, without ever looking at the data.</p></header>
+<details class="chapter" id="ch-17"><summary><span class="ch-num">17</span><span class="ch-text"><span class="ch-title">How quantum errors can be corrected at all</span><span class="ch-hook">It looks impossible. Here is why it is not.</span></span><a class="read" href="chapter-17.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">17.1</span><span><a href="chapter-17.html#s17-1">Three obstacles: no cloning, continuous errors, destructive measurement</a>
+
+<ol class="subs">
+<li><span class="sn">17.1.1</span><span><a href="chapter-17.html#s17-1-1">How ordinary information is protected</a></span></li>
+<li><span class="sn">17.1.2</span><span><a href="chapter-17.html#s17-1-2">The first obstacle: no copying</a></span></li>
+<li><span class="sn">17.1.3</span><span><a href="chapter-17.html#s17-1-3">The second obstacle: no looking</a></span></li>
+<li><span class="sn">17.1.4</span><span><a href="chapter-17.html#s17-1-4">The third obstacle: errors without number</a></span></li>
+<li><span class="sn">17.1.5</span><span><a href="chapter-17.html#s17-1-5">What the errors actually are</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">17.2</span><span><a href="chapter-17.html#s17-2">The classical repetition code as a starting point</a>
+
+<ol class="subs">
+<li><span class="sn">17.2.1</span><span><a href="chapter-17.html#s17-2-1">Three copies and a vote</a><ol class="boxes"><li class="bx-math"><a href="chapter-17.html#s17-2-1">The mathematics: when does voting help?</a></li></ol></span></li>
+<li><span class="sn">17.2.2</span><span><a href="chapter-17.html#s17-2-2">Distance</a></span></li>
+<li><span class="sn">17.2.3</span><span><a href="chapter-17.html#s17-2-3">Hamming&#x27;s better idea: checks, not copies</a><ol class="boxes"><li class="bx-math"><a href="chapter-17.html#s17-2-3">The mathematics: why three checks suffice for seven bits</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">17.3</span><span><a href="chapter-17.html#s17-3">The three-qubit bit-flip and phase-flip codes</a>
+
+<ol class="subs">
+<li><span class="sn">17.3.1</span><span><a href="chapter-17.html#s17-3-1">Encoding without copying</a></span></li>
+<li><span class="sn">17.3.2</span><span><a href="chapter-17.html#s17-3-2">Finding the error without reading the data</a><ol class="boxes"><li class="bx-math"><a href="chapter-17.html#s17-3-2">The mathematics: an example followed through</a></li></ol></span></li>
+<li><span class="sn">17.3.3</span><span><a href="chapter-17.html#s17-3-3">The other kind of error</a></span></li>
+<li><span class="sn">17.3.4</span><span><a href="chapter-17.html#s17-3-4">A first look at the third obstacle</a><ol class="boxes"><li class="bx-math"><a href="chapter-17.html#s17-3-4">The mathematics: a small rotation meets a parity check</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">17.4</span><span><a href="chapter-17.html#s17-4">Shor&#x27;s nine-qubit code: digitizing a continuous error</a>
+
+<ol class="subs">
+<li><span class="sn">17.4.1</span><span><a href="chapter-17.html#s17-4-1">A code inside a code</a><ol class="boxes"><li class="bx-math"><a href="chapter-17.html#s17-4-1">The mathematics: the nine-qubit code words</a></li></ol></span></li>
+<li><span class="sn">17.4.2</span><span><a href="chapter-17.html#s17-4-2">The continuum collapses</a><ol class="boxes"><li class="bx-math"><a href="chapter-17.html#s17-4-2">The mathematics: any error is a sum of four</a></li></ol></span></li>
+<li><span class="sn">17.4.3</span><span><a href="chapter-17.html#s17-4-3">What the code buys</a><ol class="boxes"><li class="bx-math"><a href="chapter-17.html#s17-4-3">The mathematics: the error after encoding</a></li><li class="bx-note"><a href="chapter-17.html#s17-4-3">Honest labels: the assumption in these numbers</a></li></ol></span></li>
+<li><span class="sn">17.4.4</span><span><a href="chapter-17.html#s17-4-4">The first codes</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">17.5</span><span><a href="chapter-17.html#s17-5">Syndrome measurement: learning the error without learning the data</a>
+
+<ol class="subs">
+<li><span class="sn">17.5.1</span><span><a href="chapter-17.html#s17-5-1">How a check is measured</a></span></li>
+<li><span class="sn">17.5.2</span><span><a href="chapter-17.html#s17-5-2">What is learned and what is not</a><ol class="boxes"><li class="bx-math"><a href="chapter-17.html#s17-5-2">The mathematics: the condition for correctability</a></li></ol></span></li>
+<li><span class="sn">17.5.3</span><span><a href="chapter-17.html#s17-5-3">The cycle</a></span></li>
+<li><span class="sn">17.5.4</span><span><a href="chapter-17.html#s17-5-4">Detection, correction and erasure</a><ol class="boxes"><li class="bx-math"><a href="chapter-17.html#s17-5-4">The mathematics: the four-qubit detecting code</a></li></ol></span></li>
+<li><span class="sn">17.5.5</span><span><a href="chapter-17.html#s17-5-5">Decoding is inference</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">17.6</span><span><a href="chapter-17.html#s17-6">The stabilizer formalism</a>
+
+<ol class="subs">
+<li><span class="sn">17.6.1</span><span><a href="chapter-17.html#s17-6-1">Stabilizers, logical operators and code distance</a><ol class="boxes"><li class="bx-math"><a href="chapter-17.html#s17-6-1">The mathematics: counting</a></li><li class="bx-math"><a href="chapter-17.html#s17-6-1">The mathematics: the syndrome rule</a></li></ol></span></li>
+<li><span class="sn">17.6.2</span><span><a href="chapter-17.html#s17-6-2">CSS codes and the Steane code</a><ol class="boxes"><li class="bx-math"><a href="chapter-17.html#s17-6-2">The mathematics: the CSS condition</a></li><li class="bx-math"><a href="chapter-17.html#s17-6-2">The mathematics: the Steane code words</a></li></ol></span></li>
+<li><span class="sn">17.6.3</span><span><a href="chapter-17.html#s17-6-3">The [[n, k, d]] notation and the quantum bounds</a><ol class="boxes"><li class="bx-math"><a href="chapter-17.html#s17-6-3">The mathematics: the quantum Hamming bound</a></li><li class="bx-math"><a href="chapter-17.html#s17-6-3">The mathematics: the quantum Singleton bound, from no cloning</a></li><li class="bx-note"><a href="chapter-17.html#s17-6-3">Honest labels: reading the experimental record</a></li></ol></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-18"><summary><span class="ch-num">18</span><span class="ch-text"><span class="ch-title">The threshold theorem</span><span class="ch-hook">Below a certain error rate, bigger becomes better. Everything depends on this.</span></span><a class="read" href="chapter-18.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">18.1</span><span><a href="chapter-18.html#s18-1">Fault tolerance: stopping errors from spreading</a>
+
+<ol class="subs">
+<li><span class="sn">18.1.1</span><span><a href="chapter-18.html#s18-1-1">The cure may be worse than the disease</a></span></li>
+<li><span class="sn">18.1.2</span><span><a href="chapter-18.html#s18-1-2">How errors travel</a><ol class="boxes"><li class="bx-math"><a href="chapter-18.html#s18-1-2">The mathematics: propagation rules</a></li></ol></span></li>
+<li><span class="sn">18.1.3</span><span><a href="chapter-18.html#s18-1-3">The definition</a></span></li>
+<li><span class="sn">18.1.4</span><span><a href="chapter-18.html#s18-1-4">Checking without spreading</a></span></li>
+<li><span class="sn">18.1.5</span><span><a href="chapter-18.html#s18-1-5">When the check itself lies</a></span></li>
+<li><span class="sn">18.1.6</span><span><a href="chapter-18.html#s18-1-6">Gates that do not spread errors</a></span></li>
+<li><span class="sn">18.1.7</span><span><a href="chapter-18.html#s18-1-7">The rules of the craft</a></span></li>
+<li><span class="sn">18.1.8</span><span><a href="chapter-18.html#s18-1-8">The reckoning</a><ol class="boxes"><li class="bx-math"><a href="chapter-18.html#s18-1-8">The mathematics: counting pairs of faults</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">18.2</span><span><a href="chapter-18.html#s18-2">Concatenation and the first threshold proofs</a>
+
+<ol class="subs">
+<li><span class="sn">18.2.0</span><span><a href="chapter-18.html#s18-2-0">The classical precedent</a><ol class="boxes"><li class="bx-math"><a href="chapter-18.html#s18-2-0">The mathematics: a faulty majority vote</a></li></ol></span></li>
+<li><span class="sn">18.2.1</span><span><a href="chapter-18.html#s18-2-1">From better to arbitrarily good</a><ol class="boxes"><li class="bx-math"><a href="chapter-18.html#s18-2-1">The mathematics: the threshold theorem for concatenated codes</a></li></ol></span></li>
+<li><span class="sn">18.2.2</span><span><a href="chapter-18.html#s18-2-2">The cost</a><ol class="boxes"><li class="bx-math"><a href="chapter-18.html#s18-2-2">The mathematics: how the overhead grows</a></li><li class="bx-note"><a href="chapter-18.html#s18-2-2">The threshold theorem</a></li></ol></span></li>
+<li><span class="sn">18.2.3</span><span><a href="chapter-18.html#s18-2-3">How the proofs went</a></span></li>
+<li><span class="sn">18.2.4</span><span><a href="chapter-18.html#s18-2-4">The rising threshold</a></span></li>
+<li><span class="sn">18.2.5</span><span><a href="chapter-18.html#s18-2-5">Concatenation today</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">18.3</span><span><a href="chapter-18.html#s18-3">What the threshold means, and what it assumes about noise</a>
+
+<ol class="subs">
+<li><span class="sn">18.3.1</span><span><a href="chapter-18.html#s18-3-1">A phase transition</a></span></li>
+<li><span class="sn">18.3.2</span><span><a href="chapter-18.html#s18-3-2">Not one number</a></span></li>
+<li><span class="sn">18.3.4</span><span><a href="chapter-18.html#s18-3-3">Threshold, pseudo-threshold and break-even</a></span></li>
+<li><span class="sn">18.3.5</span><span><a href="chapter-18.html#s18-3-4">The fine print</a></span></li>
+<li><span class="sn">18.3.6</span><span><a href="chapter-18.html#s18-3-5">The sceptics&#x27; case</a><ol class="boxes"><li class="bx-note"><a href="chapter-18.html#s18-3-5">Honest labels: what experiment has and has not settled</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">18.4</span><span><a href="chapter-18.html#s18-4">Logical error rate versus code distance: the scaling law</a>
+
+<ol class="subs">
+<li><span class="sn">18.4.1</span><span><a href="chapter-18.html#s18-4-1">A different way down</a><ol class="boxes"><li class="bx-math"><a href="chapter-18.html#s18-4-1">The mathematics: the scaling law</a></li></ol></span></li>
+<li><span class="sn">18.4.2</span><span><a href="chapter-18.html#s18-4-2">What the law demands</a><ol class="boxes"><li class="bx-math"><a href="chapter-18.html#s18-4-2">The mathematics: the error budget of an algorithm</a></li><li class="bx-math"><a href="chapter-18.html#s18-4-2">The mathematics: a budget for Λ</a></li></ol></span></li>
+<li><span class="sn">18.4.4</span><span><a href="chapter-18.html#s18-4-3">The law in the laboratory</a></span></li>
+<li><span class="sn">18.4.5</span><span><a href="chapter-18.html#s18-4-4">Where the law stops</a><ol class="boxes"><li class="bx-note"><a href="chapter-18.html#s18-4-4">Honest labels: the limits of extrapolation</a></li></ol></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-19"><summary><span class="ch-num">19</span><span class="ch-text"><span class="ch-title">The surface code</span><span class="ch-hook">A chessboard of qubits that watches itself for mistakes.</span></span><a class="read" href="chapter-19.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">19.1</span><span><a href="chapter-19.html#s19-1">Kitaev&#x27;s toric code and its planar descendants</a>
+
+<ol class="subs">
+<li><span class="sn">19.1.1</span><span><a href="chapter-19.html#s19-1-1">Information in a shape</a></span></li>
+<li><span class="sn">19.1.2</span><span><a href="chapter-19.html#s19-1-2">The toric code</a><ol class="boxes"><li class="bx-math"><a href="chapter-19.html#s19-1-2">The mathematics: counting the toric code</a></li></ol></span></li>
+<li><span class="sn">19.1.3</span><span><a href="chapter-19.html#s19-1-3">Errors as particles</a><ol class="boxes"><li class="bx-math"><a href="chapter-19.html#s19-1-3">The mathematics: the toric code as a material</a></li></ol></span></li>
+<li><span class="sn">19.1.4</span><span><a href="chapter-19.html#s19-1-4">Flattening the doughnut</a></span></li>
+<li><span class="sn">19.1.5</span><span><a href="chapter-19.html#s19-1-5">Why this code</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">19.2</span><span><a href="chapter-19.html#s19-2">Data qubits, measure qubits and the syndrome-extraction cycle</a>
+
+<ol class="subs">
+<li><span class="sn">19.2.1</span><span><a href="chapter-19.html#s19-2-1">The board</a><ol class="boxes"><li class="bx-math"><a href="chapter-19.html#s19-2-1">The mathematics: counting the surface code</a></li></ol></span></li>
+<li><span class="sn">19.2.2</span><span><a href="chapter-19.html#s19-2-2">Where the logical qubit lives</a></span></li>
+<li><span class="sn">19.2.3</span><span><a href="chapter-19.html#s19-2-3">Measuring a check</a></span></li>
+<li><span class="sn">19.2.4</span><span><a href="chapter-19.html#s19-2-4">The cycle</a></span></li>
+<li><span class="sn">19.2.5</span><span><a href="chapter-19.html#s19-2-5">The pulse of the code</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">19.3</span><span><a href="chapter-19.html#s19-3">Error chains, the decoding problem and code distance</a>
+
+<ol class="subs">
+<li><span class="sn">19.3.1</span><span><a href="chapter-19.html#s19-3-1">What the checks see</a></span></li>
+<li><span class="sn">19.3.2</span><span><a href="chapter-19.html#s19-3-2">The decoder&#x27;s task</a><ol class="boxes"><li class="bx-math"><a href="chapter-19.html#s19-3-2">The mathematics: matching as inference</a></li></ol></span></li>
+<li><span class="sn">19.3.3</span><span><a href="chapter-19.html#s19-3-3">The third dimension</a></span></li>
+<li><span class="sn">19.3.4</span><span><a href="chapter-19.html#s19-3-4">Better decoders</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">19.4</span><span><a href="chapter-19.html#s19-4">Below threshold in the laboratory: the error-suppression factor</a>
+
+<ol class="subs">
+<li><span class="sn">19.4.1</span><span><a href="chapter-19.html#s19-4-1">The road to distance seven</a></span></li>
+<li><span class="sn">19.4.2</span><span><a href="chapter-19.html#s19-4-2">The 2023 experiment: at the threshold</a></span></li>
+<li><span class="sn">19.4.3</span><span><a href="chapter-19.html#s19-4-3">The 2024 experiment: below it</a><ol class="boxes"><li class="bx-math"><a href="chapter-19.html#s19-4-3">The mathematics: how the logical error per cycle is extracted</a></li></ol></span></li>
+<li><span class="sn">19.4.4</span><span><a href="chapter-19.html#s19-4-4">Confirmation</a></span></li>
+<li><span class="sn">19.4.5</span><span><a href="chapter-19.html#s19-4-5">Variations on the cycle</a></span></li>
+<li><span class="sn">19.4.6</span><span><a href="chapter-19.html#s19-4-6">The first logical operations</a><ol class="boxes"><li class="bx-note"><a href="chapter-19.html#s19-4-6">Honest labels: what these experiments are, and are not</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">19.5</span><span><a href="chapter-19.html#s19-5">Rare events: correlated errors, leakage and cosmic rays</a>
+
+<ol class="subs">
+<li><span class="sn">19.5.1</span><span><a href="chapter-19.html#s19-5-1">Leakage</a></span></li>
+<li><span class="sn">19.5.2</span><span><a href="chapter-19.html#s19-5-2">Cosmic rays</a><ol class="boxes"><li class="bx-math"><a href="chapter-19.html#s19-5-2">The mathematics: how rare must bursts be?</a></li><li class="bx-note"><a href="chapter-19.html#s19-5-2">Honest labels: an open problem</a></li></ol></span></li>
+<li><span class="sn">19.5.3</span><span><a href="chapter-19.html#s19-5-3">Faulty and fluctuating qubits</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">19.6</span><span><a href="chapter-19.html#s19-6">The cost: physical qubits per logical qubit</a>
+
+<ol class="subs">
+<li><span class="sn">19.6.1</span><span><a href="chapter-19.html#s19-6-1">The arithmetic</a></span></li>
+<li><span class="sn">19.6.2</span><span><a href="chapter-19.html#s19-6-2">Why so many</a><ol class="boxes"><li class="bx-math"><a href="chapter-19.html#s19-6-2">The mathematics: the limit for flat codes</a></li></ol></span></li>
+<li><span class="sn">19.6.3</span><span><a href="chapter-19.html#s19-6-3">The rest of the bill</a></span></li>
+<li><span class="sn">19.6.5</span><span><a href="chapter-19.html#s19-6-4">Lightening the load</a></span></li>
+<li><span class="sn">19.6.6</span><span><a href="chapter-19.html#s19-6-5">The balance</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-20"><summary><span class="ch-num">20</span><span class="ch-text"><span class="ch-title">Beyond the surface code</span><span class="ch-hook">Newer codes that promise the same protection for far fewer qubits.</span></span><a class="read" href="chapter-20.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">20.1</span><span><a href="chapter-20.html#s20-1">Colour codes</a>
+
+<ol class="subs">
+<li><span class="sn">20.1.1</span><span><a href="chapter-20.html#s20-1-1">Three colours</a></span></li>
+<li><span class="sn">20.1.2</span><span><a href="chapter-20.html#s20-1-2">What it buys</a><ol class="boxes"><li class="bx-math"><a href="chapter-20.html#s20-1-2">The mathematics: why the Hadamard works</a></li></ol></span></li>
+<li><span class="sn">20.1.3</span><span><a href="chapter-20.html#s20-1-3">What it costs</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">20.2</span><span><a href="chapter-20.html#s20-2">Quantum LDPC codes</a>
+
+<ol class="subs">
+<li><span class="sn">20.2.1</span><span><a href="chapter-20.html#s20-2-1">Why higher encoding rate needs long-range connections</a><ol class="boxes"><li class="bx-math"><a href="chapter-20.html#s20-2-1">The mathematics: the limit, and the way round it</a></li><li class="bx-math"><a href="chapter-20.html#s20-2-1">The mathematics: a quantum code from two classical ones</a></li></ol></span></li>
+<li><span class="sn">20.2.2</span><span><a href="chapter-20.html#s20-2-2">Bivariate bicycle codes</a><ol class="boxes"><li class="bx-math"><a href="chapter-20.html#s20-2-2">The mathematics: how the codes are built</a></li><li class="bx-note"><a href="chapter-20.html#s20-2-2">Honest labels: a tenfold saving, with conditions</a></li></ol></span></li>
+<li><span class="sn">20.2.3</span><span><a href="chapter-20.html#s20-2-3">Which hardware can host them</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">20.3</span><span><a href="chapter-20.html#s20-3">Bosonic codes: cat, binomial and GKP</a>
+
+<ol class="subs">
+<li><span class="sn">20.3.1</span><span><a href="chapter-20.html#s20-3-1">Redundancy inside one device</a></span></li>
+<li><span class="sn">20.3.2</span><span><a href="chapter-20.html#s20-3-2">Cat qubits</a><ol class="boxes"><li class="bx-math"><a href="chapter-20.html#s20-3-2">The mathematics: the cat&#x27;s bias</a></li><li class="bx-note"><a href="chapter-20.html#s20-3-2">Honest labels: where cat qubits stand</a></li></ol></span></li>
+<li><span class="sn">20.3.3</span><span><a href="chapter-20.html#s20-3-3">Binomial codes and the first break-even</a><ol class="boxes"><li class="bx-math"><a href="chapter-20.html#s20-3-3">The mathematics: the smallest binomial code</a></li></ol></span></li>
+<li><span class="sn">20.3.4</span><span><a href="chapter-20.html#s20-3-4">Grid states</a><ol class="boxes"><li class="bx-math"><a href="chapter-20.html#s20-3-4">The mathematics: grid states as a stabilizer code</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">20.4</span><span><a href="chapter-20.html#s20-4">Biased noise and erasure conversion</a>
+
+<ol class="subs">
+<li><span class="sn">20.4.1</span><span><a href="chapter-20.html#s20-4-1">Not all errors are alike</a></span></li>
+<li><span class="sn">20.4.2</span><span><a href="chapter-20.html#s20-4-2">Lopsided errors</a></span></li>
+<li><span class="sn">20.4.3</span><span><a href="chapter-20.html#s20-4-3">Errors that announce themselves</a><ol class="boxes"><li class="bx-math"><a href="chapter-20.html#s20-4-3">The mathematics: two benefits</a></li></ol></span></li>
+<li><span class="sn">20.4.4</span><span><a href="chapter-20.html#s20-4-4">Loss and leakage: from nuisance to signal</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">20.5</span><span><a href="chapter-20.html#s20-5">Concatenating hardware-level and code-level protection</a>
+
+<ol class="subs">
+<li><span class="sn">20.5.1</span><span><a href="chapter-20.html#s20-5-1">Layers</a></span></li>
+<li><span class="sn">20.5.2</span><span><a href="chapter-20.html#s20-5-2">Codes within codes, revisited</a><ol class="boxes"><li class="bx-math"><a href="chapter-20.html#s20-5-2">The mathematics: parameters of nested codes</a></li><li class="bx-note"><a href="chapter-20.html#s20-5-2">Honest labels: two to one is not the end of the story</a></li></ol></span></li>
+<li><span class="sn">20.5.3</span><span><a href="chapter-20.html#s20-5-3">The field in 2026</a><ol class="boxes"><li class="bx-note"><a href="chapter-20.html#s20-5-3">Honest labels: the last column</a></li></ol></span></li>
+<li><span class="sn">20.5.4</span><span><a href="chapter-20.html#s20-5-4">How to read a claim about overhead</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-21"><summary><span class="ch-num">21</span><span class="ch-text"><span class="ch-title">Decoding in real time</span><span class="ch-hook">The ordinary computer that must out-think the errors, a million times a second.</span></span><a class="read" href="chapter-21.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">21.1</span><span><a href="chapter-21.html#s21-1">The decoder as part of the processor</a>
+
+<ol class="subs">
+<li><span class="sn">21.1.1</span><span><a href="chapter-21.html#s21-1-1">What goes in and what comes out</a><ol class="boxes"><li class="bx-math"><a href="chapter-21.html#s21-1-1">The mathematics: detection events</a></li><li class="bx-math"><a href="chapter-21.html#s21-1-1">The mathematics: the Pauli frame and why it is not always enough</a></li></ol></span></li>
+<li><span class="sn">21.1.2</span><span><a href="chapter-21.html#s21-1-2">The size of the stream</a></span></li>
+<li><span class="sn">21.1.3</span><span><a href="chapter-21.html#s21-1-3">The decoding graph</a><ol class="boxes"><li class="bx-math"><a href="chapter-21.html#s21-1-3">The mathematics: weights</a></li></ol></span></li>
+<li><span class="sn">21.1.4</span><span><a href="chapter-21.html#s21-1-4">Why the best answer is out of reach</a><ol class="boxes"><li class="bx-math"><a href="chapter-21.html#s21-1-4">The mathematics: two notions of &quot;most likely&quot;</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">21.2</span><span><a href="chapter-21.html#s21-2">Minimum-weight perfect matching, union-find and belief propagation</a>
+
+<ol class="subs">
+<li><span class="sn">21.2.1</span><span><a href="chapter-21.html#s21-2-1">Matching</a><ol class="boxes"><li class="bx-math"><a href="chapter-21.html#s21-2-1">The mathematics: the boundary as a partner</a></li></ol></span></li>
+<li><span class="sn">21.2.2</span><span><a href="chapter-21.html#s21-2-2">Union-find</a><ol class="boxes"><li class="bx-math"><a href="chapter-21.html#s21-2-2">The mathematics: almost linear</a></li></ol></span></li>
+<li><span class="sn">21.2.3</span><span><a href="chapter-21.html#s21-2-3">Belief propagation</a><ol class="boxes"><li class="bx-math"><a href="chapter-21.html#s21-2-3">The mathematics: the messages</a></li></ol></span></li>
+<li><span class="sn">21.2.4</span><span><a href="chapter-21.html#s21-2-4">The rest of the family</a></span></li>
+<li><span class="sn">21.2.5</span><span><a href="chapter-21.html#s21-2-5">How a decoder is tested</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">21.3</span><span><a href="chapter-21.html#s21-3">Machine-learned decoders</a>
+
+<ol class="subs">
+<li><span class="sn">21.3.1</span><span><a href="chapter-21.html#s21-3-1">Why learn a decoder</a></span></li>
+<li><span class="sn">21.3.2</span><span><a href="chapter-21.html#s21-3-2">AlphaQubit</a></span></li>
+<li><span class="sn">21.3.3</span><span><a href="chapter-21.html#s21-3-3">What stands in the way</a><ol class="boxes"><li class="bx-note"><a href="chapter-21.html#s21-3-3">Honest labels: what has and has not been shown</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">21.4</span><span><a href="chapter-21.html#s21-4">Latency, throughput and the backlog problem</a>
+
+<ol class="subs">
+<li><span class="sn">21.4.1</span><span><a href="chapter-21.html#s21-4-1">Two kinds of speed</a></span></li>
+<li><span class="sn">21.4.2</span><span><a href="chapter-21.html#s21-4-2">The backlog problem</a><ol class="boxes"><li class="bx-math"><a href="chapter-21.html#s21-4-2">The mathematics: an exponential slowdown</a></li></ol></span></li>
+<li><span class="sn">21.4.3</span><span><a href="chapter-21.html#s21-4-3">Decoding in windows</a><ol class="boxes"><li class="bx-math"><a href="chapter-21.html#s21-4-3">The mathematics: what windows fix and what they do not</a></li></ol></span></li>
+<li><span class="sn">21.4.4</span><span><a href="chapter-21.html#s21-4-4">Latency and the logical clock</a></span></li>
+<li><span class="sn">21.4.5</span><span><a href="chapter-21.html#s21-4-5">Averages, tails and logic</a></span></li>
+<li><span class="sn">21.4.6</span><span><a href="chapter-21.html#s21-4-6">One decision, followed through</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">21.5</span><span><a href="chapter-21.html#s21-5">FPGA, ASIC and GPU implementations</a>
+
+<ol class="subs">
+<li><span class="sn">21.5.1</span><span><a href="chapter-21.html#s21-5-1">Four kinds of silicon</a></span></li>
+<li><span class="sn">21.5.2</span><span><a href="chapter-21.html#s21-5-2">What has been built</a><ol class="boxes"><li class="bx-note"><a href="chapter-21.html#s21-5-2">Honest labels: fast decoders are not yet a decoding system</a></li></ol></span></li>
+<li><span class="sn">21.5.3</span><span><a href="chapter-21.html#s21-5-3">Into the cold</a></span></li>
+<li><span class="sn">21.5.4</span><span><a href="chapter-21.html#s21-5-4">A decoder that adapts</a></span></li>
+<li><span class="sn">21.5.5</span><span><a href="chapter-21.html#s21-5-5">The classical computer beside the quantum one</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+</section>
+<section class="part" id="part-v">
+<header class="part-head"><span class="part-num">Part V</span><h3>The fault-tolerant machine</h3><span class="part-range">Chapters 22–26</span><p>Protected qubits are only memory. Now we make them compute, and design the whole machine around them.</p></header>
+<details class="chapter" id="ch-22"><summary><span class="ch-num">22</span><span class="ch-text"><span class="ch-title">Logical gates</span><span class="ch-hook">Operating on protected information without unprotecting it.</span></span><a class="read" href="chapter-22.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">22.1</span><span><a href="chapter-22.html#s22-1">Transversal gates</a>
+
+<ol class="subs">
+<li><span class="sn">22.1.1</span><span><a href="chapter-22.html#s22-1-1">The danger in a gate</a></span></li>
+<li><span class="sn">22.1.2</span><span><a href="chapter-22.html#s22-1-2">The simplest safe gate</a><ol class="boxes"><li class="bx-math"><a href="chapter-22.html#s22-1-2">The mathematics: when a transversal gate is a logical gate</a></li></ol></span></li>
+<li><span class="sn">22.1.3</span><span><a href="chapter-22.html#s22-1-3">Which gates, in which codes</a><ol class="boxes"><li class="bx-math"><a href="chapter-22.html#s22-1-3">The mathematics: the levels defined</a></li><li class="bx-math"><a href="chapter-22.html#s22-1-3">The mathematics: counting ones</a></li></ol></span></li>
+<li><span class="sn">22.1.4</span><span><a href="chapter-22.html#s22-1-4">Transversal gates and the shape of the machine</a><ol class="boxes"><li class="bx-note"><a href="chapter-22.html#s22-1-4">Honest labels: one round per gate</a></li></ol></span></li>
+<li><span class="sn">22.1.5</span><span><a href="chapter-22.html#s22-1-5">The operations nobody counts</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">22.2</span><span><a href="chapter-22.html#s22-2">The Eastin–Knill theorem: no code has everything</a>
+
+<ol class="subs">
+<li><span class="sn">22.2.1</span><span><a href="chapter-22.html#s22-2-1">The statement</a><ol class="boxes"><li class="bx-note"><a href="chapter-22.html#s22-2-1">The Eastin–Knill theorem</a></li></ol></span></li>
+<li><span class="sn">22.2.2</span><span><a href="chapter-22.html#s22-2-2">Why it is true</a><ol class="boxes"><li class="bx-math"><a href="chapter-22.html#s22-2-2">The mathematics: the argument in symbols</a></li></ol></span></li>
+<li><span class="sn">22.2.3</span><span><a href="chapter-22.html#s22-2-3">A sharper version for flat chips</a></span></li>
+<li><span class="sn">22.2.4</span><span><a href="chapter-22.html#s22-2-4">Living with it</a><ol class="boxes"><li class="bx-math"><a href="chapter-22.html#s22-2-4">The mathematics: approximating a rotation</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">22.3</span><span><a href="chapter-22.html#s22-3">Lattice surgery</a>
+
+<ol class="subs">
+<li><span class="sn">22.3.1</span><span><a href="chapter-22.html#s22-3-1">Gates without gates</a><ol class="boxes"><li class="bx-math"><a href="chapter-22.html#s22-3-1">The mathematics: a CNOT from measurements</a></li><li class="bx-math"><a href="chapter-22.html#s22-3-1">The mathematics: a merge in the language of stabilizers</a></li></ol></span></li>
+<li><span class="sn">22.3.2</span><span><a href="chapter-22.html#s22-3-2">Why it takes d rounds</a></span></li>
+<li><span class="sn">22.3.3</span><span><a href="chapter-22.html#s22-3-3">Computing by measurement alone</a><ol class="boxes"><li class="bx-note"><a href="chapter-22.html#s22-3-3">The theorem promised in Chapter 20</a></li></ol></span></li>
+<li><span class="sn">22.3.4</span><span><a href="chapter-22.html#s22-3-4">Surgery beyond the surface code</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">22.4</span><span><a href="chapter-22.html#s22-4">Code switching and gauge fixing</a>
+
+<ol class="subs">
+<li><span class="sn">22.4.1</span><span><a href="chapter-22.html#s22-4-1">Two codes are better than one</a></span></li>
+<li><span class="sn">22.4.2</span><span><a href="chapter-22.html#s22-4-2">Gauge fixing</a><ol class="boxes"><li class="bx-math"><a href="chapter-22.html#s22-4-2">The mathematics: a subsystem code</a></li></ol></span></li>
+<li><span class="sn">22.4.3</span><span><a href="chapter-22.html#s22-4-3">The price, and the experiments</a></span></li>
+<li><span class="sn">22.4.4</span><span><a href="chapter-22.html#s22-4-4">Other ways of completing the set</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">22.5</span><span><a href="chapter-22.html#s22-5">Demonstrated logical operations to date</a>
+
+<ol class="subs">
+<li><span class="sn">22.5.1</span><span><a href="chapter-22.html#s22-5-1">A short history</a></span></li>
+<li><span class="sn">22.5.2</span><span><a href="chapter-22.html#s22-5-2">How a logical gate is measured</a></span></li>
+<li><span class="sn">22.5.3</span><span><a href="chapter-22.html#s22-5-3">How good are the gates</a><ol class="boxes"><li class="bx-note"><a href="chapter-22.html#s22-5-3">Honest labels: four cautions about logical-gate results</a></li></ol></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-23"><summary><span class="ch-num">23</span><span class="ch-text"><span class="ch-title">Magic states</span><span class="ch-hook">The one ingredient a fault-tolerant computer has to manufacture.</span></span><a class="read" href="chapter-23.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">23.1</span><span><a href="chapter-23.html#s23-1">Why non-Clifford gates need a separate supply chain</a>
+
+<ol class="subs">
+<li><span class="sn">23.1.1</span><span><a href="chapter-23.html#s23-1-1">The gap</a></span></li>
+<li><span class="sn">23.1.2</span><span><a href="chapter-23.html#s23-1-2">A state that contains a gate</a><ol class="boxes"><li class="bx-math"><a href="chapter-23.html#s23-1-2">The mathematics: the T state</a></li><li class="bx-math"><a href="chapter-23.html#s23-1-2">The mathematics: how much noise a magic state can stand</a></li></ol></span></li>
+<li><span class="sn">23.1.3</span><span><a href="chapter-23.html#s23-1-3">Why a state is easier than a gate</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">23.2</span><span><a href="chapter-23.html#s23-2">State injection and gate teleportation</a>
+
+<ol class="subs">
+<li><span class="sn">23.2.1</span><span><a href="chapter-23.html#s23-2-1">Spending a magic state</a><ol class="boxes"><li class="bx-math"><a href="chapter-23.html#s23-2-1">The mathematics: why it works</a></li><li class="bx-math"><a href="chapter-23.html#s23-2-1">The mathematics: why the correction is a Clifford gate</a></li></ol></span></li>
+<li><span class="sn">23.2.2</span><span><a href="chapter-23.html#s23-2-2">Getting a T state into a code</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">23.3</span><span><a href="chapter-23.html#s23-3">Magic-state distillation and its factories</a>
+
+<ol class="subs">
+<li><span class="sn">23.3.1</span><span><a href="chapter-23.html#s23-3-1">The idea</a><ol class="boxes"><li class="bx-math"><a href="chapter-23.html#s23-3-1">The mathematics: thirty-five</a></li></ol></span></li>
+<li><span class="sn">23.3.2</span><span><a href="chapter-23.html#s23-3-2">Better protocols</a><ol class="boxes"><li class="bx-math"><a href="chapter-23.html#s23-3-2">The mathematics: the yield exponent</a></li></ol></span></li>
+<li><span class="sn">23.3.3</span><span><a href="chapter-23.html#s23-3-3">The factory</a><ol class="boxes"><li class="bx-math"><a href="chapter-23.html#s23-3-3">The mathematics: the floor set by the factory itself</a></li></ol></span></li>
+<li><span class="sn">23.3.4</span><span><a href="chapter-23.html#s23-3-4">Distillation in the laboratory</a><ol class="boxes"><li class="bx-note"><a href="chapter-23.html#s23-3-4">Honest labels: the first logical distillation</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">23.4</span><span><a href="chapter-23.html#s23-4">Magic-state cultivation and other cheaper routes</a>
+
+<ol class="subs">
+<li><span class="sn">23.4.1</span><span><a href="chapter-23.html#s23-4-1">Test one state hard instead of pooling many</a><ol class="boxes"><li class="bx-math"><a href="chapter-23.html#s23-4-1">The mathematics: the economics of throwing things away</a></li><li class="bx-note"><a href="chapter-23.html#s23-4-1">Honest labels: what cultivation has and has not shown</a></li></ol></span></li>
+<li><span class="sn">23.4.2</span><span><a href="chapter-23.html#s23-4-2">Other routes</a></span></li>
+<li><span class="sn">23.4.3</span><span><a href="chapter-23.html#s23-4-3">Magic on other platforms</a></span></li>
+<li><span class="sn">23.4.4</span><span><a href="chapter-23.html#s23-4-4">Could the problem be avoided altogether?</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">23.5</span><span><a href="chapter-23.html#s23-5">The T-count as the currency of fault-tolerant algorithms</a>
+
+<ol class="subs">
+<li><span class="sn">23.5.1</span><span><a href="chapter-23.html#s23-5-1">Counting what is dear</a></span></li>
+<li><span class="sn">23.5.2</span><span><a href="chapter-23.html#s23-5-2">The budget</a><ol class="boxes"><li class="bx-math"><a href="chapter-23.html#s23-5-2">The mathematics: two constraints from one number</a></li><li class="bx-note"><a href="chapter-23.html#s23-5-2">Honest labels: that worked case</a></li></ol></span></li>
+<li><span class="sn">23.5.3</span><span><a href="chapter-23.html#s23-5-3">Is the currency being devalued?</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-24"><summary><span class="ch-num">24</span><span class="ch-text"><span class="ch-title">Architecture of a fault-tolerant computer</span><span class="ch-hook">The floor plan of a machine with a million parts.</span></span><a class="read" href="chapter-24.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">24.1</span><span><a href="chapter-24.html#s24-1">Logical memory, logical processing units and routing space</a>
+
+<ol class="subs">
+<li><span class="sn">24.1.1</span><span><a href="chapter-24.html#s24-1-1">Layers</a></span></li>
+<li><span class="sn">24.1.2</span><span><a href="chapter-24.html#s24-1-2">Zones</a></span></li>
+<li><span class="sn">24.1.3</span><span><a href="chapter-24.html#s24-1-3">The budget of errors</a><ol class="boxes"><li class="bx-math"><a href="chapter-24.html#s24-1-3">The mathematics: the volume of a computation</a></li></ol></span></li>
+<li><span class="sn">24.1.4</span><span><a href="chapter-24.html#s24-1-4">Space, time and the instruction set</a><ol class="boxes"><li class="bx-math"><a href="chapter-24.html#s24-1-4">The mathematics: the logical clock</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">24.2</span><span><a href="chapter-24.html#s24-2">The classical control system at scale</a>
+
+<ol class="subs">
+<li><span class="sn">24.2.1</span><span><a href="chapter-24.html#s24-2-1">The other computer</a><ol class="boxes"><li class="bx-math"><a href="chapter-24.html#s24-2-1">The mathematics: why the clock must be good to a picosecond</a></li></ol></span></li>
+<li><span class="sn">24.2.2</span><span><a href="chapter-24.html#s24-2-2">Wires</a></span></li>
+<li><span class="sn">24.2.3</span><span><a href="chapter-24.html#s24-2-3">Calibration</a></span></li>
+<li><span class="sn">24.2.4</span><span><a href="chapter-24.html#s24-2-4">Broken parts and bad days</a></span></li>
+<li><span class="sn">24.2.5</span><span><a href="chapter-24.html#s24-2-5">Software</a><ol class="boxes"><li class="bx-math"><a href="chapter-24.html#s24-2-5">The mathematics: staying up</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">24.3</span><span><a href="chapter-24.html#s24-3">Modularity: couplers, interconnects and networked modules</a>
+
+<ol class="subs">
+<li><span class="sn">24.3.1</span><span><a href="chapter-24.html#s24-3-1">Why one piece is not enough</a></span></li>
+<li><span class="sn">24.3.2</span><span><a href="chapter-24.html#s24-3-2">Links by entanglement</a><ol class="boxes"><li class="bx-math"><a href="chapter-24.html#s24-3-2">The mathematics: purifying entangled pairs</a></li><li class="bx-math"><a href="chapter-24.html#s24-3-2">The mathematics: how many pairs</a></li></ol></span></li>
+<li><span class="sn">24.3.3</span><span><a href="chapter-24.html#s24-3-3">A roadmap as an example</a><ol class="boxes"><li class="bx-note"><a href="chapter-24.html#s24-3-3">Honest labels: roadmaps</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">24.4</span><span><a href="chapter-24.html#s24-4">Architectures by platform</a>
+
+<ol class="subs">
+<li><span class="sn">24.4.1</span><span><a href="chapter-24.html#s24-4-1">Superconducting: surface-code and qLDPC designs</a></span></li>
+<li><span class="sn">24.4.2</span><span><a href="chapter-24.html#s24-4-2">Trapped-ion: QCCD at scale</a></span></li>
+<li><span class="sn">24.4.3</span><span><a href="chapter-24.html#s24-4-3">Neutral-atom: zoned, reconfigurable designs</a></span></li>
+<li><span class="sn">24.4.4</span><span><a href="chapter-24.html#s24-4-4">Photonic: fusion-based designs</a><ol class="boxes"><li class="bx-math"><a href="chapter-24.html#s24-4-4">The mathematics: the arithmetic of loss</a></li><li class="bx-note"><a href="chapter-24.html#s24-4-4">Honest labels: the photonic bet</a></li></ol></span></li>
+<li><span class="sn">24.4.5</span><span><a href="chapter-24.html#s24-4-5">Others</a></span></li>
+<li><span class="sn">24.4.6</span><span><a href="chapter-24.html#s24-4-6">One problem, four machines</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">24.5</span><span><a href="chapter-24.html#s24-5">Power, cooling and the physical plant</a>
+
+<ol class="subs">
+<li><span class="sn">24.5.1</span><span><a href="chapter-24.html#s24-5-1">The cold</a><ol class="boxes"><li class="bx-math"><a href="chapter-24.html#s24-5-1">The mathematics: why cold is expensive</a></li><li class="bx-math"><a href="chapter-24.html#s24-5-1">The mathematics: how many wires the cold will bear</a></li></ol></span></li>
+<li><span class="sn">24.5.2</span><span><a href="chapter-24.html#s24-5-2">The rest of the plant</a><ol class="boxes"><li class="bx-note"><a href="chapter-24.html#s24-5-2">Honest labels: the power figures</a></li></ol></span></li>
+<li><span class="sn">24.5.3</span><span><a href="chapter-24.html#s24-5-3">A building</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-25"><summary><span class="ch-num">25</span><span class="ch-text"><span class="ch-title">Counting the cost: resource estimation</span><span class="ch-hook">How anyone knows what a future quantum computer will need.</span></span><a class="read" href="chapter-25.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">25.1</span><span><a href="chapter-25.html#s25-1">From algorithm to logical circuit to physical machine</a>
+
+<ol class="subs">
+<li><span class="sn">25.1.1</span><span><a href="chapter-25.html#s25-1-1">The chain of reasoning</a></span></li>
+<li><span class="sn">25.1.2</span><span><a href="chapter-25.html#s25-1-2">Where the logical counts come from</a></span></li>
+<li><span class="sn">25.1.3</span><span><a href="chapter-25.html#s25-1-3">The error budget</a><ol class="boxes"><li class="bx-math"><a href="chapter-25.html#s25-1-3">The mathematics: from a budget to a distance</a></li></ol></span></li>
+<li><span class="sn">25.1.4</span><span><a href="chapter-25.html#s25-1-4">An estimate on the back of an envelope</a><ol class="boxes"><li class="bx-note"><a href="chapter-25.html#s25-1-4">Honest labels: my estimator</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">25.2</span><span><a href="chapter-25.html#s25-2">Space–time volume</a>
+
+<ol class="subs">
+<li><span class="sn">25.2.1</span><span><a href="chapter-25.html#s25-2-1">One number for the size of a computation</a><ol class="boxes"><li class="bx-math"><a href="chapter-25.html#s25-2-1">The mathematics: the ends of the curve</a></li></ol></span></li>
+<li><span class="sn">25.2.2</span><span><a href="chapter-25.html#s25-2-2">What sets the pace</a><ol class="boxes"><li class="bx-math"><a href="chapter-25.html#s25-2-2">The mathematics: two limits on speed</a></li></ol></span></li>
+<li><span class="sn">25.2.3</span><span><a href="chapter-25.html#s25-2-3">The scale of machines</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">25.3</span><span><a href="chapter-25.html#s25-3">Case study: factoring a 2048-bit RSA integer, and how the estimate has fallen</a>
+
+<ol class="subs">
+<li><span class="sn">25.3.1</span><span><a href="chapter-25.html#s25-3-1">The problem</a></span></li>
+<li><span class="sn">25.3.2</span><span><a href="chapter-25.html#s25-3-2">The logical cost</a><ol class="boxes"><li class="bx-math"><a href="chapter-25.html#s25-3-2">The mathematics: counting the arithmetic</a></li><li class="bx-math"><a href="chapter-25.html#s25-3-2">The mathematics: the remainder theorem</a></li></ol></span></li>
+<li><span class="sn">25.3.3</span><span><a href="chapter-25.html#s25-3-3">The fall</a></span></li>
+<li><span class="sn">25.3.4</span><span><a href="chapter-25.html#s25-3-4">A neighbouring problem</a></span></li>
+<li><span class="sn">25.3.5</span><span><a href="chapter-25.html#s25-3-5">The distance still to go</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">25.4</span><span><a href="chapter-25.html#s25-4">Case study: a molecule of chemical interest</a>
+
+<ol class="subs">
+<li><span class="sn">25.4.1</span><span><a href="chapter-25.html#s25-4-1">The problem</a></span></li>
+<li><span class="sn">25.4.2</span><span><a href="chapter-25.html#s25-4-2">The estimate, and its fall</a><ol class="boxes"><li class="bx-math"><a href="chapter-25.html#s25-4-2">The mathematics: why chemical accuracy</a></li><li class="bx-math"><a href="chapter-25.html#s25-4-2">The mathematics: what sets the cost</a></li></ol></span></li>
+<li><span class="sn">25.4.3</span><span><a href="chapter-25.html#s25-4-3">What the estimate leaves out</a><ol class="boxes"><li class="bx-math"><a href="chapter-25.html#s25-4-3">The mathematics: the starting state</a></li><li class="bx-note"><a href="chapter-25.html#s25-4-3">Honest labels: two benchmarks, two degrees of confidence</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">25.5</span><span><a href="chapter-25.html#s25-5">Reading a resource estimate critically</a>
+
+<ol class="subs">
+<li><span class="sn">25.5.1</span><span><a href="chapter-25.html#s25-5-1">Six questions</a><ol class="boxes"><li class="bx-math"><a href="chapter-25.html#s25-5-1">The mathematics: expected running time</a></li></ol></span></li>
+<li><span class="sn">25.5.2</span><span><a href="chapter-25.html#s25-5-2">Common misreadings</a></span></li>
+<li><span class="sn">25.5.3</span><span><a href="chapter-25.html#s25-5-3">Which assumptions matter most</a><ol class="boxes"><li class="bx-math"><a href="chapter-25.html#s25-5-3">The mathematics: why the error rate dominates</a></li></ol></span></li>
+<li><span class="sn">25.5.4</span><span><a href="chapter-25.html#s25-5-4">Estimates are not forecasts</a></span></li>
+<li><span class="sn">25.5.5</span><span><a href="chapter-25.html#s25-5-5">Tools</a></span></li>
+<li><span class="sn">25.5.6</span><span><a href="chapter-25.html#s25-5-6">What the estimates are good for</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-26"><summary><span class="ch-num">26</span><span class="ch-text"><span class="ch-title">From NISQ to FTQC: the transition</span><span class="ch-hook">Where the field stands on the bridge between the two eras.</span></span><a class="read" href="chapter-26.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">26.1</span><span><a href="chapter-26.html#s26-1">Milestones in order: break-even, below threshold, logical gates, logical algorithms</a>
+
+<ol class="subs">
+<li><span class="sn">26.1.1</span><span><a href="chapter-26.html#s26-1-1">The ladder</a><ol class="boxes"><li class="bx-math"><a href="chapter-26.html#s26-1-1">The mathematics: three numbers that mark the rungs</a></li></ol></span></li>
+<li><span class="sn">26.1.2</span><span><a href="chapter-26.html#s26-1-2">The first three rungs</a></span></li>
+<li><span class="sn">26.1.3</span><span><a href="chapter-26.html#s26-1-3">Logical gates and magic states</a><ol class="boxes"><li class="bx-math"><a href="chapter-26.html#s26-1-3">The mathematics: a budget of T gates</a></li></ol></span></li>
+<li><span class="sn">26.1.4</span><span><a href="chapter-26.html#s26-1-4">Logical algorithms</a><ol class="boxes"><li class="bx-note"><a href="chapter-26.html#s26-1-4">Honest labels: the newest claims</a></li></ol></span></li>
+<li><span class="sn">26.1.5</span><span><a href="chapter-26.html#s26-1-5">What “logical qubit” means</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">26.2</span><span><a href="chapter-26.html#s26-2">Early fault tolerance: the megaquop regime</a>
+
+<ol class="subs">
+<li><span class="sn">26.2.1</span><span><a href="chapter-26.html#s26-2-1">The country in between</a><ol class="boxes"><li class="bx-math"><a href="chapter-26.html#s26-2-1">The mathematics: counting quops</a></li></ol></span></li>
+<li><span class="sn">26.2.2</span><span><a href="chapter-26.html#s26-2-2">What a megaquop machine could do</a></span></li>
+<li><span class="sn">26.2.3</span><span><a href="chapter-26.html#s26-2-3">Stretching a small machine: detection</a><ol class="boxes"><li class="bx-math"><a href="chapter-26.html#s26-2-3">The mathematics: why detection does not scale</a></li></ol></span></li>
+<li><span class="sn">26.2.4</span><span><a href="chapter-26.html#s26-2-4">Stretching a small machine: mitigation on logical qubits</a><ol class="boxes"><li class="bx-math"><a href="chapter-26.html#s26-2-4">The mathematics: the cost of mitigating logical errors</a></li></ol></span></li>
+<li><span class="sn">26.2.5</span><span><a href="chapter-26.html#s26-2-5">Stretching a small machine: partial fault tolerance</a></span></li>
+<li><span class="sn">26.2.6</span><span><a href="chapter-26.html#s26-2-6">Algorithms cut to fit</a><ol class="boxes"><li class="bx-math"><a href="chapter-26.html#s26-2-6">The mathematics: trading depth for repetitions</a></li></ol></span></li>
+<li><span class="sn">26.2.7</span><span><a href="chapter-26.html#s26-2-7">Is the middle worth stopping in?</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">26.3</span><span><a href="chapter-26.html#s26-3">Published industrial roadmaps, stated as their authors state them</a>
+
+<ol class="subs">
+<li><span class="sn">26.3.1</span><span><a href="chapter-26.html#s26-3-1">What the companies say</a><ol class="boxes"><li class="bx-math"><a href="chapter-26.html#s26-3-1">The mathematics: the growth the plans imply</a></li></ol></span></li>
+<li><span class="sn">26.3.2</span><span><a href="chapter-26.html#s26-3-2">The targets set against the need</a></span></li>
+<li><span class="sn">26.3.3</span><span><a href="chapter-26.html#s26-3-3">An outside examiner</a><ol class="boxes"><li class="bx-note"><a href="chapter-26.html#s26-3-3">Honest labels: this section</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">26.4</span><span><a href="chapter-26.html#s26-4">What remains unsolved</a>
+
+<ol class="subs">
+<li><span class="sn">26.4.1</span><span><a href="chapter-26.html#s26-4-1">The list</a></span></li>
+<li><span class="sn">26.4.2</span><span><a href="chapter-26.html#s26-4-2">Why the last step is the hard one</a><ol class="boxes"><li class="bx-math"><a href="chapter-26.html#s26-4-2">The mathematics: many things at once</a></li></ol></span></li>
+<li><span class="sn">26.4.3</span><span><a href="chapter-26.html#s26-4-3">Three ways it could go</a></span></li>
+<li><span class="sn">26.4.4</span><span><a href="chapter-26.html#s26-4-4">How the crossing will be recognised</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">26.5</span><span><a href="chapter-26.html#s26-5">Status as of the edition date</a>
+
+</span></li>
+</ol></details>
+</section>
+<section class="part" id="part-vi">
+<header class="part-head"><span class="part-num">Part VI</span><h3>Algorithms and real-world applications</h3><span class="part-range">Chapters 27–31</span><p>What the finished machine is for: where the advantage is proven, where it is hoped for, and where it is not there at all.</p></header>
+<details class="chapter" id="ch-27"><summary><span class="ch-num">27</span><span class="ch-text"><span class="ch-title">The algorithmic toolbox</span><span class="ch-hook">A small set of ideas behind every quantum speedup.</span></span><a class="read" href="chapter-27.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">27.1</span><span><a href="chapter-27.html#s27-1">The quantum Fourier transform and phase estimation</a>
+
+<ol class="subs">
+<li><span class="sn">27.1.1</span><span><a href="chapter-27.html#s27-1-1">What a quantum algorithm has to do</a></span></li>
+<li><span class="sn">27.1.2</span><span><a href="chapter-27.html#s27-1-2">The transform</a><ol class="boxes"><li class="bx-math"><a href="chapter-27.html#s27-1-2">The mathematics: the quantum Fourier transform</a></li><li class="bx-note"><a href="chapter-27.html#s27-1-2">Honest labels: what the transform does not give</a></li></ol></span></li>
+<li><span class="sn">27.1.3</span><span><a href="chapter-27.html#s27-1-3">Phase estimation</a><ol class="boxes"><li class="bx-math"><a href="chapter-27.html#s27-1-3">The mathematics: how the phase gets into the register</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">27.2</span><span><a href="chapter-27.html#s27-2">Shor&#x27;s algorithm: period finding</a>
+
+<ol class="subs">
+<li><span class="sn">27.2.1</span><span><a href="chapter-27.html#s27-2-1">From factoring to a period</a><ol class="boxes"><li class="bx-math"><a href="chapter-27.html#s27-2-1">The mathematics: why the period gives the factors</a></li></ol></span></li>
+<li><span class="sn">27.2.2</span><span><a href="chapter-27.html#s27-2-2">The quantum step</a></span></li>
+<li><span class="sn">27.2.3</span><span><a href="chapter-27.html#s27-2-3">What it costs, and what it beats</a><ol class="boxes"><li class="bx-note"><a href="chapter-27.html#s27-2-3">Honest labels: what is proven about factoring</a></li></ol></span></li>
+<li><span class="sn">27.2.4</span><span><a href="chapter-27.html#s27-2-4">The family</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">27.3</span><span><a href="chapter-27.html#s27-3">Grover&#x27;s search and amplitude amplification</a>
+
+<ol class="subs">
+<li><span class="sn">27.3.1</span><span><a href="chapter-27.html#s27-3-1">Searching without structure</a><ol class="boxes"><li class="bx-math"><a href="chapter-27.html#s27-3-1">The mathematics: a rotation in a plane</a></li><li class="bx-math"><a href="chapter-27.html#s27-3-1">The mathematics: Grover&#x27;s algorithm does not share the work well</a></li></ol></span></li>
+<li><span class="sn">27.3.2</span><span><a href="chapter-27.html#s27-3-2">Amplification and estimation</a></span></li>
+<li><span class="sn">27.3.3</span><span><a href="chapter-27.html#s27-3-3">Why modest speed-ups do not pay</a><ol class="boxes"><li class="bx-math"><a href="chapter-27.html#s27-3-3">The mathematics: the crossover</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">27.4</span><span><a href="chapter-27.html#s27-4">Hamiltonian simulation: Trotter, qubitization and block encoding</a>
+
+<ol class="subs">
+<li><span class="sn">27.4.1</span><span><a href="chapter-27.html#s27-4-1">The original purpose</a></span></li>
+<li><span class="sn">27.4.2</span><span><a href="chapter-27.html#s27-4-2">Product formulas</a><ol class="boxes"><li class="bx-math"><a href="chapter-27.html#s27-4-2">The mathematics: the product formula</a></li></ol></span></li>
+<li><span class="sn">27.4.3</span><span><a href="chapter-27.html#s27-4-3">Block encoding and qubitization</a><ol class="boxes"><li class="bx-math"><a href="chapter-27.html#s27-4-3">The mathematics: the walk operator</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">27.5</span><span><a href="chapter-27.html#s27-5">The quantum singular value transformation: a unifying view</a>
+
+<ol class="subs">
+<li><span class="sn">27.5.1</span><span><a href="chapter-27.html#s27-5-1">One idea behind three algorithms</a><ol class="boxes"><li class="bx-math"><a href="chapter-27.html#s27-5-1">The mathematics: signal processing with one qubit</a></li></ol></span></li>
+<li><span class="sn">27.5.2</span><span><a href="chapter-27.html#s27-5-2">What the unification does and does not give</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">27.6</span><span><a href="chapter-27.html#s27-6">Linear systems: HHL and its caveats</a>
+
+<ol class="subs">
+<li><span class="sn">27.6.1</span><span><a href="chapter-27.html#s27-6-1">The promise</a><ol class="boxes"><li class="bx-math"><a href="chapter-27.html#s27-6-1">The mathematics: the cost of solving equations</a></li></ol></span></li>
+<li><span class="sn">27.6.2</span><span><a href="chapter-27.html#s27-6-2">The fine print</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">27.7</span><span><a href="chapter-27.html#s27-7">Where speedups are proven, conjectured or absent</a>
+
+<ol class="subs">
+<li><span class="sn">27.7.1</span><span><a href="chapter-27.html#s27-7-1">What is known for certain</a><ol class="boxes"><li class="bx-math"><a href="chapter-27.html#s27-7-1">The mathematics: why a classical computer can always catch up, slowly</a></li></ol></span></li>
+<li><span class="sn">27.7.2</span><span><a href="chapter-27.html#s27-7-2">The scorecard</a></span></li>
+<li><span class="sn">27.7.3</span><span><a href="chapter-27.html#s27-7-3">The shape of a good application</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-28"><summary><span class="ch-num">28</span><span class="ch-text"><span class="ch-title">Chemistry, materials and medicine</span><span class="ch-hook">Simulating nature with a machine that obeys nature&#x27;s own rules.</span></span><a class="read" href="chapter-28.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">28.1</span><span><a href="chapter-28.html#s28-1">The electronic-structure problem</a>
+
+<ol class="subs">
+<li><span class="sn">28.1.1</span><span><a href="chapter-28.html#s28-1-1">What chemists compute</a><ol class="boxes"><li class="bx-math"><a href="chapter-28.html#s28-1-1">The mathematics: the equation in question</a></li></ol></span></li>
+<li><span class="sn">28.1.2</span><span><a href="chapter-28.html#s28-1-2">Why it is hard</a><ol class="boxes"><li class="bx-math"><a href="chapter-28.html#s28-1-2">The mathematics: counting configurations</a></li></ol></span></li>
+<li><span class="sn">28.1.3</span><span><a href="chapter-28.html#s28-1-3">Strong correlation</a></span></li>
+<li><span class="sn">28.1.4</span><span><a href="chapter-28.html#s28-1-4">How a quantum computer goes about it</a><ol class="boxes"><li class="bx-math"><a href="chapter-28.html#s28-1-4">The mathematics: from orbitals to qubits</a></li></ol></span></li>
+<li><span class="sn">28.1.5</span><span><a href="chapter-28.html#s28-1-5">What has been run</a><ol class="boxes"><li class="bx-note"><a href="chapter-28.html#s28-1-5">Honest labels: hybrid calculations</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">28.2</span><span><a href="chapter-28.html#s28-2">Catalysis and nitrogen fixation: the FeMoco benchmark</a>
+
+<ol class="subs">
+<li><span class="sn">28.2.1</span><span><a href="chapter-28.html#s28-2-1">The reaction that feeds the world</a><ol class="boxes"><li class="bx-math"><a href="chapter-28.html#s28-2-1">The mathematics: why the industrial process needs heat and pressure</a></li></ol></span></li>
+<li><span class="sn">28.2.2</span><span><a href="chapter-28.html#s28-2-2">The enzyme</a><ol class="boxes"><li class="bx-math"><a href="chapter-28.html#s28-2-2">The mathematics: the enzyme&#x27;s bill</a></li></ol></span></li>
+<li><span class="sn">28.2.3</span><span><a href="chapter-28.html#s28-2-3">The benchmark, and what became of it</a><ol class="boxes"><li class="bx-note"><a href="chapter-28.html#s28-2-3">Honest labels: this book&#x27;s own benchmark</a></li></ol></span></li>
+<li><span class="sn">28.2.4</span><span><a href="chapter-28.html#s28-2-4">What remains to be done</a></span></li>
+<li><span class="sn">28.2.5</span><span><a href="chapter-28.html#s28-2-5">Catalysts more generally</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">28.3</span><span><a href="chapter-28.html#s28-3">Batteries, superconductors and strongly correlated materials</a>
+
+<ol class="subs">
+<li><span class="sn">28.3.1</span><span><a href="chapter-28.html#s28-3-1">Solids</a></span></li>
+<li><span class="sn">28.3.2</span><span><a href="chapter-28.html#s28-3-2">Batteries</a><ol class="boxes"><li class="bx-math"><a href="chapter-28.html#s28-3-2">The mathematics: voltage from energy</a></li></ol></span></li>
+<li><span class="sn">28.3.3</span><span><a href="chapter-28.html#s28-3-3">Superconductors</a><ol class="boxes"><li class="bx-math"><a href="chapter-28.html#s28-3-3">The mathematics: the Hubbard model</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">28.4</span><span><a href="chapter-28.html#s28-4">Drug discovery: what quantum computing changes and what it does not</a>
+
+<ol class="subs">
+<li><span class="sn">28.4.1</span><span><a href="chapter-28.html#s28-4-1">How a drug is found</a><ol class="boxes"><li class="bx-math"><a href="chapter-28.html#s28-4-1">The mathematics: binding strength and energy</a></li></ol></span></li>
+<li><span class="sn">28.4.2</span><span><a href="chapter-28.html#s28-4-2">Why most of it is not a quantum problem</a></span></li>
+<li><span class="sn">28.4.3</span><span><a href="chapter-28.html#s28-4-3">Where it could matter</a><ol class="boxes"><li class="bx-note"><a href="chapter-28.html#s28-4-3">Honest labels: the size of the claim</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">28.5</span><span><a href="chapter-28.html#s28-5">Agriculture and crop chemistry: fertilizer and active-ingredient design</a>
+
+<ol class="subs">
+<li><span class="sn">28.5.1</span><span><a href="chapter-28.html#s28-5-1">The shape of the industry&#x27;s problem</a></span></li>
+<li><span class="sn">28.5.2</span><span><a href="chapter-28.html#s28-5-2">Fertiliser</a></span></li>
+<li><span class="sn">28.5.3</span><span><a href="chapter-28.html#s28-5-3">Active ingredients</a></span></li>
+<li><span class="sn">28.5.4</span><span><a href="chapter-28.html#s28-5-4">What is reasonable to expect</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-29"><summary><span class="ch-num">29</span><span class="ch-text"><span class="ch-title">Cryptography and security</span><span class="ch-hook">The locks that will break, and the new ones already being fitted.</span></span><a class="read" href="chapter-29.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">29.1</span><span><a href="chapter-29.html#s29-1">How RSA and elliptic-curve cryptography work</a>
+
+<ol class="subs">
+<li><span class="sn">29.1.1</span><span><a href="chapter-29.html#s29-1-1">The problem of the key</a></span></li>
+<li><span class="sn">29.1.2</span><span><a href="chapter-29.html#s29-1-2">RSA</a><ol class="boxes"><li class="bx-math"><a href="chapter-29.html#s29-1-2">The mathematics: RSA with small numbers</a></li></ol></span></li>
+<li><span class="sn">29.1.3</span><span><a href="chapter-29.html#s29-1-3">Diffie–Hellman</a><ol class="boxes"><li class="bx-math"><a href="chapter-29.html#s29-1-3">The mathematics: agreeing a secret in public</a></li></ol></span></li>
+<li><span class="sn">29.1.4</span><span><a href="chapter-29.html#s29-1-4">Elliptic curves</a><ol class="boxes"><li class="bx-math"><a href="chapter-29.html#s29-1-4">The mathematics: adding points</a></li></ol></span></li>
+<li><span class="sn">29.1.5</span><span><a href="chapter-29.html#s29-1-5">How the pieces fit</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">29.2</span><span><a href="chapter-29.html#s29-2">What Shor&#x27;s algorithm breaks, and what Grover&#x27;s weakens</a>
+
+<ol class="subs">
+<li><span class="sn">29.2.1</span><span><a href="chapter-29.html#s29-2-1">The public-key methods</a></span></li>
+<li><span class="sn">29.2.2</span><span><a href="chapter-29.html#s29-2-2">The symmetric methods</a></span></li>
+<li><span class="sn">29.2.3</span><span><a href="chapter-29.html#s29-2-3">Secrets and signatures are attacked differently</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">29.3</span><span><a href="chapter-29.html#s29-3">Harvest now, decrypt later</a>
+
+<ol class="subs">
+<li><span class="sn">29.3.1</span><span><a href="chapter-29.html#s29-3-1">A precedent</a></span></li>
+<li><span class="sn">29.3.2</span><span><a href="chapter-29.html#s29-3-2">Mosca&#x27;s inequality</a><ol class="boxes"><li class="bx-math"><a href="chapter-29.html#s29-3-2">The mathematics: three numbers</a></li></ol></span></li>
+<li><span class="sn">29.3.3</span><span><a href="chapter-29.html#s29-3-3">When?</a><ol class="boxes"><li class="bx-math"><a href="chapter-29.html#s29-3-3">The mathematics: deciding without knowing the date</a></li><li class="bx-note"><a href="chapter-29.html#s29-3-3">Honest labels: dates</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">29.4</span><span><a href="chapter-29.html#s29-4">Post-quantum cryptography and the NIST standards</a>
+
+<ol class="subs">
+<li><span class="sn">29.4.1</span><span><a href="chapter-29.html#s29-4-1">The idea</a></span></li>
+<li><span class="sn">29.4.2</span><span><a href="chapter-29.html#s29-4-2">Lattices</a><ol class="boxes"><li class="bx-math"><a href="chapter-29.html#s29-4-2">The mathematics: learning with errors, with small numbers</a></li></ol></span></li>
+<li><span class="sn">29.4.3</span><span><a href="chapter-29.html#s29-4-3">Hash-based signatures</a></span></li>
+<li><span class="sn">29.4.4</span><span><a href="chapter-29.html#s29-4-4">What the new methods cost</a></span></li>
+<li><span class="sn">29.4.5</span><span><a href="chapter-29.html#s29-4-5">Two cautionary tales</a><ol class="boxes"><li class="bx-math"><a href="chapter-29.html#s29-4-5">The mathematics: a hybrid key</a></li></ol></span></li>
+<li><span class="sn">29.4.6</span><span><a href="chapter-29.html#s29-4-6">The migration</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">29.5</span><span><a href="chapter-29.html#s29-5">Quantum key distribution and its limits</a>
+
+<ol class="subs">
+<li><span class="sn">29.5.1</span><span><a href="chapter-29.html#s29-5-1">Security from physics</a><ol class="boxes"><li class="bx-math"><a href="chapter-29.html#s29-5-1">The mathematics: from errors to key</a></li></ol></span></li>
+<li><span class="sn">29.5.2</span><span><a href="chapter-29.html#s29-5-2">The limits</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-30"><summary><span class="ch-num">30</span><span class="ch-text"><span class="ch-title">Optimization, machine learning and finance</span><span class="ch-hook">The most advertised applications, examined without the advertising.</span></span><a class="read" href="chapter-30.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">30.1</span><span><a href="chapter-30.html#s30-1">Quadratic speedups and their overhead</a>
+
+<ol class="subs">
+<li><span class="sn">30.1.1</span><span><a href="chapter-30.html#s30-1-1">What an optimisation problem is</a></span></li>
+<li><span class="sn">30.1.2</span><span><a href="chapter-30.html#s30-1-2">The quadratic speed-ups</a></span></li>
+<li><span class="sn">30.1.3</span><span><a href="chapter-30.html#s30-1-3">The overhead</a><ol class="boxes"><li class="bx-math"><a href="chapter-30.html#s30-1-3">The mathematics: the crossover</a></li><li class="bx-math"><a href="chapter-30.html#s30-1-3">The mathematics: why a quantum search cannot be shared out</a></li><li class="bx-math"><a href="chapter-30.html#s30-1-3">The mathematics: what a square root buys in an exponential search</a></li></ol></span></li>
+<li><span class="sn">30.1.4</span><span><a href="chapter-30.html#s30-1-4">Looking for more than a square root</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">30.2</span><span><a href="chapter-30.html#s30-2">Quantum machine learning: data loading and dequantization</a>
+
+<ol class="subs">
+<li><span class="sn">30.2.1</span><span><a href="chapter-30.html#s30-2-1">The promise</a></span></li>
+<li><span class="sn">30.2.2</span><span><a href="chapter-30.html#s30-2-2">The fine print</a></span></li>
+<li><span class="sn">30.2.3</span><span><a href="chapter-30.html#s30-2-3">Dequantization</a><ol class="boxes"><li class="bx-math"><a href="chapter-30.html#s30-2-3">The mathematics: sampling in place of superposition</a></li></ol></span></li>
+<li><span class="sn">30.2.4</span><span><a href="chapter-30.html#s30-2-4">Quantum neural networks</a><ol class="boxes"><li class="bx-math"><a href="chapter-30.html#s30-2-4">The mathematics: why large random circuits cannot be trained</a></li></ol></span></li>
+<li><span class="sn">30.2.5</span><span><a href="chapter-30.html#s30-2-5">Where learning does gain: quantum data</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">30.3</span><span><a href="chapter-30.html#s30-3">Monte Carlo methods and derivative pricing</a>
+
+<ol class="subs">
+<li><span class="sn">30.3.1</span><span><a href="chapter-30.html#s30-3-1">Pricing by simulation</a><ol class="boxes"><li class="bx-math"><a href="chapter-30.html#s30-3-1">The mathematics: the square-root law of sampling</a></li><li class="bx-math"><a href="chapter-30.html#s30-3-1">The mathematics: the one case with a formula</a></li></ol></span></li>
+<li><span class="sn">30.3.2</span><span><a href="chapter-30.html#s30-3-2">The resource estimate</a></span></li>
+<li><span class="sn">30.3.3</span><span><a href="chapter-30.html#s30-3-3">Portfolios and other uses</a><ol class="boxes"><li class="bx-math"><a href="chapter-30.html#s30-3-3">The mathematics: a problem in the form annealers and QAOA accept</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">30.4</span><span><a href="chapter-30.html#s30-4">Annealing and special-purpose machines</a>
+
+<ol class="subs">
+<li><span class="sn">30.4.1</span><span><a href="chapter-30.html#s30-4-1">The idea</a><ol class="boxes"><li class="bx-math"><a href="chapter-30.html#s30-4-1">The mathematics: how slow is slow enough</a></li></ol></span></li>
+<li><span class="sn">30.4.2</span><span><a href="chapter-30.html#s30-4-2">The machines</a></span></li>
+<li><span class="sn">30.4.3</span><span><a href="chapter-30.html#s30-4-3">A classical yardstick</a></span></li>
+<li><span class="sn">30.4.4</span><span><a href="chapter-30.html#s30-4-4">Other special-purpose machines</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">30.5</span><span><a href="chapter-30.html#s30-5">A sober assessment</a>
+
+<ol class="subs">
+<li><span class="sn">30.5.1</span><span><a href="chapter-30.html#s30-5-1">The scorecard</a></span></li>
+<li><span class="sn">30.5.2</span><span><a href="chapter-30.html#s30-5-2">Why the advertising and the evidence differ</a></span></li>
+<li><span class="sn">30.5.3</span><span><a href="chapter-30.html#s30-5-3">What is real</a></span></li>
+<li><span class="sn">30.5.4</span><span><a href="chapter-30.html#s30-5-4">What a sensible organisation does</a><ol class="boxes"><li class="bx-note"><a href="chapter-30.html#s30-5-4">Honest labels: a negative verdict</a></li></ol></span></li>
+</ol>
+</span></li>
+</ol></details>
+<details class="chapter" id="ch-31"><summary><span class="ch-num">31</span><span class="ch-text"><span class="ch-title">Physics, sensing and networks</span><span class="ch-hook">Quantum technology beyond the computer itself.</span></span><a class="read" href="chapter-31.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">31.1</span><span><a href="chapter-31.html#s31-1">Simulating quantum matter and high-energy physics</a>
+
+<ol class="subs">
+<li><span class="sn">31.1.1</span><span><a href="chapter-31.html#s31-1-1">The original application</a></span></li>
+<li><span class="sn">31.1.2</span><span><a href="chapter-31.html#s31-1-2">Dynamics: the first target</a><ol class="boxes"><li class="bx-math"><a href="chapter-31.html#s31-1-2">The mathematics: a quench in a chain of magnets</a></li><li class="bx-math"><a href="chapter-31.html#s31-1-2">The mathematics: why time defeats compression</a></li></ol></span></li>
+<li><span class="sn">31.1.3</span><span><a href="chapter-31.html#s31-1-3">Analog and digital</a></span></li>
+<li><span class="sn">31.1.4</span><span><a href="chapter-31.html#s31-1-4">The physics of particles</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">31.2</span><span><a href="chapter-31.html#s31-2">Quantum sensing and metrology</a>
+
+<ol class="subs">
+<li><span class="sn">31.2.1</span><span><a href="chapter-31.html#s31-2-1">The flaw as the feature</a><ol class="boxes"><li class="bx-math"><a href="chapter-31.html#s31-2-1">The mathematics: the Ramsey method</a></li></ol></span></li>
+<li><span class="sn">31.2.2</span><span><a href="chapter-31.html#s31-2-2">Clocks</a><ol class="boxes"><li class="bx-math"><a href="chapter-31.html#s31-2-2">The mathematics: clocks and height</a></li></ol></span></li>
+<li><span class="sn">31.2.3</span><span><a href="chapter-31.html#s31-2-3">The standard quantum limit, and beating it</a><ol class="boxes"><li class="bx-math"><a href="chapter-31.html#s31-2-3">The mathematics: two limits</a></li></ol></span></li>
+<li><span class="sn">31.2.4</span><span><a href="chapter-31.html#s31-2-4">Squeezed light and gravitational waves</a><ol class="boxes"><li class="bx-math"><a href="chapter-31.html#s31-2-4">The mathematics: decibels of squeezing</a></li></ol></span></li>
+<li><span class="sn">31.2.5</span><span><a href="chapter-31.html#s31-2-5">Magnetic fields</a></span></li>
+<li><span class="sn">31.2.6</span><span><a href="chapter-31.html#s31-2-6">Gravity, acceleration and navigation</a><ol class="boxes"><li class="bx-math"><a href="chapter-31.html#s31-2-6">The mathematics: weighing with atoms</a></li><li class="bx-note"><a href="chapter-31.html#s31-2-6">Honest labels: what is quantum about a quantum sensor</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">31.3</span><span><a href="chapter-31.html#s31-3">Quantum networks and distributed computing</a>
+
+<ol class="subs">
+<li><span class="sn">31.3.1</span><span><a href="chapter-31.html#s31-3-1">What a quantum network carries</a><ol class="boxes"><li class="bx-math"><a href="chapter-31.html#s31-3-1">The mathematics: teleportation</a></li></ol></span></li>
+<li><span class="sn">31.3.2</span><span><a href="chapter-31.html#s31-3-2">The repeater</a><ol class="boxes"><li class="bx-math"><a href="chapter-31.html#s31-3-2">The mathematics: why dividing the line helps</a></li><li class="bx-math"><a href="chapter-31.html#s31-3-2">The mathematics: errors accumulate along the chain</a></li></ol></span></li>
+<li><span class="sn">31.3.3</span><span><a href="chapter-31.html#s31-3-3">Where the experiments stand</a></span></li>
+<li><span class="sn">31.3.4</span><span><a href="chapter-31.html#s31-3-4">Distributed computing</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">31.4</span><span><a href="chapter-31.html#s31-4">Quantum computers alongside supercomputers</a>
+
+<ol class="subs">
+<li><span class="sn">31.4.1</span><span><a href="chapter-31.html#s31-4-1">An accelerator, not a replacement</a></span></li>
+<li><span class="sn">31.4.2</span><span><a href="chapter-31.html#s31-4-2">The classical load of a quantum computer</a></span></li>
+<li><span class="sn">31.4.3</span><span><a href="chapter-31.html#s31-4-3">Hybrid computations</a></span></li>
+<li><span class="sn">31.4.4</span><span><a href="chapter-31.html#s31-4-4">The referee</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+</section>
+<section class="part" id="part-vii">
+<header class="part-head"><span class="part-num">Part VII</span><h3>The road ahead</h3><span class="part-range">Chapter 32</span><p>What is still unsolved, who is building what, and how to tell a real result from a press release.</p></header>
+<details class="chapter" id="ch-32"><summary><span class="ch-num">32</span><span class="ch-text"><span class="ch-title">What comes next</span><span class="ch-hook">The open problems, and a checklist for reading the news.</span></span><a class="read" href="chapter-32.html">Read chapter</a></summary><ol class="secs">
+<li><span class="sn">32.1</span><span><a href="chapter-32.html#s32-1">The open scientific problems</a>
+
+<ol class="subs">
+<li><span class="sn">32.1.1</span><span><a href="chapter-32.html#s32-1-1">The distance to go</a><ol class="boxes"><li class="bx-math"><a href="chapter-32.html#s32-1-1">The mathematics: what better qubits are worth</a></li></ol></span></li>
+<li><span class="sn">32.1.2</span><span><a href="chapter-32.html#s32-1-2">What has been settled</a></span></li>
+<li><span class="sn">32.1.3</span><span><a href="chapter-32.html#s32-1-3">What is not known</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">32.2</span><span><a href="chapter-32.html#s32-2">Engineering at the scale of a million qubits</a>
+
+<ol class="subs">
+<li><span class="sn">32.2.1</span><span><a href="chapter-32.html#s32-2-1">How long is a thousandfold</a><ol class="boxes"><li class="bx-math"><a href="chapter-32.html#s32-2-1">The mathematics: doubling times</a></li></ol></span></li>
+<li><span class="sn">32.2.2</span><span><a href="chapter-32.html#s32-2-2">Problems that appear only at scale</a><ol class="boxes"><li class="bx-math"><a href="chapter-32.html#s32-2-2">The mathematics: yield</a></li><li class="bx-math"><a href="chapter-32.html#s32-2-2">The mathematics: heat</a></li><li class="bx-math"><a href="chapter-32.html#s32-2-2">The mathematics: staying up</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">32.3</span><span><a href="chapter-32.html#s32-3">Economics, energy and the supply chain</a>
+
+<ol class="subs">
+<li><span class="sn">32.3.1</span><span><a href="chapter-32.html#s32-3-1">The money so far</a><ol class="boxes"><li class="bx-math"><a href="chapter-32.html#s32-3-1">The mathematics: when revenue catches investment</a></li></ol></span></li>
+<li><span class="sn">32.3.2</span><span><a href="chapter-32.html#s32-3-2">What a large machine might cost</a><ol class="boxes"><li class="bx-math"><a href="chapter-32.html#s32-3-2">The mathematics: learning curves</a></li><li class="bx-math"><a href="chapter-32.html#s32-3-2">The mathematics: the price of an hour</a></li></ol></span></li>
+<li><span class="sn">32.3.3</span><span><a href="chapter-32.html#s32-3-3">Energy</a></span></li>
+<li><span class="sn">32.3.4</span><span><a href="chapter-32.html#s32-3-4">The supply chain</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">32.4</span><span><a href="chapter-32.html#s32-4">National programmes and the global race, including India&#x27;s National Quantum Mission</a>
+
+<ol class="subs">
+<li><span class="sn">32.4.1</span><span><a href="chapter-32.html#s32-4-1">Why governments pay</a></span></li>
+<li><span class="sn">32.4.2</span><span><a href="chapter-32.html#s32-4-2">India&#x27;s National Quantum Mission</a><ol class="boxes"><li class="bx-note"><a href="chapter-32.html#s32-4-2">Honest labels: reporting on national programmes</a></li></ol></span></li>
+</ol>
+</span></li>
+<li><span class="sn">32.5</span><span><a href="chapter-32.html#s32-5">Separating claim from evidence: a reader&#x27;s checklist</a>
+
+<ol class="subs">
+<li><span class="sn">32.5.1</span><span><a href="chapter-32.html#s32-5-1">Why this field is hard to follow</a></span></li>
+<li><span class="sn">32.5.2</span><span><a href="chapter-32.html#s32-5-2">The ladder of evidence</a><ol class="boxes"><li class="bx-math"><a href="chapter-32.html#s32-5-2">The mathematics: updating a belief</a></li></ol></span></li>
+<li><span class="sn">32.5.3</span><span><a href="chapter-32.html#s32-5-3">The checklist at work</a></span></li>
+</ol>
+</span></li>
+<li><span class="sn">32.6</span><span><a href="chapter-32.html#s32-6">What a fault-tolerant world could look like</a>
+
+<ol class="subs">
+<li><span class="sn">32.6.1</span><span><a href="chapter-32.html#s32-6-1">Machines by size</a><ol class="boxes"><li class="bx-math"><a href="chapter-32.html#s32-6-1">The mathematics: operations and error</a></li></ol></span></li>
+<li><span class="sn">32.6.2</span><span><a href="chapter-32.html#s32-6-2">What changes and what does not</a></span></li>
+<li><span class="sn">32.6.3</span><span><a href="chapter-32.html#s32-6-3">Where the book ends</a></span></li>
+</ol>
+</span></li>
+</ol></details>
+</section>
+
+  <section class="part" id="back-matter">
+    <header class="part-head"><span class="part-num">Back matter</span><h3>Reference</h3><span class="part-range"></span>
+      <p>Everything you may want to look up while reading.</p></header>
+    <ul class="backm"><li><span class="b-k">Appendix A</span><strong><a href="appendix-a.html">Mathematics primer</a></strong><span>Complex numbers, vectors and matrices, from the beginning.</span></li><li><span class="b-k">Appendix B</span><strong><a href="appendix-b.html">Dirac notation and the postulates</a></strong><span>The formal rules of quantum mechanics on four pages.</span></li><li><span class="b-k">Appendix C</span><strong><a href="appendix-c.html">Reference tables</a></strong><span>Gates, codes and platform parameters in one place.</span></li><li><span class="b-k">Appendix D</span><strong><a href="appendix-d.html">Timeline</a></strong><span>From Planck in 1900 to the edition date.</span></li><li><span class="b-k">Glossary</span><strong><a href="glossary.html">Every term, defined once</a></strong><span>Plain-language definitions with a pointer to the chapter.</span></li><li><span class="b-k">References</span><strong><a href="references.html">Sources by chapter</a></strong><span>The original papers behind every claim.</span></li></ul>
+  </section>
+</div></section>
+
+<footer><div class="wrap">
+  <p><strong>The Quantum Processor: From Noisy Qubits to Fault-Tolerant Machines.</strong> Online edition, in progress. Index last updated November 2026.</p>
+  <p>Free to read. Figures that change with time are dated in the text and revised with each edition.</p>
+  <p>Author: Mainaksh NP Singh. M.Tech, National University of Singapore. B.Tech, National Institute of Technology, Hamirpur (HP).</p>
+  <p><strong>Copyright © 2026 Mainaksh NP Singh. All rights reserved.</strong> This book is copyrighted material. No part of it may be reproduced, stored, distributed or transmitted in any form without prior written permission, except for brief quotations with attribution. Contact: <a href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a></p>
+</div></footer>
+
+<script>
+(function(){
+  var q=document.getElementById('q'), nohit=document.getElementById('nohit');
+  var chapters=[].slice.call(document.querySelectorAll('details.chapter'));
+  var parts=[].slice.call(document.querySelectorAll('section.part'));
+  function setAll(open){chapters.forEach(function(c){c.open=open;});}
+  document.getElementById('openall').onclick=function(){setAll(true);};
+  document.getElementById('closeall').onclick=function(){setAll(false);};
+  q.addEventListener('input',function(){
+    var t=q.value.trim().toLowerCase(), any=false;
+    chapters.forEach(function(c){
+      var hit=!t||c.textContent.toLowerCase().indexOf(t)>-1;
+      c.style.display=hit?'':'none'; c.open=!!t&&hit; if(hit)any=true;
+    });
+    parts.forEach(function(p){
+      var ch=p.querySelectorAll('details.chapter'); if(!ch.length){p.style.display=t?'none':'';return;}
+      var vis=[].some.call(ch,function(c){return c.style.display!=='none';});
+      p.style.display=vis?'':'none';
+    });
+    nohit.style.display=any?'none':'block';
+  });
+  if(location.hash.indexOf('#ch-')===0){var d=document.querySelector(location.hash); if(d)d.open=true;}
+})();
+</script>
+<div id="protect-wm" aria-hidden="true"></div>
+<script id="protect-js">
+(function(){
+  var NOTICE='Copyright © 2026 Mainaksh NP Singh. All rights reserved. Copying, saving and printing of this book are not permitted.';
+  function stop(e){e.preventDefault();e.stopPropagation();return false;}
+  ['contextmenu','selectstart','dragstart','cut'].forEach(function(t){document.addEventListener(t,stop,true);});
+  document.addEventListener('copy',function(e){try{e.clipboardData.setData('text/plain',NOTICE);}catch(x){}e.preventDefault();},true);
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+    if(k==='f12'||k==='printscreen'||(m&&!e.shiftKey&&['c','x','s','p','u','a'].indexOf(k)>=0)||(m&&e.shiftKey&&['i','j','c','s','k'].indexOf(k)>=0)||(e.metaKey&&e.altKey&&['i','j','c','u'].indexOf(k)>=0)){return stop(e);}
+  },true);
+  window.addEventListener('beforeprint',function(){document.documentElement.setAttribute('data-printing','1');});
+  window.addEventListener('afterprint',function(){document.documentElement.removeAttribute('data-printing');});
+  setInterval(function(){var s=window.getSelection&&window.getSelection();if(s&&s.rangeCount&&!s.isCollapsed){s.removeAllRanges();}},400);
+})();
+</script>
+</body>
+</html>

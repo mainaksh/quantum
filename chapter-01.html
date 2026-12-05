@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1. The limits of the classical machine | The Quantum Processor</title>
+<meta name="description" content="What an ordinary computer is, why Moore&#x27;s law is ending, why some problems stay exponentially hard, and how Feynman and Deutsch proposed the quantum computer.">
+<style>
+:root{--paper:#faf7f1;--card:#fff;--ink:#1b1d2a;--muted:#5d6172;--line:#e2dccf;--accent:#2b3a8c;--accent-soft:#e8ebfa;
+--warm:#b4532a;--warm-soft:#fbeee6;--green:#1f7a5c;--green-soft:#e3f3ec;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#12131b;--card:#1a1c27;--ink:#ecebe6;--muted:#a2a6b8;--line:#2c2f3f;--accent:#9aa8ff;
+--accent-soft:#232848;--warm:#f0a078;--warm-soft:#3a251c;--green:#6fd0ab;--green-soft:#17332a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.16rem;line-height:1.72;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--warm);z-index:20}
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:.9rem}
+.bar .in{max-width:72rem;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;gap:1rem;height:3.4rem}
+.bar .brand{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.bar .where{color:var(--muted);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar a.nav{color:var(--muted);text-decoration:none;white-space:nowrap}.bar a.nav:hover{color:var(--accent)}
+.page{max-width:72rem;margin:0 auto;padding:0 1.25rem;display:grid;grid-template-columns:15rem minmax(0,46rem);gap:3.5rem;justify-content:center}
+@media (max-width:1000px){.page{grid-template-columns:minmax(0,46rem);gap:0}.side{display:none}}
+.side{position:sticky;top:4.4rem;align-self:start;max-height:calc(100vh - 5rem);overflow:auto;padding:2.5rem 0 2rem;font-family:var(--sans);font-size:.86rem;line-height:1.4}
+.side b{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--warm);margin-bottom:.7rem}
+.side a{display:block;color:var(--muted);text-decoration:none;padding:.28rem 0 .28rem .7rem;border-left:2px solid var(--line)}
+.side a.l3{padding-left:1.5rem;font-size:.82rem}
+.side a:hover,.side a.on{color:var(--accent);border-left-color:var(--accent)}
+header.ch{padding:3.5rem 0 1rem}
+.eyebrow{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);font-weight:600;display:block;margin-bottom:.6rem}
+h1{font-size:clamp(2.3rem,6vw,3.5rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 .8rem;font-weight:600}
+.deck{font-size:1.32rem;line-height:1.5;color:var(--muted);font-style:italic;margin:0 0 1.5rem}
+.meta{font-family:var(--sans);font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.7rem 0}
+h2{font-size:1.9rem;line-height:1.2;margin:3.6rem 0 .9rem;font-weight:600;letter-spacing:-.01em;padding-top:1.4rem;border-top:2px solid var(--ink)}
+h2 .n,h3 .n{font-family:var(--sans);color:var(--warm);font-size:.62em;font-weight:700;letter-spacing:.04em;margin-right:.6rem;vertical-align:.12em}
+h3{font-size:1.4rem;line-height:1.25;margin:2.6rem 0 .6rem;font-weight:600}
+h4{font-family:var(--sans);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .5rem;font-weight:700}
+p{margin:0 0 1.15rem}
+article>p:first-of-type::first-letter{font-size:3.6em;float:left;line-height:.85;padding:.08em .1em 0 0;font-weight:600;color:var(--accent)}
+sup.c{font-family:var(--sans);font-size:.62em;line-height:0}sup.c a{text-decoration:none;padding:0 .1em}
+.box{border-radius:.6rem;padding:1.15rem 1.3rem;margin:1.8rem 0;font-size:1.05rem;line-height:1.62;border:1px solid var(--line);background:var(--card)}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.plain{border-left:4px solid var(--green)}.box.plain h4{color:var(--green)}
+.box.math{border-left:4px solid var(--warm);background:var(--warm-soft);border-color:transparent;border-left-color:var(--warm)}.box.math h4{color:var(--warm)}
+.box.note{border-left:4px solid var(--accent);background:var(--accent-soft);border-color:transparent;border-left-color:var(--accent)}.box.note h4{color:var(--accent)}
+.box.q{background:none;border:0;border-left:4px solid var(--ink);border-radius:0;font-size:1.3rem;font-style:italic;padding:.3rem 0 .3rem 1.3rem}
+.eq{font-family:var(--mono);font-size:1rem;display:block;margin:.7rem 0;padding:.6rem .8rem;background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:.4rem;overflow-x:auto;white-space:nowrap}
+figure{margin:2.2rem 0;background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.1rem 1.1rem .9rem}
+figure svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+figcaption{font-family:var(--sans);font-size:.84rem;color:var(--muted);margin-top:.7rem;line-height:1.5}
+figcaption b{color:var(--ink)}
+.tw{overflow-x:auto;margin:2rem 0}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.92rem;line-height:1.45}
+caption{caption-side:top;text-align:left;font-size:.84rem;color:var(--muted);padding-bottom:.6rem}caption b{color:var(--ink)}
+th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--warm-soft)}
+.tl{list-style:none;margin:2rem 0;padding:0 0 0 1.2rem;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 1.15rem 1.2rem;font-size:1.02rem;line-height:1.5}
+.tl li::before{content:"";position:absolute;left:-1.62rem;top:.45rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.tl li.k::before{background:var(--warm);border-color:var(--warm)}
+.tl time{font-family:var(--sans);font-weight:700;font-size:.9rem;color:var(--accent);display:block}
+.flow{list-style:none;margin:2rem 0;padding:0;display:grid;gap:.5rem;font-family:var(--sans)}
+.flow li{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.75rem 1rem;display:grid;grid-template-columns:5.2rem 1fr;gap:.2rem 1rem;position:relative;font-size:.95rem;line-height:1.45}
+.flow li:not(:last-child)::after{content:"↓";position:absolute;left:2.2rem;bottom:-.95rem;color:var(--muted);z-index:1;font-size:.9rem}
+.flow .p{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:.15rem}
+.flow strong{font-family:var(--serif);font-size:1.08rem}
+.flow span.d{grid-column:2;color:var(--muted)}
+.flow .now{background:var(--warm-soft);border-color:var(--warm)}.flow .key{background:var(--accent-soft);border-color:var(--accent)}
+.brief{background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.4rem 1.5rem;margin:2rem 0}
+.brief ul{margin:0;padding-left:1.2rem}.brief li{margin-bottom:.55rem}
+.refs{font-family:var(--sans);font-size:.86rem;line-height:1.5;padding-left:1.6rem;color:var(--muted)}.refs li{margin-bottom:.5rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:3rem 0 0;font-family:var(--sans)}
+.pager a,.pager span{display:block;border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.1rem;text-decoration:none;color:var(--ink);background:var(--card)}
+.pager a:hover{border-color:var(--accent)}.pager small{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.pager .nx{text-align:right}.pager span{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:3.5rem;padding:2rem 0 3.5rem;font-family:var(--sans);font-size:.86rem;color:var(--muted);line-height:1.6}
+footer .in{max-width:46rem;margin:0 auto;padding:0 1.25rem}footer p{margin:.35rem 0}footer strong{color:var(--ink)}
+@media (max-width:600px){body{font-size:1.08rem}.flow li{grid-template-columns:1fr}.flow span.d{grid-column:1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar,.side,#prog,.pager{display:none}.page{display:block}}
+</style>
+<meta name="robots" content="index, follow, noarchive, noimageindex">
+<meta name="googlebot" content="noarchive">
+<style id="protect-css">
+html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,svg,a{-webkit-user-drag:none;user-drag:none}
+#protect-wm{position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Georgia,serif' font-size='17' fill='%23808080'>© 2026 Mainaksh NP Singh · do not copy</text></svg>");background-repeat:repeat}
+@media print{html body>*{display:none!important}html body::before{content:"Copyright © 2026 Mainaksh NP Singh. All rights reserved. Copying, saving and printing of this book are not permitted.";display:block!important;padding:3cm 2cm;font:16pt Georgia,serif;color:#000}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="bar"><div class="in">
+  <a class="brand" href="index.html">The Quantum Processor</a>
+  <span class="where">Chapter 1</span>
+  <a class="nav" href="index.html#contents">Contents</a>
+</div></div>
+<div class="page">
+<nav class="side" aria-label="Sections of this chapter">
+<b>In this chapter</b>
+<a class="l2" href="#s1-1">1.1 What a computer is: bits, logic gates and the transistor</a>
+<a class="l3" href="#s1-1-1">1.1.1 The bit</a>
+<a class="l3" href="#s1-1-2">1.1.2 Logic gates</a>
+<a class="l3" href="#s1-1-3">1.1.3 The transistor</a>
+<a class="l3" href="#s1-1-4">1.1.4 One machine for every task</a>
+<a class="l2" href="#s1-2">1.2 Seventy years of scaling</a>
+<a class="l3" href="#s1-2-1">1.2.1 Moore's law and Dennard scaling</a>
+<a class="l3" href="#s1-2-2">1.2.2 Where the atom ends the road</a>
+<a class="l2" href="#s1-3">1.3 Problems that stay hard</a>
+<a class="l3" href="#s1-3-1">1.3.1 Complexity in plain terms: polynomial versus exponential</a>
+<a class="l3" href="#s1-3-2">1.3.2 The many-electron problem: why nature is expensive to simulate</a>
+<a class="l2" href="#s1-4">1.4 Feynman's proposal and Deutsch's universal quantum computer</a>
+<a class="l2" href="#s1-5">1.5 The plan of the book</a>
+<a class="l2" href="#refs">Sources for this chapter</a>
+</nav>
+<main>
+<header class="ch">
+  <span class="eyebrow">Part I: Why a quantum computer · Chapter 1</span>
+  <h1>The limits of the classical machine</h1>
+  <p class="deck">Seventy years of ever-faster chips, the wall they are now approaching, and the problems that would stay unsolved even if the wall were not there.</p>
+  <div class="meta"><span>About 40 minutes to read</span><span>7,692 words</span><span>Edition of November 2026</span></div>
+</header>
+<article>
+
+<p>Every year, factories around the world turn nitrogen from the air into about 180 million tonnes of ammonia, the starting material of nearly all synthetic fertilizer. They do it the way Fritz Haber and Carl Bosch worked out more than a century ago: at roughly 450&nbsp;°C, under some 200 times atmospheric pressure, over an iron catalyst. The process is commonly estimated to consume between one and two percent of the world's energy, and the crops it feeds sustain close to half of humanity.<sup class="c"><a href="#r1">1</a></sup></p>
+
+<p>In the soil beneath a pea plant, a bacterium does the same chemistry at the temperature of a spring afternoon and at ordinary air pressure. Its tool is an enzyme called nitrogenase. At the enzyme's heart sits a small cluster of metal and sulfur atoms: seven of iron, one of molybdenum, nine of sulfur and a single carbon. Chemists call it FeMoco. We know where every one of those atoms sits. We still cannot say with confidence, step by step, how the cluster pulls apart one of the strongest bonds in chemistry.</p>
+
+<p>The obstacle is not a missing law of nature. The equations that govern those few dozen atoms have been known since the 1920s. The obstacle is arithmetic. Solving the equations exactly for a cluster like FeMoco would take more computer memory than could be built from all the matter on Earth, and that would remain true if our computers became a million times better.</p>
+
+<p>This chapter is about that wall: what an ordinary computer is, how astonishingly far it has come, where it is now running out of room, and why a certain family of problems stays out of reach no matter how fast it gets. Then it tells how, in 1981, a physicist proposed a way through. The rest of the book is the story of building what he proposed.</p>
+
+<div class="box q">The question of this chapter: what can an ordinary computer not do, and why would more progress of the usual kind not fix it?</div>
+
+<h2 id="s1-1"><span class="n">1.1</span>What a computer is: bits, logic gates and the transistor</h2>
+
+<p>Strip away the screen, the keyboard and the software, and every computer ever sold does one thing. It stores patterns of two-way choices and changes them according to fixed rules. Everything else, from a spreadsheet to a film to a weather forecast, is that one act repeated billions of times a second.</p>
+
+<h3 id="s1-1-1"><span class="n">1.1.1</span>The bit</h3>
+
+<p>The two-way choice has a name: the <strong>bit</strong>, short for binary digit. A bit is anything that can be in exactly one of two states that we agree to call 0 and 1. A light switch is a bit. So is a coin lying on a table, a hole punched or not punched in a card, a high or low voltage on a wire.</p>
+
+<p>That last sentence hides the idea that made the computer age possible. Information does not depend on what it is made of. In 1948 Claude Shannon, an engineer at Bell Telephone Laboratories, showed that any message at all, whether words, sound or pictures, can be written as a string of bits, and that the number of bits needed is a precise measure of how much information the message holds.<sup class="c"><a href="#r3">3</a></sup> A page of this book is about twenty thousand bits. A photograph from a phone is a few tens of millions.</p>
+
+<p>One bit holds little. The power comes from numbers of them. Two bits can be in four patterns: 00, 01, 10, 11. Three bits give eight. Each added bit doubles the count, so <em>n</em> bits have 2<sup>n</sup> possible patterns. Remember this doubling. It returns in section 1.3 as the villain of the chapter, and in the chapters after that as the hero of the book.</p>
+
+<div class="box plain"><h4>In plain words</h4>
+<p>A row of <em>n</em> bits is like a row of <em>n</em> light switches. At any moment the row shows exactly <strong>one</strong> of its 2<sup>n</sup> possible patterns. That word "one" is the entire difference between an ordinary computer and a quantum one, and Chapter 2 is where it changes.</p></div>
+
+<h3 id="s1-1-2"><span class="n">1.1.2</span>Logic gates</h3>
+
+<p>Storing bits is not computing. To compute, you must change bits according to rules, and the rules must be simple enough for a mindless device to follow. The simplest are called <strong>logic gates</strong>. A gate takes one or two bits in and puts one bit out.</p>
+
+<p>The AND gate puts out 1 only if both inputs are 1. The OR gate puts out 1 if either input is 1. The NOT gate flips its single input. In 1937, in what has been called the most important master's thesis of the twentieth century, the same Claude Shannon showed that circuits of electrical switches can carry out any operation of logic, and so, with enough of them wired together, any arithmetic.<sup class="c"><a href="#r2">2</a></sup></p>
+
+<p>Here is the smallest useful example. To add two one-bit numbers you need two gates, as Figure 1.1 shows. One works out the sum digit, the other works out whether there is a carry, just as in the column addition taught in school.</p>
+
+<figure><svg viewBox="0 0 680 230" role="img" aria-label="Diagram of a half adder: inputs A and B feed an XOR gate that produces the sum bit and an AND gate that produces the carry bit.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+<g font-size="14" fill="var(--ink)" font-weight="600"><text x="30" y="75">A</text><text x="30" y="165">B</text></g>
+<g stroke="var(--muted)" stroke-width="1.6" fill="none">
+<path d="M50,70 H250" marker-end="url(#ah)"/><path d="M50,160 H140 V92 H250" marker-end="url(#ah)"/>
+<path d="M110,70 V138 H250" marker-end="url(#ah)"/><path d="M140,160 H250" marker-end="url(#ah)"/>
+<path d="M390,81 H540" marker-end="url(#ah)"/><path d="M390,149 H540" marker-end="url(#ah)"/></g>
+<circle cx="110" cy="70" r="3.5" fill="var(--muted)"/><circle cx="140" cy="160" r="3.5" fill="var(--muted)"/>
+<rect x="252" y="52" width="138" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+<rect x="252" y="120" width="138" height="58" rx="10" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.5"/>
+<g font-size="14" font-weight="700" text-anchor="middle"><text x="321" y="78" fill="var(--accent)">XOR gate</text><text x="321" y="146" fill="var(--warm)">AND gate</text></g>
+<g font-size="11.5" text-anchor="middle" fill="var(--muted)"><text x="321" y="96">1 if the inputs differ</text><text x="321" y="164">1 if both inputs are 1</text></g>
+<g font-size="14" fill="var(--ink)" font-weight="600"><text x="550" y="86">Sum bit</text><text x="550" y="154">Carry bit</text></g>
+<text x="16" y="216" font-size="12" fill="var(--muted)">Example: A = 1, B = 1 gives Sum = 0 and Carry = 1. Read together as "10", that is the number two in binary.</text>
+</svg><figcaption><b>Figure 1.1.</b> A half adder, the first step of all computer arithmetic. Chains of circuits like this one add numbers of any length; multiplication, division and everything else are built from addition and logic in the same way.</figcaption></figure>
+
+<p>One gate deserves a special mention. The NAND gate is an AND followed by a NOT: it puts out 0 only when both inputs are 1. It turns out that every other gate, and therefore every possible digital circuit, can be built from NAND gates alone. A gate with that property is called <strong>universal</strong>. The notion of a small universal set of operations from which everything else can be built is one we will lean on heavily when we come to quantum gates in Chapter 4.</p>
+
+<div class="tw"><table>
+<caption><b>Table 1.1.</b> Truth tables of four logic gates. Each row is one possible pair of inputs.</caption>
+<thead><tr><th>Input A</th><th>Input B</th><th>A AND B</th><th>A OR B</th><th>A XOR B</th><th>A NAND B</th></tr></thead>
+<tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div>
+
+<p>Notice something about these gates that will matter later. Most of them destroy information. If an AND gate puts out 0, you cannot tell whether its inputs were 00, 01 or 10. Two bits went in, one came out, and the difference is gone for good. Ordinary computing is full of such erasure. Quantum computing, as we shall see, is forbidden from doing it.</p>
+
+<h3 id="s1-1-3"><span class="n">1.1.3</span>The transistor</h3>
+
+<p>A logic gate has to be made of something. The first electronic computers of the 1940s used vacuum tubes, glass bulbs the size of a thumb that ran hot and burned out. Then, in December 1947, John Bardeen and Walter Brattain at Bell Laboratories, working in the group of William Shockley, made a slab of the semiconductor germanium amplify an electrical signal.<sup class="c"><a href="#r4">4</a></sup> They had built the first <strong>transistor</strong>. The three shared the Nobel Prize in Physics in 1956.</p>
+
+<p>For our purposes a transistor is a switch with no moving parts. It has three terminals. Current can flow between two of them, called the source and the drain, only when a voltage is applied to the third, called the gate. Voltage on the gate: the switch is on. No voltage: it is off. Because the output of one transistor can drive the gate of the next, transistors can be chained into logic. A NAND gate takes four of them.</p>
+
+<p>Two further inventions turned the transistor from a component into a civilisation. In 1958 and 1959 Jack Kilby at Texas Instruments and Robert Noyce at Fairchild Semiconductor independently worked out how to make many transistors, and the wires between them, on one piece of semiconductor: the <strong>integrated circuit</strong>, or chip. And in 1959 Mohamed Atalla and Dawon Kahng at Bell Laboratories built the type of transistor that would fill those chips, the metal-oxide-semiconductor field-effect transistor, or MOSFET. Nearly every transistor made since is one. It is, by a wide margin, the most manufactured object in human history.</p>
+
+<div class="box note"><h4>A point worth pausing on</h4>
+<p>The transistor is itself a triumph of quantum physics. Why silicon conducts when it does, and why a gate voltage can switch that conduction on and off, can only be explained by the quantum theory of electrons in solids. Yet the transistor uses quantum physics to behave in a thoroughly un-quantum way: each one is firmly on or firmly off. An ordinary computer is a quantum device doing its best to hide the fact. A quantum computer is one that stops hiding it.</p></div>
+
+<h3 id="s1-1-4"><span class="n">1.1.4</span>One machine for every task</h3>
+
+<p>There is one more idea to collect before we go on, and it is the deepest of the four. In 1936, before any electronic computer existed, the English mathematician Alan Turing described an imaginary machine that reads and writes symbols on a tape according to a table of rules. He then proved something remarkable: a single such machine, given the right instructions, can imitate any other.<sup class="c"><a href="#r5">5</a></sup> There is no need for one machine to add, another to sort and a third to play chess. One universal machine, suitably programmed, does all of it.</p>
+
+<p>Every computer you have used is a universal machine in Turing's sense. This has a consequence that is easy to miss. If any computer can imitate any other, then no computer can do anything that another cannot do <em>in principle</em>. A pocket calculator with enough memory and enough time could run any program a supercomputer can.</p>
+
+<p>So the interesting question about a computer is never simply "can it solve this problem?" It is "how long will it take, and how much memory will it need?" That shift, from <em>whether</em> to <em>how much</em>, is the key to the rest of the chapter. A quantum computer will not be able to compute anything that an ordinary computer could not compute given unlimited time. What it changes, for certain problems, is the "how much", and it changes it by so great a factor that the impossible becomes routine.</p>
+
+<h2 id="s1-2"><span class="n">1.2</span>Seventy years of scaling</h2>
+
+<p>The first commercial microprocessor, Intel's 4004 of 1971, contained about 2,300 transistors. A high-end processor of 2023 contains more than a hundred billion. No other technology in history has improved by a factor of fifty million in fifty years. To understand why that run is ending, we need to see how it worked.</p>
+
+<h3 id="s1-2-1"><span class="n">1.2.1</span>Moore's law and Dennard scaling</h3>
+
+<p>In April 1965 Gordon Moore, then research director at Fairchild Semiconductor, was asked by a trade magazine to predict the next ten years of his industry. He plotted the number of components on the most economical chip for each year since 1959, noticed that it had roughly doubled every year, and extended the line.<sup class="c"><a href="#r6">6</a></sup> He predicted chips of 65,000 components by 1975, at a time when the best had about 60. He was nearly right. In 1975 he revised the pace to a doubling about every two years,<sup class="c"><a href="#r7">7</a></sup> and that version, soon named <strong>Moore's law</strong>, held for the next four decades.</p>
+
+<figure><svg viewBox="0 0 680 360" role="img" aria-label="Line chart on a logarithmic scale showing transistors per processor chip rising steadily from 2,300 in 1971 to 134 billion in 2023.">
+<text x="16" y="22" font-size="13.5" font-weight="600" fill="var(--ink)">Transistors on a single processor chip</text>
+<line x1="84" y1="300.0" x2="640" y2="300.0" stroke="var(--muted)"/>
+<text x="76" y="304.0" font-size="12" fill="var(--muted)" text-anchor="end">1 thousand</text>
+<line x1="84" y1="214.7" x2="640" y2="214.7" stroke="var(--line)"/>
+<text x="76" y="218.7" font-size="12" fill="var(--muted)" text-anchor="end">1 million</text>
+<line x1="84" y1="129.3" x2="640" y2="129.3" stroke="var(--line)"/>
+<text x="76" y="133.3" font-size="12" fill="var(--muted)" text-anchor="end">1 billion</text>
+<line x1="84" y1="44.0" x2="640" y2="44.0" stroke="var(--line)"/>
+<text x="76" y="48.0" font-size="12" fill="var(--muted)" text-anchor="end">1 trillion</text>
+<text x="93.9" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">1971</text>
+<text x="232.9" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">1985</text>
+<text x="381.9" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">2000</text>
+<text x="501.0" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">2012</text>
+<text x="610.2" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">2023</text>
+<polyline points="93.9,289.7 163.4,258.4 232.9,230.6 312.4,200.7 381.9,168.5 441.4,144.6 501.0,125.2 580.4,95.1 610.2,68.8" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="93.9" cy="289.7" r="4.5" fill="var(--accent)"/>
+<circle cx="163.4" cy="258.4" r="4.5" fill="var(--accent)"/>
+<circle cx="232.9" cy="230.6" r="4.5" fill="var(--accent)"/>
+<circle cx="312.4" cy="200.7" r="4.5" fill="var(--accent)"/>
+<circle cx="381.9" cy="168.5" r="4.5" fill="var(--accent)"/>
+<circle cx="441.4" cy="144.6" r="4.5" fill="var(--accent)"/>
+<circle cx="501.0" cy="125.2" r="4.5" fill="var(--accent)"/>
+<circle cx="580.4" cy="95.1" r="4.5" fill="var(--accent)"/>
+<circle cx="610.2" cy="68.8" r="4.5" fill="var(--accent)"/>
+<text x="105.9" y="279.7" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start">Intel 4004: 2,300</text>
+<text x="322.4" y="214.7" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start">Pentium: 3.1 million</text>
+<text x="511.0" y="139.2" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start">1.4 billion</text>
+<text x="600.2" y="58.8" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="end">Apple M2 Ultra: 134 billion</text>
+<text x="16" y="352" font-size="11" fill="var(--muted)">Vertical scale is logarithmic: each gridline is a thousand times the one below. Figures as published by the manufacturers.</text>
+</svg><figcaption><b>Figure 1.2.</b> Moore's law in practice. A straight line on this kind of chart means steady doubling. From 1971 to 2023 the count doubled about every two years.</figcaption></figure>
+
+<p>Moore's law is not a law of physics. It is an observation about what engineers managed to do, sustained by enormous investment and by the belief of a whole industry that it would continue. But there was physics behind why it paid so handsomely, and that physics was set out in 1974 by Robert Dennard and his colleagues at IBM.<sup class="c"><a href="#r8">8</a></sup></p>
+
+<p>Dennard asked what happens if you shrink every dimension of a transistor by the same factor and reduce the operating voltage by that factor too. The answer was almost too good to be true. The smaller transistor switches faster. It uses less power. And although you can now pack more transistors into each square millimetre, the power consumed per square millimetre stays the same, so the chip runs no hotter. Smaller was better in every way at once. This is <strong>Dennard scaling</strong>, and it is the reason that for thirty years each new generation of chips was not only denser but faster and more efficient as well.</p>
+
+<div class="box math"><h4>The mathematics: Dennard's scaling rules</h4>
+<p>Shrink all lengths and the supply voltage by a factor κ &gt; 1. Then:</p>
+<div class="tw" style="margin:1rem 0"><table>
+<thead><tr><th>Quantity</th><th>Changes by</th><th>Why</th></tr></thead><tbody>
+<tr><td>Transistor dimensions, voltage <i>V</i></td><td>1/κ</td><td>The assumption</td></tr>
+<tr><td>Capacitance <i>C</i></td><td>1/κ</td><td>Smaller area, thinner insulator</td></tr>
+<tr><td>Switching delay</td><td>1/κ</td><td>Less charge to move, so frequency <i>f</i> rises by κ</td></tr>
+<tr><td>Power per transistor, <i>P</i> = <i>C V</i>² <i>f</i></td><td>1/κ²</td><td>(1/κ) × (1/κ²) × κ</td></tr>
+<tr><td>Transistors per unit area</td><td>κ²</td><td>Each one takes 1/κ² the area</td></tr>
+<tr><td>Power per unit area</td><td>1 (unchanged)</td><td>(1/κ²) × κ²</td></tr></tbody></table></div>
+<p>The last line is the important one: more transistors, running faster, with no extra heat to remove.</p></div>
+
+<p>It stopped working in the middle of the 2000s. The reason is subtle but worth understanding, because it is the first place in this book where the small-scale behaviour of electrons defeats an engineering plan.</p>
+
+<p>A transistor is never perfectly off. Even with no voltage on the gate, heat gives a few electrons enough energy to get through, and a small leakage current flows. How well the gate shuts that current off depends on how far the gate voltage swings, and there is a floor: at room temperature, the leakage falls by at most a factor of ten for every 60 thousandths of a volt of swing, a limit set by the thermal energy of the electrons and not by any detail of manufacturing. As supply voltages came down towards one volt, there was no room left to lower them further without the "off" transistors leaking badly. So voltage stopped scaling. Transistors kept shrinking, but the power per square millimetre now rose with every generation, and chips began to run into the limit of how much heat can be carried away from a sliver of silicon.</p>
+
+<figure><svg viewBox="0 0 680 360" role="img" aria-label="Line chart on a logarithmic scale. Processor clock speed climbs five-thousand-fold from 1971 to 2004, then stays almost flat from 2004 to 2023.">
+<text x="16" y="22" font-size="13.5" font-weight="600" fill="var(--ink)">Clock speed of leading desktop processors</text>
+<line x1="84" y1="300.0" x2="640" y2="300.0" stroke="var(--muted)"/>
+<text x="76" y="304.0" font-size="12" fill="var(--muted)" text-anchor="end">100 kHz</text>
+<line x1="84" y1="248.8" x2="640" y2="248.8" stroke="var(--line)"/>
+<text x="76" y="252.8" font-size="12" fill="var(--muted)" text-anchor="end">1 MHz</text>
+<line x1="84" y1="197.6" x2="640" y2="197.6" stroke="var(--line)"/>
+<text x="76" y="201.6" font-size="12" fill="var(--muted)" text-anchor="end">10 MHz</text>
+<line x1="84" y1="146.4" x2="640" y2="146.4" stroke="var(--line)"/>
+<text x="76" y="150.4" font-size="12" fill="var(--muted)" text-anchor="end">100 MHz</text>
+<line x1="84" y1="95.2" x2="640" y2="95.2" stroke="var(--line)"/>
+<text x="76" y="99.2" font-size="12" fill="var(--muted)" text-anchor="end">1 GHz</text>
+<line x1="84" y1="44.0" x2="640" y2="44.0" stroke="var(--line)"/>
+<text x="76" y="48.0" font-size="12" fill="var(--muted)" text-anchor="end">10 GHz</text>
+<text x="93.9" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">1971</text>
+<text x="232.9" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">1985</text>
+<text x="381.9" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">2000</text>
+<text x="421.6" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">2004</text>
+<text x="501.0" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">2012</text>
+<text x="610.2" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">2023</text>
+<polyline points="93.9,255.5 163.4,213.0 232.9,187.1 312.4,155.6 381.9,86.2 421.6,65.5" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="93.9" cy="255.5" r="4.5" fill="var(--accent)"/>
+<circle cx="163.4" cy="213.0" r="4.5" fill="var(--accent)"/>
+<circle cx="232.9" cy="187.1" r="4.5" fill="var(--accent)"/>
+<circle cx="312.4" cy="155.6" r="4.5" fill="var(--accent)"/>
+<circle cx="381.9" cy="86.2" r="4.5" fill="var(--accent)"/>
+<circle cx="421.6" cy="65.5" r="4.5" fill="var(--accent)"/>
+<text x="103.9" y="271.5" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start">740 kHz</text>
+<text x="411.6" y="55.5" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="end">3.8 GHz</text>
+<polyline points="421.6,65.5 501.0,64.9 610.2,55.4" fill="none" stroke="var(--warm)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="421.6" cy="65.5" r="4.5" fill="var(--warm)"/>
+<circle cx="501.0" cy="64.9" r="4.5" fill="var(--warm)"/>
+<circle cx="610.2" cy="55.4" r="4.5" fill="var(--warm)"/>
+<text x="606.2" y="43.4" font-size="12" font-weight="600" fill="var(--warm)" text-anchor="end">6 GHz</text>
+<text x="501.0" y="88.9" font-size="12" font-weight="600" fill="var(--warm)" text-anchor="middle">the plateau</text>
+<text x="16" y="352" font-size="11" fill="var(--muted)">Vertical scale is logarithmic: each gridline is ten times the one below. Representative Intel desktop chips.</text>
+</svg><figcaption><b>Figure 1.3.</b> The end of Dennard scaling, seen from the outside. For three decades processor clocks ran faster every year. Around 2004 they stopped, and in the two decades since they have not even doubled.</figcaption></figure>
+
+<p>The industry adapted. Instead of one fast processor it put several on each chip, then dozens. It built specialised chips, such as the graphics processors that now train artificial intelligence. Total computing power has gone on rising. But the easy era, in which the same program simply ran faster each year on a new machine, was over by 2005.</p>
+
+<h3 id="s1-2-2"><span class="n">1.2.2</span>Where the atom ends the road</h3>
+
+<p>Behind the heat problem stands a harder limit. Matter is made of atoms, and atoms have a size.</p>
+
+<p>In a crystal of silicon, each atom sits about 0.235 nanometres from its neighbours. A nanometre is a billionth of a metre; a human hair is roughly 80,000 of them across. In the most advanced chips now in volume production, a generation the industry calls "2 nanometre" and which the Taiwanese manufacturer TSMC began producing in the last quarter of 2025,<sup class="c"><a href="#r9">9</a></sup> the name is a label for the generation and not a measurement. The actual transistors are spaced a few tens of nanometres apart. Even so, their most delicate parts are sheets of silicon only a few nanometres thick: a dozen or two atoms from one face to the other.</p>
+
+<p>At that scale the electron stops behaving like a tiny ball and shows its other nature. An electron is also a wave, and a wave does not stop dead at a wall. It fades away inside the wall, and if the wall is thin enough, a little of it comes out on the far side. In the language of particles, this means the electron has some probability of appearing beyond a barrier it did not have the energy to climb. Physicists call this <strong>quantum tunnelling</strong>.</p>
+
+<figure><svg viewBox="0 0 680 250" role="img" aria-label="Two panels. On the left an electron wave meets a thick barrier and almost nothing emerges on the far side. On the right the barrier is thin and a clearly visible wave emerges.">
+<text x="20" y="26" font-size="13.5" font-weight="600" fill="var(--ink)">Thick barrier</text>
+<text x="20" y="44" font-size="12" fill="var(--muted)">Almost nothing gets through</text>
+<rect x="150" y="68" width="90" height="134" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.2"/>
+<line x1="20" y1="135" x2="320" y2="135" stroke="var(--line)"/>
+<polyline points="20.0,113.0 21.5,106.3 23.0,102.2 24.5,101.0 26.0,102.9 27.5,107.6 29.0,114.7 30.5,123.7 32.0,133.7 33.5,143.8 35.0,153.1 36.5,160.8 38.0,166.2 39.5,168.8 41.0,168.4 42.5,165.0 44.0,158.9 45.5,150.7 47.0,141.1 48.5,130.9 50.0,121.1 51.5,112.6 53.0,106.0 54.5,102.1 56.0,101.0 57.5,103.1 59.0,107.9 60.5,115.2 62.0,124.3 63.5,134.3 65.0,144.4 66.5,153.6 68.0,161.2 69.5,166.4 71.0,168.9 72.5,168.3 74.0,164.7 75.5,158.5 77.0,150.2 78.5,140.5 80.0,130.4 81.5,120.6 83.0,112.1 84.5,105.7 86.0,101.9 87.5,101.1 89.0,103.3 90.5,108.3 92.0,115.7 93.5,124.8 95.0,134.8 96.5,144.9 98.0,154.1 99.5,161.5 101.0,166.6 102.5,168.9 104.0,168.1 105.5,164.4 107.0,158.1 108.5,149.7 110.0,139.9 111.5,129.8 113.0,120.1 114.5,111.7 116.0,105.4 117.5,101.8 119.0,101.1 120.5,103.5 122.0,108.6 123.5,116.2 125.0,125.4 126.5,135.4 128.0,145.4 129.5,154.5 131.0,161.9 132.5,166.8 134.0,168.9 135.5,168.0 137.0,164.1 138.5,157.7 140.0,149.1 141.5,139.4 143.0,129.2 144.5,119.6 146.0,111.3 147.5,105.2 149.0,101.7 150.5,101.6 152.0,103.3 153.5,104.9 155.0,106.5 156.5,107.9 158.0,109.3 159.5,110.6 161.0,111.9 162.5,113.0 164.0,114.2 165.5,115.2 167.0,116.2 168.5,117.2 170.0,118.1 171.5,119.0 173.0,119.8 174.5,120.6 176.0,121.3 177.5,122.0 179.0,122.7 180.5,123.3 182.0,123.9 183.5,124.5 185.0,125.0 186.5,125.5 188.0,126.0 189.5,126.5 191.0,126.9 192.5,127.3 194.0,127.7 195.5,128.1 197.0,128.4 198.5,128.8 200.0,129.1 201.5,129.4 203.0,129.7 204.5,130.0 206.0,130.2 207.5,130.5 209.0,130.7 210.5,130.9 212.0,131.1 213.5,131.3 215.0,131.5 216.5,131.7 218.0,131.9 219.5,132.0 221.0,132.2 222.5,132.3 224.0,132.4 225.5,132.6 227.0,132.7 228.5,132.8 230.0,132.9 231.5,133.0 233.0,133.1 234.5,133.2 236.0,133.3 237.5,133.4 239.0,133.5 240.5,133.6 242.0,133.7 243.5,133.9 245.0,134.2 246.5,134.6 248.0,135.0 249.5,135.5 251.0,135.9 252.5,136.2 254.0,136.4 255.5,136.5 257.0,136.4 258.5,136.2 260.0,136.0 261.5,135.6 263.0,135.2 264.5,134.7 266.0,134.3 267.5,134.0 269.0,133.7 270.5,133.6 272.0,133.6 273.5,133.7 275.0,133.9 276.5,134.2 278.0,134.6 279.5,135.1 281.0,135.5 282.5,135.9 284.0,136.2 285.5,136.4 287.0,136.5 288.5,136.4 290.0,136.2 291.5,135.9 293.0,135.6 294.5,135.1 296.0,134.7 297.5,134.3 299.0,134.0 300.5,133.7 302.0,133.6 303.5,133.6 305.0,133.7 306.5,133.9 308.0,134.3 309.5,134.7 311.0,135.1 312.5,135.5 314.0,135.9 315.5,136.2 317.0,136.4 318.5,136.5 320.0,136.4" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+<text x="75" y="222" font-size="12" fill="var(--muted)" text-anchor="middle">electron arrives</text>
+<text x="195.0" y="222" font-size="12" fill="var(--warm)" text-anchor="middle" font-weight="600">insulator</text>
+<text x="280.0" y="222" font-size="12" fill="var(--muted)" text-anchor="middle">far side</text>
+<text x="360" y="26" font-size="13.5" font-weight="600" fill="var(--ink)">Thin barrier</text>
+<text x="360" y="44" font-size="12" fill="var(--muted)">A large part leaks through</text>
+<rect x="490" y="68" width="25" height="134" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.2"/>
+<line x1="360" y1="135" x2="660" y2="135" stroke="var(--line)"/>
+<polyline points="360.0,113.0 361.5,106.3 363.0,102.2 364.5,101.0 366.0,102.9 367.5,107.6 369.0,114.7 370.5,123.7 372.0,133.7 373.5,143.8 375.0,153.1 376.5,160.8 378.0,166.2 379.5,168.8 381.0,168.4 382.5,165.0 384.0,158.9 385.5,150.7 387.0,141.1 388.5,130.9 390.0,121.1 391.5,112.6 393.0,106.0 394.5,102.1 396.0,101.0 397.5,103.1 399.0,107.9 400.5,115.2 402.0,124.3 403.5,134.3 405.0,144.4 406.5,153.6 408.0,161.2 409.5,166.4 411.0,168.9 412.5,168.3 414.0,164.7 415.5,158.5 417.0,150.2 418.5,140.5 420.0,130.4 421.5,120.6 423.0,112.1 424.5,105.7 426.0,101.9 427.5,101.1 429.0,103.3 430.5,108.3 432.0,115.7 433.5,124.8 435.0,134.8 436.5,144.9 438.0,154.1 439.5,161.5 441.0,166.6 442.5,168.9 444.0,168.1 445.5,164.4 447.0,158.1 448.5,149.7 450.0,139.9 451.5,129.8 453.0,120.1 454.5,111.7 456.0,105.4 457.5,101.8 459.0,101.1 460.5,103.5 462.0,108.6 463.5,116.2 465.0,125.4 466.5,135.4 468.0,145.4 469.5,154.5 471.0,161.9 472.5,166.8 474.0,168.9 475.5,168.0 477.0,164.1 478.5,157.7 480.0,149.1 481.5,139.4 483.0,129.2 484.5,119.6 486.0,111.3 487.5,105.2 489.0,101.7 490.5,101.6 492.0,103.3 493.5,104.9 495.0,106.5 496.5,107.9 498.0,109.3 499.5,110.6 501.0,111.9 502.5,113.0 504.0,114.2 505.5,115.2 507.0,116.2 508.5,117.2 510.0,118.1 511.5,119.0 513.0,119.8 514.5,120.6 516.0,121.1 517.5,122.6 519.0,125.1 520.5,128.6 522.0,132.6 523.5,136.8 525.0,140.9 526.5,144.4 528.0,147.1 529.5,148.8 531.0,149.1 532.5,148.3 534.0,146.2 535.5,143.1 537.0,139.4 538.5,135.2 540.0,131.0 541.5,127.1 543.0,124.0 544.5,121.9 546.0,120.9 547.5,121.2 549.0,122.7 550.5,125.3 552.0,128.8 553.5,132.8 555.0,137.1 556.5,141.1 558.0,144.6 559.5,147.3 561.0,148.8 562.5,149.1 564.0,148.2 565.5,146.1 567.0,143.0 568.5,139.1 570.0,134.9 571.5,130.8 573.0,126.9 574.5,123.9 576.0,121.8 577.5,120.9 579.0,121.2 580.5,122.8 582.0,125.5 583.5,129.0 585.0,133.1 586.5,137.3 588.0,141.3 589.5,144.8 591.0,147.4 592.5,148.9 594.0,149.1 595.5,148.1 597.0,145.9 598.5,142.8 600.0,138.9 601.5,134.7 603.0,130.5 604.5,126.8 606.0,123.7 607.5,121.7 609.0,120.8 610.5,121.3 612.0,122.9 613.5,125.7 615.0,129.2 616.5,133.3 618.0,137.5 619.5,141.5 621.0,145.0 622.5,147.5 624.0,148.9 625.5,149.1 627.0,148.0 628.5,145.8 630.0,142.6 631.5,138.7 633.0,134.5 634.5,130.3 636.0,126.6 637.5,123.6 639.0,121.6 640.5,120.8 642.0,121.3 643.5,123.0 645.0,125.8 646.5,129.4 648.0,133.5 649.5,137.8 651.0,141.8 652.5,145.1 654.0,147.6 655.5,149.0 657.0,149.1 658.5,147.9 660.0,145.6" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+<text x="415" y="222" font-size="12" fill="var(--muted)" text-anchor="middle">electron arrives</text>
+<text x="502.5" y="222" font-size="12" fill="var(--warm)" text-anchor="middle" font-weight="600">insulator</text>
+<text x="587.5" y="222" font-size="12" fill="var(--muted)" text-anchor="middle">far side</text>
+</svg><figcaption><b>Figure 1.4.</b> Quantum tunnelling. The electron's wave shrinks steadily inside an insulating barrier. Through a thick barrier nothing worth mentioning survives. Through a barrier a few atoms thick, a substantial part does, and current leaks where the designer intended none.</figcaption></figure>
+
+<p>Tunnelling hit the chip industry in a specific place. The gate of a transistor is separated from the silicon beneath it by an insulating layer, which for decades was silicon dioxide: glass, in effect. Dennard's rules required this layer to get thinner along with everything else. By the early 2000s it was about 1.2 nanometres thick, which is five layers of atoms. Electrons tunnelled straight through it. The leakage rose roughly tenfold for every further 0.2 nanometres removed, and the layer could be made no thinner.</p>
+
+<div class="box math"><h4>The mathematics: why thin barriers leak</h4>
+<p>For an electron of mass <i>m</i> and energy <i>E</i> meeting a barrier of height <i>V</i> &gt; <i>E</i> and thickness <i>d</i>, the probability of getting through is approximately</p>
+<span class="eq">T ≈ e<sup>−2κd</sup>,&nbsp;&nbsp; κ = √(2m(V − E)) / ħ</span>
+<p>where ħ is Planck's constant divided by 2π. The thickness <i>d</i> sits in the exponent. That is why leakage does not rise gently as a barrier thins; it multiplies. For a barrier a few electron-volts high, κ is of the order of 10 per nanometre, so each tenth of a nanometre matters.</p></div>
+
+<p>Engineers responded with real ingenuity. In 2007 they replaced the glass with compounds of the metal hafnium, which do the same electrical job in a physically thicker layer. In 2011 they stood the transistor's channel up on its edge as a thin fin, so the gate could grip it from three sides. The newest generation wraps the gate completely around stacked sheets of silicon. Each step bought time. None repealed the fact that a transistor cannot be smaller than a handful of atoms, nor the fact that electrons tunnel.</p>
+
+<p>There is a limit on energy, too. In 1961 Rolf Landauer of IBM proved that erasing one bit of information, as an AND gate does, must release a minimum amount of heat, fixed by the temperature alone.<sup class="c"><a href="#r10">10</a></sup> At room temperature this <strong>Landauer limit</strong> is about three thousandths of a billionth of a billionth of a joule. Today's transistors still spend many thousands of times more than that on each switch, so the limit is not yet pressing. But it tells us that computing which erases information has a floor beneath it. In 1973 Charles Bennett, also of IBM, showed that the floor can be avoided only by computing <em>reversibly</em>, with gates that never throw information away.<sup class="c"><a href="#r11">11</a></sup> It seemed at the time a curiosity. Quantum gates, we will find in Chapter 4, are reversible by their very nature.</p>
+
+<div class="box math"><h4>The mathematics: the Landauer limit</h4>
+<span class="eq">E<sub>min</sub> = k<sub>B</sub> T ln 2</span>
+<p>Here <i>k</i><sub>B</sub> = 1.38 × 10<sup>−23</sup> joules per kelvin is Boltzmann's constant and <i>T</i> is the absolute temperature. At <i>T</i> = 300 K this gives 2.9 × 10<sup>−21</sup> joules for each bit erased.</p></div>
+
+<p>It would be natural to conclude that the trouble with ordinary computers is that they have stopped getting faster, and that quantum computers are the next way to speed up. That conclusion is wrong, and seeing why is the main business of this chapter. The problems we turn to now would remain out of reach <em>even if Moore's law went on for ever</em>.</p>
+
+<h2 id="s1-3"><span class="n">1.3</span>Problems that stay hard</h2>
+
+<h3 id="s1-3-1"><span class="n">1.3.1</span>Complexity in plain terms: polynomial versus exponential</h3>
+
+<p>Suppose you have a problem that comes in different sizes. Sorting a list is one: the list might hold ten names or ten million. For any method of solving the problem we can ask how the number of steps grows as the size grows. Computer scientists call the size <em>n</em>, and the answer to that question the <strong>complexity</strong> of the method.</p>
+
+<p>For some problems the growth is tame. Good methods of sorting take a number of steps close to <em>n</em> itself, so a billion items can be sorted in under a minute on a laptop. Multiplying two <em>n</em>-digit numbers the way we learn in school takes about <em>n</em>² steps. Growth like <em>n</em>, <em>n</em>² or <em>n</em>³, where the size is raised to a fixed power, is called <strong>polynomial</strong>. If the problem doubles in size, the work goes up by a fixed factor: four times for <em>n</em>², eight times for <em>n</em>³. Unpleasant, perhaps, but something you can plan for.</p>
+
+<p>Other problems grow differently. Suppose the only way to solve a puzzle with <em>n</em> yes-or-no choices is to try every combination. There are 2<sup>n</sup> combinations. Now each time the problem grows by just one, the work doubles. This is <strong>exponential</strong> growth, and it belongs to another world entirely.</p>
+
+<div class="tw"><table>
+<caption><b>Table 1.2.</b> Polynomial against exponential. Times assume a computer performing one billion steps per second.</caption>
+<thead><tr><th class="r">Size n</th><th class="r">n² steps</th><th class="r">Time</th><th class="r">2ⁿ steps</th><th class="r">Time</th></tr></thead><tbody>
+<tr><td class="r">10</td><td class="r">100</td><td class="r">0.1 microseconds</td><td class="r">1,024</td><td class="r">1 microsecond</td></tr>
+<tr><td class="r">30</td><td class="r">900</td><td class="r">0.9 microseconds</td><td class="r">1.1 × 10⁹</td><td class="r">1 second</td></tr>
+<tr><td class="r">50</td><td class="r">2,500</td><td class="r">2.5 microseconds</td><td class="r">1.1 × 10¹⁵</td><td class="r">13 days</td></tr>
+<tr><td class="r">70</td><td class="r">4,900</td><td class="r">4.9 microseconds</td><td class="r">1.2 × 10²¹</td><td class="r">37,000 years</td></tr>
+<tr class="hl"><td class="r">100</td><td class="r">10,000</td><td class="r">10 microseconds</td><td class="r">1.3 × 10³⁰</td><td class="r">40 trillion years</td></tr>
+<tr><td class="r">300</td><td class="r">90,000</td><td class="r">90 microseconds</td><td class="r">2.0 × 10⁹⁰</td><td class="r">no meaningful figure</td></tr></tbody></table></div>
+
+<p>Look at the highlighted row. A problem of size 100 is not large; a hundred yes-or-no choices would fit on an index card. Solved by a polynomial method it takes ten millionths of a second. Solved by trying every combination it takes forty trillion years, which is about three thousand times the present age of the universe. At size 300, the number of combinations exceeds the number of atoms in the observable universe, usually put at around 10<sup>80</sup>.</p>
+
+<figure><svg viewBox="0 0 680 344" role="img" aria-label="Chart on a logarithmic scale comparing n squared, n cubed and two to the power n for n up to 100. The polynomial curves flatten out near the bottom; the exponential rises in a straight line and crosses the yearly output of an exascale supercomputer near n equals 85.">
+<text x="16" y="22" font-size="13.5" font-weight="600" fill="var(--ink)">How the number of steps grows with the size of the problem</text>
+<line x1="84" y1="300.0" x2="640" y2="300.0" stroke="var(--muted)"/>
+<text x="76" y="304.0" font-size="12" fill="var(--muted)" text-anchor="end">1</text>
+<line x1="84" y1="248.8" x2="640" y2="248.8" stroke="var(--line)"/>
+<text x="76" y="252.8" font-size="12" fill="var(--muted)" text-anchor="end">1 million</text>
+<line x1="84" y1="197.6" x2="640" y2="197.6" stroke="var(--line)"/>
+<text x="76" y="201.6" font-size="12" fill="var(--muted)" text-anchor="end">1 trillion</text>
+<line x1="84" y1="146.4" x2="640" y2="146.4" stroke="var(--line)"/>
+<text x="76" y="150.4" font-size="12" fill="var(--muted)" text-anchor="end">10¹⁸</text>
+<line x1="84" y1="95.2" x2="640" y2="95.2" stroke="var(--line)"/>
+<text x="76" y="99.2" font-size="12" fill="var(--muted)" text-anchor="end">10²⁴</text>
+<line x1="84" y1="44.0" x2="640" y2="44.0" stroke="var(--line)"/>
+<text x="76" y="48.0" font-size="12" fill="var(--muted)" text-anchor="end">10³⁰</text>
+<text x="84.0" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">0</text>
+<text x="195.2" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">20</text>
+<text x="306.4" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">40</text>
+<text x="417.6" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">60</text>
+<text x="528.8" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">80</text>
+<text x="640.0" y="320" font-size="12" fill="var(--muted)" text-anchor="middle">100</text>
+<text x="362.0" y="338" font-size="12" fill="var(--muted)" text-anchor="middle">Size of the problem, n</text>
+<line x1="84" y1="82.4" x2="640" y2="82.4" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="92" y="75.4" font-size="12" font-weight="600" fill="var(--muted)">All the steps an exascale supercomputer performs in one year</text>
+<polyline points="89.6,300.0 95.1,294.9 100.7,291.9 106.2,289.7 111.8,288.1 117.4,286.7 122.9,285.6 128.5,284.6 134.0,283.7 139.6,282.9 145.2,282.2 150.7,281.6 156.3,281.0 161.8,280.4 167.4,279.9 173.0,279.4 178.5,279.0 184.1,278.6 189.6,278.2 195.2,277.8 200.8,277.4 206.3,277.1 211.9,276.8 217.4,276.4 223.0,276.1 228.6,275.9 234.1,275.6 239.7,275.3 245.2,275.0 250.8,274.8 256.4,274.5 261.9,274.3 267.5,274.1 273.0,273.9 278.6,273.6 284.2,273.4 289.7,273.2 295.3,273.0 300.8,272.8 306.4,272.7 312.0,272.5 317.5,272.3 323.1,272.1 328.6,272.0 334.2,271.8 339.8,271.6 345.3,271.5 350.9,271.3 356.4,271.2 362.0,271.0 367.6,270.9 373.1,270.7 378.7,270.6 384.2,270.4 389.8,270.3 395.4,270.2 400.9,270.0 406.5,269.9 412.0,269.8 417.6,269.7 423.2,269.5 428.7,269.4 434.3,269.3 439.8,269.2 445.4,269.1 451.0,268.9 456.5,268.8 462.1,268.7 467.6,268.6 473.2,268.5 478.8,268.4 484.3,268.3 489.9,268.2 495.4,268.1 501.0,268.0 506.6,267.9 512.1,267.8 517.7,267.7 523.2,267.6 528.8,267.5 534.4,267.4 539.9,267.3 545.5,267.2 551.0,267.2 556.6,267.1 562.2,267.0 567.7,266.9 573.3,266.8 578.8,266.7 584.4,266.6 590.0,266.6 595.5,266.5 601.1,266.4 606.6,266.3 612.2,266.2 617.8,266.2 623.3,266.1 628.9,266.0 634.4,265.9 640.0,265.9" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="634.0" y="285.9" font-size="12" font-weight="600" fill="var(--green)" text-anchor="end">n²  (polynomial)</text>
+<polyline points="89.6,300.0 95.1,292.3 100.7,287.8 106.2,284.6 111.8,282.1 117.4,280.1 122.9,278.4 128.5,276.9 134.0,275.6 139.6,274.4 145.2,273.3 150.7,272.4 156.3,271.5 161.8,270.7 167.4,269.9 173.0,269.2 178.5,268.5 184.1,267.9 189.6,267.3 195.2,266.7 200.8,266.2 206.3,265.6 211.9,265.1 217.4,264.7 223.0,264.2 228.6,263.8 234.1,263.4 239.7,263.0 245.2,262.6 250.8,262.2 256.4,261.8 261.9,261.5 267.5,261.1 273.0,260.8 278.6,260.5 284.2,260.2 289.7,259.9 295.3,259.6 300.8,259.3 306.4,259.0 312.0,258.7 317.5,258.4 323.1,258.2 328.6,257.9 334.2,257.7 339.8,257.4 345.3,257.2 350.9,257.0 356.4,256.7 362.0,256.5 367.6,256.3 373.1,256.1 378.7,255.9 384.2,255.7 389.8,255.4 395.4,255.2 400.9,255.0 406.5,254.9 412.0,254.7 417.6,254.5 423.2,254.3 428.7,254.1 434.3,253.9 439.8,253.8 445.4,253.6 451.0,253.4 456.5,253.3 462.1,253.1 467.6,252.9 473.2,252.8 478.8,252.6 484.3,252.5 489.9,252.3 495.4,252.1 501.0,252.0 506.6,251.9 512.1,251.7 517.7,251.6 523.2,251.4 528.8,251.3 534.4,251.1 539.9,251.0 545.5,250.9 551.0,250.7 556.6,250.6 562.2,250.5 567.7,250.3 573.3,250.2 578.8,250.1 584.4,250.0 590.0,249.8 595.5,249.7 601.1,249.6 606.6,249.5 612.2,249.4 617.8,249.3 623.3,249.1 628.9,249.0 634.4,248.9 640.0,248.8" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="634.0" y="238.8" font-size="12" font-weight="600" fill="var(--accent)" text-anchor="end">n³  (polynomial)</text>
+<polyline points="89.6,297.4 95.1,294.9 100.7,292.3 106.2,289.7 111.8,287.2 117.4,284.6 122.9,282.0 128.5,279.4 134.0,276.9 139.6,274.3 145.2,271.7 150.7,269.2 156.3,266.6 161.8,264.0 167.4,261.5 173.0,258.9 178.5,256.3 184.1,253.8 189.6,251.2 195.2,248.6 200.8,246.1 206.3,243.5 211.9,240.9 217.4,238.3 223.0,235.8 228.6,233.2 234.1,230.6 239.7,228.1 245.2,225.5 250.8,222.9 256.4,220.4 261.9,217.8 267.5,215.2 273.0,212.7 278.6,210.1 284.2,207.5 289.7,205.0 295.3,202.4 300.8,199.8 306.4,197.2 312.0,194.7 317.5,192.1 323.1,189.5 328.6,187.0 334.2,184.4 339.8,181.8 345.3,179.3 350.9,176.7 356.4,174.1 362.0,171.6 367.6,169.0 373.1,166.4 378.7,163.9 384.2,161.3 389.8,158.7 395.4,156.1 400.9,153.6 406.5,151.0 412.0,148.4 417.6,145.9 423.2,143.3 428.7,140.7 434.3,138.2 439.8,135.6 445.4,133.0 451.0,130.5 456.5,127.9 462.1,125.3 467.6,122.8 473.2,120.2 478.8,117.6 484.3,115.0 489.9,112.5 495.4,109.9 501.0,107.3 506.6,104.8 512.1,102.2 517.7,99.6 523.2,97.1 528.8,94.5 534.4,91.9 539.9,89.4 545.5,86.8 551.0,84.2 556.6,81.7 562.2,79.1 567.7,76.5 573.3,73.9 578.8,71.4 584.4,68.8 590.0,66.2 595.5,63.7 601.1,61.1 606.6,58.5 612.2,56.0 617.8,53.4 623.3,50.8 628.9,48.3 634.4,45.7 640.0,43.1" fill="none" stroke="var(--warm)" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="377.8" y="152.7" font-size="12" font-weight="600" fill="var(--warm)" text-anchor="end">2ⁿ  (exponential)</text>
+</svg><figcaption><b>Figure 1.5.</b> The same comparison as a picture. On this logarithmic scale the polynomial curves bend over and crawl along the bottom, while the exponential climbs in a straight line without end. It overtakes a full year's work by an exascale supercomputer, a machine doing a billion billion steps per second, at a problem size of about 85.</figcaption></figure>
+
+<p>Now we can see why faster hardware is no cure. Suppose Moore's law continued and computers doubled in power every two years. For an exponential problem, a computer twice as powerful can handle a problem exactly one unit larger: <em>n</em> + 1 where it used to handle <em>n</em>. A hundred years of uninterrupted doubling would raise the reachable size by fifty. Against exponential growth, exponential progress in hardware yields only a slow, steady crawl.</p>
+
+<div class="box plain"><h4>In plain words</h4>
+<p>There is an old story of a king who agreed to pay the inventor of chess one grain of rice for the first square of the board, two for the second, four for the third, and so on, doubling each time. The last square alone would need more rice than the world has ever grown. Exponential problems are that chessboard. A faster computer only lets you fill in one more square.</p></div>
+
+<p>Which problems are of this kind? Here some care is needed, because it is easy to overstate.</p>
+
+<p>For a great many problems, clever polynomial methods exist and computers handle them superbly. Computer scientists gather these into a class called <strong>P</strong>. For another large class, called <strong>NP</strong>, a proposed answer is easy to check but no efficient way of finding one is known. Planning the shortest route through many cities, packing a schedule, and thousands of other practical problems fall here. Whether they are truly hard, or whether we have simply not been clever enough, is the most famous open question in mathematics, known as P versus NP. Nobody has proved it either way.</p>
+
+<p>One example will matter greatly to us. Multiplying two large prime numbers is quick. Going backwards, from the product to the two primes, is called <strong>factoring</strong>, and the best method known for an ordinary computer takes a number of steps that grows almost exponentially with the number of digits. In February 2020 a team of researchers factored a number of 250 decimal digits, the record at this writing. It took the equivalent of about 2,700 years of work by a single processor core, spread over many machines.<sup class="c"><a href="#r12">12</a></sup> The numbers that protect internet traffic are 617 digits long. By standard estimates, factoring one of those with the same method would take many trillions of times more work. Much of the world's secure communication rests on that gap.</p>
+
+<div class="box note"><h4>Honest labels</h4>
+<p>Two things in the last paragraph are beliefs and not theorems. Nobody has proved that factoring is hard for ordinary computers; we only know that centuries of effort have found no fast method. And quantum computers are not known to solve the hardest problems in NP quickly; the evidence suggests they cannot. Their advantage is real but selective. Chapters 4 and 27 draw the map precisely.</p></div>
+
+<h3 id="s1-3-2"><span class="n">1.3.2</span>The many-electron problem: why nature is expensive to simulate</h3>
+
+<p>There is one family of exponentially hard problems that nobody had to invent. Nature supplies it, and it is the one we began with.</p>
+
+<p>Chemistry is the behaviour of electrons. Whether two atoms bond, how strongly, what colour a compound is, whether a reaction goes quickly or not at all, whether a material conducts electricity: every one of these is decided by how the electrons arrange themselves around the atomic nuclei. The rules they follow are the rules of quantum mechanics, completed in the 1920s. By 1929 the physicist Paul Dirac could remark that the underlying laws needed for the whole of chemistry were fully known, and that the difficulty was only that the equations were far too complicated to solve.<sup class="c"><a href="#r13">13</a></sup> Almost a century later, his remark still stands.</p>
+
+<p>Why are the equations so hard? Chapter 2 gives the full reason. Here is its outline. An ordinary object is described by listing where each of its parts is. Ten billiard balls need ten positions. A quantum system is not like that. Its electrons do not each have a definite state of their own. The system as a whole has a state, and that state assigns a separate number, called an <strong>amplitude</strong>, to <em>every possible arrangement of all the electrons at once</em>.</p>
+
+<p>Take the simplest case. Suppose each of <em>n</em> particles can be in just two conditions, call them up and down. A classical description would need <em>n</em> bits. The quantum description needs one amplitude for each of the 2<sup>n</sup> possible patterns of ups and downs. To follow the system on a computer, you must store them all and update them all at every step.</p>
+
+<div class="tw"><table>
+<caption><b>Table 1.3.</b> Memory needed to store the exact quantum state of <i>n</i> two-state particles, at 16 bytes per amplitude.</caption>
+<thead><tr><th class="r">Particles n</th><th class="r">Amplitudes, 2ⁿ</th><th class="r">Memory</th><th>What that means</th></tr></thead><tbody>
+<tr><td class="r">10</td><td class="r">1,024</td><td class="r">16 kilobytes</td><td>Trivial</td></tr>
+<tr><td class="r">20</td><td class="r">about 1 million</td><td class="r">17 megabytes</td><td>A phone</td></tr>
+<tr><td class="r">30</td><td class="r">about 1 billion</td><td class="r">17 gigabytes</td><td>A good laptop</td></tr>
+<tr><td class="r">40</td><td class="r">about 1 trillion</td><td class="r">18 terabytes</td><td>A large computing cluster</td></tr>
+<tr class="hl"><td class="r">50</td><td class="r">about 10¹⁵</td><td class="r">18 petabytes</td><td>The limit of the largest supercomputers</td></tr>
+<tr><td class="r">60</td><td class="r">about 10¹⁸</td><td class="r">18 exabytes</td><td>About a thousand times beyond any machine</td></tr>
+<tr><td class="r">100</td><td class="r">about 10³⁰</td><td class="r">2 × 10³¹ bytes</td><td>Far beyond all the data storage on Earth</td></tr>
+<tr><td class="r">300</td><td class="r">about 10⁹⁰</td><td class="r">no meaningful figure</td><td>More amplitudes than atoms in the observable universe</td></tr></tbody></table></div>
+
+<p>The highlighted row is not a guess. The largest exact simulation of this kind ever performed was reported in 2025 by a team at the Jülich Supercomputing Centre in Germany, using JUPITER, Europe's first exascale supercomputer. They reached 50 particles, and to fit even that they had to compress the data. The previous record, 48, had stood since 2019.<sup class="c"><a href="#r14">14</a></sup> Six years of progress in supercomputing bought two more particles. That is the chessboard at work.</p>
+
+<div class="box math"><h4>The mathematics: the size of a quantum state</h4>
+<p>The state of <i>n</i> two-level systems is a vector of 2<sup>n</sup> complex amplitudes:</p>
+<span class="eq">|ψ⟩ = Σ c<sub>x</sub> |x⟩,&nbsp; summed over all n-bit strings x,&nbsp; with Σ |c<sub>x</sub>|² = 1</span>
+<p>Stored at double precision, each complex amplitude takes 16 bytes, so the memory required is 2<sup>n+4</sup> bytes. Each added particle doubles it. Chapter 3 builds this expression from the ground up.</p></div>
+
+<p>Real chemistry is harder than this toy. The cluster in nitrogenase that we met at the start has, in the simplest model that captures its chemistry, 54 electrons distributed over 54 possible states called orbitals.<sup class="c"><a href="#r15">15</a></sup> The number of distinct arrangements is about 4 × 10<sup>30</sup>. No computer will ever hold that list.</p>
+
+<p>If things were truly so hopeless, there would be no computational chemistry, and there is a great deal of it. For seventy years, chemists and physicists have been inventing ways to avoid storing the full state. They are among the cleverest algorithms ever devised, and several have won Nobel Prizes. All of them work by assuming that the electrons are, in some sense, not too intricately tied to one another.</p>
+
+<div class="tw"><table>
+<caption><b>Table 1.4.</b> The main ways of computing the behaviour of electrons on ordinary computers. <i>N</i> is a measure of the size of the molecule.</caption>
+<thead><tr><th>Method</th><th>The idea</th><th>Cost grows as</th><th>Where it struggles</th></tr></thead><tbody>
+<tr><td>Hartree–Fock</td><td>Each electron feels only the average of all the others</td><td>about N⁴</td><td>Ignores how electrons avoid one another; rarely accurate enough alone</td></tr>
+<tr><td>Density functional theory</td><td>Work with the overall density of electrons, not the full state</td><td>about N³</td><td>Relies on an approximation with no systematic way to improve it</td></tr>
+<tr><td>Coupled cluster, CCSD(T)</td><td>Start from Hartree–Fock and add corrections</td><td>N⁷</td><td>Fails when no single arrangement of electrons dominates</td></tr>
+<tr><td>Tensor networks (DMRG)</td><td>Keep only the most important connections between particles</td><td>polynomial if connections are few</td><td>Systems whose particles are richly interconnected in two or three dimensions</td></tr>
+<tr><td>Quantum Monte Carlo</td><td>Sample arrangements at random instead of listing them</td><td>polynomial in favourable cases</td><td>The "sign problem": for many electron systems the sampling error grows exponentially</td></tr>
+<tr><td>Exact diagonalisation</td><td>Store everything</td><td>exponential</td><td>Anything beyond a few dozen electrons</td></tr></tbody></table></div>
+
+<p>For most molecules these methods work well, sometimes wonderfully. They fail in a particular and important set of cases, which scientists call <strong>strongly correlated</strong>: systems in which the electrons are so thoroughly tied together that no simple picture is a good starting point. The metal cluster of nitrogenase is one. So are many catalysts built around iron, copper or manganese. So are the ceramic materials discovered in 1986 that carry electricity without resistance at unusually high temperatures;<sup class="c"><a href="#r16">16</a></sup> four decades and well over a hundred thousand research papers later, there is still no agreed explanation of how they do it.</p>
+
+<p>These are not obscure corners. They include some of the most valuable unsolved problems in chemistry and materials science: fertilizer made without vast energy, better batteries, catalysts to capture carbon, superconductors that work at room temperature. In each case we know the equations, and cannot solve them.</p>
+
+<div class="box note"><h4>Honest labels</h4>
+<p>Classical methods keep improving, and problems once declared impossible for ordinary computers have later been cracked by better approximations. Where exactly the boundary lies for a system like the nitrogenase cluster is an active argument among specialists. Chapter 28 presents it in full. What is not in dispute is the general fact: the exact description of a quantum system grows exponentially with its size.</p></div>
+
+<h2 id="s1-4"><span class="n">1.4</span>Feynman's proposal and Deutsch's universal quantum computer</h2>
+
+<p>In May 1981 about fifty physicists and computer scientists met at Endicott House, a mansion owned by the Massachusetts Institute of Technology, for a conference on the physics of computation. The opening lecture was given by Richard Feynman, by then the most celebrated physicist in America. He called it "Simulating Physics with Computers".<sup class="c"><a href="#r17">17</a></sup></p>
+
+<p>Feynman posed the problem of the previous section in its sharpest form. Can an ordinary computer simulate quantum physics efficiently, with a cost that grows only modestly as the system gets bigger? He argued that it cannot. The exponential list of amplitudes was one reason. He gave a second, deeper one: the statistical patterns that quantum particles produce cannot be reproduced by any machine that works with ordinary probabilities, a fact rooted in a theorem of the physicist John Bell that we will meet in Chapter 2.</p>
+
+<p>Then he turned the problem on its head. Nature has no difficulty at all computing what a hundred interacting electrons do. It simply does it, instantly and exactly, every time a molecule forms. The difficulty is ours, because we insist on describing a quantum world with machinery that follows non-quantum rules. So, Feynman said, build the computer out of quantum parts. Let it follow the same rules as the thing it is simulating. A machine whose own state needs 2<sup>n</sup> amplitudes to describe can represent a system of 2<sup>n</sup> amplitudes without any strain, using just <em>n</em> components.</p>
+
+<div class="box plain"><h4>In plain words</h4>
+<p>To learn how air flows over a wing, you can solve the equations on a computer, or you can put a model wing in a wind tunnel and let real air do the work. Feynman's proposal was a wind tunnel for quantum mechanics: a controllable quantum system that we can set up to imitate any other quantum system we want to understand.</p></div>
+
+<p>Feynman was not quite the first to think along these lines. In 1980 Paul Benioff, at Argonne National Laboratory, had shown that a computer could in principle operate by the laws of quantum mechanics without contradiction.<sup class="c"><a href="#r18">18</a></sup> The same year, the Russian mathematician Yuri Manin noted in a book that simulating quantum systems might require quantum machines.<sup class="c"><a href="#r19">19</a></sup> But it was Feynman's lecture, with his authority and his clear statement of why, that set the field moving.</p>
+
+<p>Feynman had in mind a machine for simulating physics. The step to a general-purpose computer was taken four years later in Oxford by David Deutsch. In a paper of 1985, Deutsch did for quantum machines what Turing had done for ordinary ones.<sup class="c"><a href="#r20">20</a></sup> He defined a <strong>universal quantum computer</strong>: a single machine that can be programmed to imitate any physical process whatever, quantum ones included. He also gave the first small example of a task that such a machine could do in fewer steps than any ordinary computer.</p>
+
+<p>Deutsch's paper changed the meaning of the question. Turing's universal machine, it now appeared, had been universal only for a world that obeyed the physics of the nineteenth century. What can be computed, and how efficiently, is not a matter of pure mathematics. It depends on the laws of physics, and the laws of physics are quantum.</p>
+
+<p>For some years this remained a matter for a small band of theorists. Then, in the space of three years, it became something else.</p>
+
+<ol class="tl">
+<li><time>1936</time>Alan Turing defines the universal computing machine.</li>
+<li><time>1947</time>The transistor is invented at Bell Laboratories.</li>
+<li><time>1948</time>Claude Shannon founds information theory and establishes the bit.</li>
+<li><time>1961</time>Rolf Landauer shows that erasing information has an unavoidable cost in heat.</li>
+<li><time>1965</time>Gordon Moore predicts the steady doubling of components on a chip.</li>
+<li><time>1973</time>Charles Bennett shows that computation can be made reversible.</li>
+<li><time>1980</time>Paul Benioff describes a computer that runs on quantum-mechanical rules.</li>
+<li class="k"><time>1981</time>Richard Feynman proposes simulating quantum physics with quantum machines.</li>
+<li class="k"><time>1985</time>David Deutsch defines the universal quantum computer.</li>
+<li class="k"><time>1994</time>Peter Shor finds a quantum method for factoring large numbers efficiently.</li>
+<li><time>1995</time>Shor shows that quantum information can be protected from errors.</li>
+<li><time>1996</time>Lov Grover finds a quantum speed-up for searching. Seth Lloyd proves Feynman's conjecture about simulation.</li>
+</ol>
+
+<p>The turning point was 1994. Peter Shor, a mathematician at Bell Laboratories, showed that a quantum computer could factor a large number in a number of steps that grows only polynomially with its length, roughly as the cube of the number of digits.<sup class="c"><a href="#r21">21</a></sup> The problem on which so much of the world's secret communication depends, hard for every ordinary computer anyone has imagined, would be easy for a machine nobody yet knew how to build. Quantum computing stopped being a curiosity of theoretical physics overnight.</p>
+
+<p>Two years later Seth Lloyd at MIT proved that Feynman had been right: a quantum computer can simulate any quantum system whose particles interact with their neighbours, which covers essentially all of chemistry and materials, at a cost that grows only polynomially.<sup class="c"><a href="#r22">22</a></sup> In the same year Lov Grover, also at Bell Laboratories, found that a quantum computer can search through <em>N</em> unsorted possibilities in about √<em>N</em> steps where an ordinary one needs about <em>N</em>.<sup class="c"><a href="#r23">23</a></sup></p>
+
+<p>There was one great objection, and many good physicists thought it fatal. Quantum states are extraordinarily fragile. The slightest disturbance from the outside world, a stray atom or a flicker of heat, ruins them. An ordinary computer copes with errors by keeping copies and checking them, but quantum information cannot be copied, and cannot even be looked at without being changed. A quantum computer large enough to be useful seemed certain to drown in its own errors long before it finished.</p>
+
+<p>In 1995 Shor answered that too, showing that quantum information can be protected after all, by spreading it across many particles in a way that lets errors be detected and undone without ever reading the information itself. That discovery, <strong>quantum error correction</strong>, is the reason this book can be written. It is also the reason the book is as long as it is: turning Shor's idea into working hardware has taken thirty years so far, and is the journey "from NISQ to FTQC" of our title.</p>
+
+<div class="box note"><h4>What a quantum computer is not</h4>
+<p>Three misunderstandings are so common that it is worth clearing them away at the start.</p>
+<ul>
+<li><strong>It is not a faster ordinary computer.</strong> For email, video, spreadsheets and almost everything else we do with computers, it offers no advantage and never will.</li>
+<li><strong>It does not "try every answer at once" and pick the best.</strong> A quantum computer can hold many possibilities together, but when you read its result you get just one, at random. The art of a quantum algorithm lies in arranging matters so that wrong answers cancel one another out before you look. That is possible only for problems with the right structure.</li>
+<li><strong>Its advantage varies enormously by problem.</strong> For simulating quantum systems and for factoring, the saving over the best known ordinary methods is exponential or close to it. For searching it is a square root, and that has been proved to be the best any quantum method can do.<sup class="c"><a href="#r24">24</a></sup> For many problems there is no known advantage at all.</li>
+</ul></div>
+
+<h2 id="s1-5"><span class="n">1.5</span>The plan of the book</h2>
+
+<p>We now have the question that drives everything that follows. We know why ordinary computers, for all their power, cannot follow the behaviour of even a few dozen strongly interacting quantum particles. We know that a machine built from quantum parts could. And we know that such a machine would be terribly delicate.</p>
+
+<p>The book builds that machine in the order an engineer would have to.</p>
+
+<ol class="flow">
+<li><span class="p">Part I</span><strong>Why a quantum computer</strong><span class="d">The rules of quantum mechanics, the qubit, and how quantum gates compute. Chapters 1 to 4.</span></li>
+<li><span class="p">Part II</span><strong>The physical qubit</strong><span class="d">The real objects that can serve as qubits: superconducting circuits, trapped ions, neutral atoms, photons, spins. Chapters 5 to 12.</span></li>
+<li class="now"><span class="p">Part III</span><strong>Building the NISQ processor</strong><span class="d">How today's noisy machines are assembled and measured, and what they can and cannot do. Chapters 13 to 16.</span></li>
+<li class="key"><span class="p">Part IV</span><strong>Quantum error correction</strong><span class="d">How to make reliable quantum information from unreliable parts. Chapters 17 to 21.</span></li>
+<li class="key"><span class="p">Part V</span><strong>The fault-tolerant machine</strong><span class="d">Computing on protected information, and the design of a full-scale machine. Chapters 22 to 26.</span></li>
+<li><span class="p">Part VI</span><strong>Applications</strong><span class="d">Chemistry, materials, cryptography and the rest, with an honest account of each. Chapters 27 to 31.</span></li>
+<li><span class="p">Part VII</span><strong>The road ahead</strong><span class="d">What remains unsolved. Chapter 32.</span></li>
+</ol>
+
+<p>Two abbreviations in that plan will be with us throughout. <strong>NISQ</strong> means "noisy intermediate-scale quantum" and describes the machines that exist today: real quantum processors with tens to thousands of qubits, which make a mistake every few hundred or few thousand operations. <strong>FTQC</strong> means "fault-tolerant quantum computing": machines that find and repair their own mistakes as they run, and so can carry out the billions of operations that the problems of this chapter demand. We are living through the passage from one to the other.</p>
+
+<div class="brief"><h4>The chapter in brief</h4><ul>
+<li>An ordinary computer stores bits and changes them with logic gates made of transistors. At any moment, <em>n</em> bits are in exactly one of their 2<sup>n</sup> possible patterns.</li>
+<li>Any universal computer can imitate any other. What separates machines is never what they can compute, only how much time and memory they need.</li>
+<li>For fifty years, shrinking the transistor made computers denser, faster and more efficient together. That ended around 2005 with rising heat, and is approaching the limits set by the size of atoms and by quantum tunnelling.</li>
+<li>Some problems grow exponentially with their size. Against these, even endless doubling of computer power adds only one unit of problem size per doubling.</li>
+<li>Simulating quantum systems exactly is such a problem: <em>n</em> quantum particles need 2<sup>n</sup> amplitudes. The record for exact simulation stands at 50.</li>
+<li>Feynman (1981) proposed computing with quantum systems themselves. Deutsch (1985) defined the universal quantum computer. Shor (1994) showed it could break widely used encryption, and then (1995) that its errors could be corrected.</li>
+<li>A quantum computer is not a faster ordinary computer. It is a different kind of machine, with a large advantage on a specific set of problems.</li>
+</ul></div>
+
+<p><strong>What the next chapter must solve.</strong> We have said several times that a quantum system holds an amplitude for every possible arrangement at once, that these amplitudes can cancel, and that looking at the system changes it. These are strange claims, and so far we have asked you to take them on trust. Chapter 2 pays that debt. It sets out the handful of rules that quantum mechanics consists of, and the experiments that forced physicists, against their own instincts, to accept each one.</p>
+
+<h2 id="refs">Sources for this chapter</h2>
+<ol class="refs">
+<li id="r1">J. W. Erisman, M. A. Sutton, J. Galloway, Z. Klimont and W. Winiwarter, "How a century of ammonia synthesis changed the world", <i>Nature Geoscience</i> 1, 636–639 (2008).</li>
+<li id="r2">C. E. Shannon, "A symbolic analysis of relay and switching circuits", <i>Transactions of the American Institute of Electrical Engineers</i> 57, 713–723 (1938). Based on his 1937 master's thesis at MIT.</li>
+<li id="r3">C. E. Shannon, "A mathematical theory of communication", <i>Bell System Technical Journal</i> 27, 379–423 and 623–656 (1948).</li>
+<li id="r4">J. Bardeen and W. H. Brattain, "The transistor, a semi-conductor triode", <i>Physical Review</i> 74, 230–231 (1948).</li>
+<li id="r5">A. M. Turing, "On computable numbers, with an application to the Entscheidungsproblem", <i>Proceedings of the London Mathematical Society</i> s2-42, 230–265 (1937).</li>
+<li id="r6">G. E. Moore, "Cramming more components onto integrated circuits", <i>Electronics</i> 38 (8), 114–117 (19 April 1965).</li>
+<li id="r7">G. E. Moore, "Progress in digital integrated electronics", <i>International Electron Devices Meeting Technical Digest</i>, 11–13 (1975).</li>
+<li id="r8">R. H. Dennard, F. H. Gaensslen, H.-N. Yu, V. L. Rideout, E. Bassous and A. R. LeBlanc, "Design of ion-implanted MOSFET's with very small physical dimensions", <i>IEEE Journal of Solid-State Circuits</i> 9, 256–268 (1974).</li>
+<li id="r9">TSMC statement on the start of N2 volume production in the fourth quarter of 2025, as reported in <a href="https://tomshardware.com/tech-industry/semiconductors/tsmc-begins-quietly-volume-production-of-2nm-class-chips-first-gaa-transistor-for-tsmc-claims-up-to-15-percent-improvement-at-iso-power">Tom's Hardware</a>.</li>
+<li id="r10">R. Landauer, "Irreversibility and heat generation in the computing process", <i>IBM Journal of Research and Development</i> 5, 183–191 (1961).</li>
+<li id="r11">C. H. Bennett, "Logical reversibility of computation", <i>IBM Journal of Research and Development</i> 17, 525–532 (1973).</li>
+<li id="r12">F. Boudot, P. Gaudry, A. Guillevic, N. Heninger, E. Thomé and P. Zimmermann, "Comparing the difficulty of factorization and discrete logarithm: a 240-digit experiment", <i>Advances in Cryptology: CRYPTO 2020</i>; and the same team's announcement of the factorization of RSA-250, February 2020.</li>
+<li id="r13">P. A. M. Dirac, "Quantum mechanics of many-electron systems", <i>Proceedings of the Royal Society A</i> 123, 714–733 (1929).</li>
+<li id="r14">H. De Raedt and co-authors, "Universal quantum simulation of 50 qubits on Europe's first exascale supercomputer harnessing its heterogeneous CPU-GPU architecture", <a href="https://www.arxiv.org/abs/2511.03359">arXiv:2511.03359</a> (2025).</li>
+<li id="r15">M. Reiher, N. Wiebe, K. M. Svore, D. Wecker and M. Troyer, "Elucidating reaction mechanisms on quantum computers", <i>Proceedings of the National Academy of Sciences</i> 114, 7555–7560 (2017).</li>
+<li id="r16">J. G. Bednorz and K. A. Müller, "Possible high <i>T</i><sub>c</sub> superconductivity in the Ba–La–Cu–O system", <i>Zeitschrift für Physik B</i> 64, 189–193 (1986).</li>
+<li id="r17">R. P. Feynman, "Simulating physics with computers", <i>International Journal of Theoretical Physics</i> 21, 467–488 (1982). The published version of the 1981 lecture.</li>
+<li id="r18">P. Benioff, "The computer as a physical system: a microscopic quantum mechanical Hamiltonian model of computers as represented by Turing machines", <i>Journal of Statistical Physics</i> 22, 563–591 (1980).</li>
+<li id="r19">Yu. I. Manin, <i>Computable and Uncomputable</i> (in Russian), Sovetskoye Radio, Moscow (1980).</li>
+<li id="r20">D. Deutsch, "Quantum theory, the Church–Turing principle and the universal quantum computer", <i>Proceedings of the Royal Society A</i> 400, 97–117 (1985).</li>
+<li id="r21">P. W. Shor, "Algorithms for quantum computation: discrete logarithms and factoring", <i>Proceedings of the 35th Annual Symposium on Foundations of Computer Science</i>, 124–134 (1994).</li>
+<li id="r22">S. Lloyd, "Universal quantum simulators", <i>Science</i> 273, 1073–1078 (1996).</li>
+<li id="r23">L. K. Grover, "A fast quantum mechanical algorithm for database search", <i>Proceedings of the 28th Annual ACM Symposium on Theory of Computing</i>, 212–219 (1996).</li>
+<li id="r24">C. H. Bennett, E. Bernstein, G. Brassard and U. Vazirani, "Strengths and weaknesses of quantum computing", <i>SIAM Journal on Computing</i> 26, 1510–1523 (1997).</li>
+</ol>
+
+</article>
+<div class="pager"><a class="pv" href="index.html"><small>Back to</small>Contents</a><a class="nx" href="chapter-02.html"><small>Next</small>Chapter 2. The quantum rules</a></div>
+</main>
+</div>
+<footer><div class="in">
+  <p><strong>The Quantum Processor: From Noisy Qubits to Fault-Tolerant Machines</strong></p>
+  <p>Mainaksh NP Singh. M.Tech, National University of Singapore. B.Tech, National Institute of Technology, Hamirpur (HP).</p>
+  <p><strong>Copyright © 2026 Mainaksh NP Singh. All rights reserved.</strong> This chapter is copyrighted material. No part of it may be reproduced, stored, distributed or transmitted in any form or by any means without prior written permission, except for brief quotations with attribution.</p>
+  <p>Permissions, corrections and correspondence: <a href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a></p>
+</div></footer>
+<script>
+(function(){var p=document.getElementById('prog'),links=[].slice.call(document.querySelectorAll('.side a')),
+heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function tick(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;p.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+var cur=0;for(var i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<120)cur=i;}
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});}
+window.addEventListener('scroll',tick,{passive:true});tick();})();
+</script>
+<div id="protect-wm" aria-hidden="true"></div>
+<script id="protect-js">
+(function(){
+  var NOTICE='Copyright © 2026 Mainaksh NP Singh. All rights reserved. Copying, saving and printing of this book are not permitted.';
+  function stop(e){e.preventDefault();e.stopPropagation();return false;}
+  ['contextmenu','selectstart','dragstart','cut'].forEach(function(t){document.addEventListener(t,stop,true);});
+  document.addEventListener('copy',function(e){try{e.clipboardData.setData('text/plain',NOTICE);}catch(x){}e.preventDefault();},true);
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+    if(k==='f12'||k==='printscreen'||(m&&!e.shiftKey&&['c','x','s','p','u','a'].indexOf(k)>=0)||(m&&e.shiftKey&&['i','j','c','s','k'].indexOf(k)>=0)||(e.metaKey&&e.altKey&&['i','j','c','u'].indexOf(k)>=0)){return stop(e);}
+  },true);
+  window.addEventListener('beforeprint',function(){document.documentElement.setAttribute('data-printing','1');});
+  window.addEventListener('afterprint',function(){document.documentElement.removeAttribute('data-printing');});
+  setInterval(function(){var s=window.getSelection&&window.getSelection();if(s&&s.rangeCount&&!s.isCollapsed){s.removeAllRanges();}},400);
+})();
+</script>
+</body>
+</html>

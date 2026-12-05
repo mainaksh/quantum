@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4. Gates, circuits and computation | The Quantum Processor</title>
+<meta name="description" content="Quantum gates and circuits from first principles: unitary evolution, the Pauli, Hadamard and T gates, CNOT and entanglement, universality and the Solovay–Kitaev theorem, the Clifford group and Gottesman–Knill, BQP, and the Deutsch–Jozsa, Bernstein–Vazirani and Simon algorithms.">
+<style>
+:root{--paper:#faf7f1;--card:#fff;--ink:#1b1d2a;--muted:#5d6172;--line:#e2dccf;--accent:#2b3a8c;--accent-soft:#e8ebfa;
+--warm:#b4532a;--warm-soft:#fbeee6;--green:#1f7a5c;--green-soft:#e3f3ec;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#12131b;--card:#1a1c27;--ink:#ecebe6;--muted:#a2a6b8;--line:#2c2f3f;--accent:#9aa8ff;
+--accent-soft:#232848;--warm:#f0a078;--warm-soft:#3a251c;--green:#6fd0ab;--green-soft:#17332a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.16rem;line-height:1.72;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--warm);z-index:20}
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:.9rem}
+.bar .in{max-width:72rem;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;gap:1rem;height:3.4rem}
+.bar .brand{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.bar .where{color:var(--muted);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar a.nav{color:var(--muted);text-decoration:none;white-space:nowrap}.bar a.nav:hover{color:var(--accent)}
+.page{max-width:72rem;margin:0 auto;padding:0 1.25rem;display:grid;grid-template-columns:15rem minmax(0,46rem);gap:3.5rem;justify-content:center}
+@media (max-width:1000px){.page{grid-template-columns:minmax(0,46rem);gap:0}.side{display:none}}
+.side{position:sticky;top:4.4rem;align-self:start;max-height:calc(100vh - 5rem);overflow:auto;padding:2.5rem 0 2rem;font-family:var(--sans);font-size:.86rem;line-height:1.4}
+.side b{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--warm);margin-bottom:.7rem}
+.side a{display:block;color:var(--muted);text-decoration:none;padding:.28rem 0 .28rem .7rem;border-left:2px solid var(--line)}
+.side a.l3{padding-left:1.5rem;font-size:.82rem}
+.side a:hover,.side a.on{color:var(--accent);border-left-color:var(--accent)}
+header.ch{padding:3.5rem 0 1rem}
+.eyebrow{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);font-weight:600;display:block;margin-bottom:.6rem}
+h1{font-size:clamp(2.3rem,6vw,3.5rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 .8rem;font-weight:600}
+.deck{font-size:1.32rem;line-height:1.5;color:var(--muted);font-style:italic;margin:0 0 1.5rem}
+.meta{font-family:var(--sans);font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.7rem 0}
+h2{font-size:1.9rem;line-height:1.2;margin:3.6rem 0 .9rem;font-weight:600;letter-spacing:-.01em;padding-top:1.4rem;border-top:2px solid var(--ink)}
+h2 .n,h3 .n{font-family:var(--sans);color:var(--warm);font-size:.62em;font-weight:700;letter-spacing:.04em;margin-right:.6rem;vertical-align:.12em}
+h3{font-size:1.4rem;line-height:1.25;margin:2.6rem 0 .6rem;font-weight:600}
+h4{font-family:var(--sans);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .5rem;font-weight:700}
+p{margin:0 0 1.15rem}
+article>p:first-of-type::first-letter{font-size:3.6em;float:left;line-height:.85;padding:.08em .1em 0 0;font-weight:600;color:var(--accent)}
+sup.c{font-family:var(--sans);font-size:.62em;line-height:0}sup.c a{text-decoration:none;padding:0 .1em}
+.box{border-radius:.6rem;padding:1.15rem 1.3rem;margin:1.8rem 0;font-size:1.05rem;line-height:1.62;border:1px solid var(--line);background:var(--card)}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.plain{border-left:4px solid var(--green)}.box.plain h4{color:var(--green)}
+.box.math{border-left:4px solid var(--warm);background:var(--warm-soft);border-color:transparent;border-left-color:var(--warm)}.box.math h4{color:var(--warm)}
+.box.note{border-left:4px solid var(--accent);background:var(--accent-soft);border-color:transparent;border-left-color:var(--accent)}.box.note h4{color:var(--accent)}
+.box.q{background:none;border:0;border-left:4px solid var(--ink);border-radius:0;font-size:1.3rem;font-style:italic;padding:.3rem 0 .3rem 1.3rem}
+.eq{font-family:var(--mono);font-size:1rem;display:block;margin:.7rem 0;padding:.6rem .8rem;background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:.4rem;overflow-x:auto;white-space:nowrap}
+figure{margin:2.2rem 0;background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.1rem 1.1rem .9rem}
+figure svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+figcaption{font-family:var(--sans);font-size:.84rem;color:var(--muted);margin-top:.7rem;line-height:1.5}
+figcaption b{color:var(--ink)}
+.tw{overflow-x:auto;margin:2rem 0}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.92rem;line-height:1.45}
+caption{caption-side:top;text-align:left;font-size:.84rem;color:var(--muted);padding-bottom:.6rem}caption b{color:var(--ink)}
+th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--warm-soft)}
+.tl{list-style:none;margin:2rem 0;padding:0 0 0 1.2rem;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 1.15rem 1.2rem;font-size:1.02rem;line-height:1.5}
+.tl li::before{content:"";position:absolute;left:-1.62rem;top:.45rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.tl li.k::before{background:var(--warm);border-color:var(--warm)}
+.tl time{font-family:var(--sans);font-weight:700;font-size:.9rem;color:var(--accent);display:block}
+.flow{list-style:none;margin:2rem 0;padding:0;display:grid;gap:.5rem;font-family:var(--sans)}
+.flow li{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.75rem 1rem;display:grid;grid-template-columns:5.2rem 1fr;gap:.2rem 1rem;position:relative;font-size:.95rem;line-height:1.45}
+.flow li:not(:last-child)::after{content:"↓";position:absolute;left:2.2rem;bottom:-.95rem;color:var(--muted);z-index:1;font-size:.9rem}
+.flow .p{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:.15rem}
+.flow strong{font-family:var(--serif);font-size:1.08rem}
+.flow span.d{grid-column:2;color:var(--muted)}
+.flow .now{background:var(--warm-soft);border-color:var(--warm)}.flow .key{background:var(--accent-soft);border-color:var(--accent)}
+.brief{background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.4rem 1.5rem;margin:2rem 0}
+.brief ul{margin:0;padding-left:1.2rem}.brief li{margin-bottom:.55rem}
+.refs{font-family:var(--sans);font-size:.86rem;line-height:1.5;padding-left:1.6rem;color:var(--muted)}.refs li{margin-bottom:.5rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:3rem 0 0;font-family:var(--sans)}
+.pager a,.pager span{display:block;border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.1rem;text-decoration:none;color:var(--ink);background:var(--card)}
+.pager a:hover{border-color:var(--accent)}.pager small{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.pager .nx{text-align:right}.pager span{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:3.5rem;padding:2rem 0 3.5rem;font-family:var(--sans);font-size:.86rem;color:var(--muted);line-height:1.6}
+footer .in{max-width:46rem;margin:0 auto;padding:0 1.25rem}footer p{margin:.35rem 0}footer strong{color:var(--ink)}
+@media (max-width:600px){body{font-size:1.08rem}.flow li{grid-template-columns:1fr}.flow span.d{grid-column:1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar,.side,#prog,.pager{display:none}.page{display:block}}
+</style>
+<meta name="robots" content="index, follow, noarchive, noimageindex">
+<meta name="googlebot" content="noarchive">
+<style id="protect-css">
+html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,svg,a{-webkit-user-drag:none;user-drag:none}
+#protect-wm{position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Georgia,serif' font-size='17' fill='%23808080'>© 2026 Mainaksh NP Singh · do not copy</text></svg>");background-repeat:repeat}
+@media print{html body>*{display:none!important}html body::before{content:"Copyright © 2026 Mainaksh NP Singh. All rights reserved. Copying, saving and printing of this book are not permitted.";display:block!important;padding:3cm 2cm;font:16pt Georgia,serif;color:#000}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="bar"><div class="in">
+  <a class="brand" href="index.html">The Quantum Processor</a>
+  <span class="where">Chapter 4</span>
+  <a class="nav" href="index.html#contents">Contents</a>
+</div></div>
+<div class="page">
+<nav class="side" aria-label="Sections of this chapter">
+<b>In this chapter</b>
+<a class="l2" href="#s4-1">4.1 Unitary evolution and reversibility</a>
+<a class="l2" href="#s4-2">4.2 Single-qubit gates: Pauli, Hadamard, phase and T</a>
+<a class="l3" href="#s4-2-1">4.2.1 How a gate is physically performed</a>
+<a class="l2" href="#s4-3">4.3 Two-qubit gates: CNOT, CZ and the creation of entanglement</a>
+<a class="l3" href="#s4-3-1">4.3.1 The CNOT gate</a>
+<a class="l3" href="#s4-3-2">4.3.2 Circuit diagrams</a>
+<a class="l3" href="#s4-3-3">4.3.3 Making entanglement, step by step</a>
+<a class="l3" href="#s4-3-4">4.3.4 Phase kickback</a>
+<a class="l3" href="#s4-3-5">4.3.5 Other two-qubit gates, and what hardware actually provides</a>
+<a class="l3" href="#s4-3-6">4.3.6 A complete example: teleportation as a circuit</a>
+<a class="l2" href="#s4-4">4.4 Universality</a>
+<a class="l3" href="#s4-4-1">4.4.1 Universal gate sets and the Solovay–Kitaev theorem</a>
+<a class="l3" href="#s4-4-2">4.4.2 The Clifford group and the Gottesman–Knill theorem</a>
+<a class="l3" href="#s4-4-3">4.4.3 Why the T gate is the expensive one</a>
+<a class="l2" href="#s4-5">4.5 The circuit model and its alternatives</a>
+<a class="l2" href="#s4-6">4.6 What quantum computers can and cannot do: BQP among the complexity classes</a>
+<a class="l2" href="#s4-7">4.7 First algorithms: Deutsch–Jozsa, Bernstein–Vazirani, Simon</a>
+<a class="l3" href="#s4-7-1">4.7.1 The rules of the game: black boxes and queries</a>
+<a class="l3" href="#s4-7-2">4.7.2 Deutsch's algorithm: one question instead of two</a>
+<a class="l3" href="#s4-7-3">4.7.3 Deutsch–Jozsa: the same trick on many bits</a>
+<a class="l3" href="#s4-7-4">4.7.4 Bernstein–Vazirani: reading a hidden number in one go</a>
+<a class="l3" href="#s4-7-5">4.7.5 Simon's algorithm: the first exponential advantage</a>
+<a class="l2" href="#s4-8">The end of Part I</a>
+<a class="l2" href="#refs">Sources for this chapter</a>
+</nav>
+<main>
+<header class="ch">
+  <span class="eyebrow">Part I: Why a quantum computer · Chapter 4</span>
+  <h1>Gates, circuits and computation</h1>
+  <p class="deck">How quantum states are steered, which few operations are enough to do everything, what the resulting machines can and cannot solve, and the first algorithms that proved the point.</p>
+  <div class="meta"><span>About 56 minutes to read</span><span>10,482 words</span><span>Edition of November 2026</span></div>
+</header>
+<article>
+
+<p>In an ordinary computer chip, a logic gate is a place. It is a particular cluster of transistors at a particular spot on the silicon, and a signal is processed by travelling through it. You could, in principle, point to the AND gate with a pin.</p>
+
+<p>In nearly every quantum computer, a gate is not a place but an event. The qubits stay where they are. A gate is something that is done to them: a burst of microwaves lasting twenty billionths of a second, or a flash of laser light, shaped with great care and aimed at one qubit or two. When the pulse ends, the state has changed, and the same qubits wait for the next pulse.</p>
+
+<p>That is why the diagram of a quantum computation, as we will see, looks less like a wiring plan and more like a musical score. Each qubit has a line. Time runs from left to right. The symbols on the lines say what is to be done to each qubit and when. The hardware is the orchestra, and the program is the sequence of notes.</p>
+
+<p>Chapter 3 ended with a complete way of describing the state of any number of qubits. This chapter is about changing it. We need to know what operations the laws of physics allow, which few of them are enough to build all the rest, how long a computation built from them will take, and which problems that makes easy. It ends with four small algorithms in which the whole mechanism of a quantum speed-up can be watched working.</p>
+
+<div class="box q">The question of this chapter: what operations can be performed on qubits, and what can be computed by combining them?</div>
+
+<h2 id="s4-1"><span class="n">4.1</span>Unitary evolution and reversibility</h2>
+
+<p>Chapter 2 laid down that a quantum system left to itself evolves smoothly, linearly and reversibly. A <strong>quantum gate</strong> is simply a short, controlled stretch of such evolution, switched on by the engineer for a chosen time. Every gate therefore inherits those three properties, and each has a practical meaning.</p>
+
+<p><em>Linear</em> means that a gate acts on every part of a superposition independently and at once. This is what lets one physical operation process 2<sup>n</sup> amplitudes. <em>Probability-preserving</em> means that the squared sizes of the amplitudes still add to one afterwards: something must still happen when we measure. <em>Reversible</em> means that from the state after the gate, the state before it can always be recovered. No two different inputs are ever sent to the same output.</p>
+
+<p>Mathematically, an operation with all three properties is called <strong>unitary</strong>, and every quantum gate is a unitary matrix. That is the complete rule. Anything unitary is, in principle, an allowed gate. Nothing else is.</p>
+
+<div class="box math"><h4>The mathematics: unitary matrices</h4>
+<p>A gate on <i>n</i> qubits is a 2ⁿ × 2ⁿ matrix U of complex numbers that takes the column of amplitudes |ψ⟩ to U|ψ⟩. It is unitary when</p>
+<span class="eq">U†U = UU† = I</span>
+<p>where U† is the conjugate transpose of U and I the identity. Then ⟨ψ|U†U|ψ⟩ = ⟨ψ|ψ⟩ = 1, so normalization is kept, and the inverse of the gate is U† itself. The columns of a unitary matrix are the states to which it sends the basis states, and they are all of length 1 and mutually orthogonal.</p></div>
+
+<p>Reversibility has a consequence that looks at first like an obstacle. In Chapter 1 we saw that the ordinary AND gate destroys information: from its output one cannot tell what went in. Such a gate cannot be unitary, so it cannot be a quantum gate. Does that mean a quantum computer cannot even do what an ordinary one does?</p>
+
+<p>It can, and the reason was found before quantum computers were thought of. In 1973 Charles Bennett showed that any computation can be carried out reversibly if one keeps a little extra information along the way.<sup class="c"><a href="#r1">1</a></sup> In 1980 Tommaso Toffoli gave a single reversible gate from which all ordinary logic can be built.<sup class="c"><a href="#r2">2</a></sup> The <strong>Toffoli gate</strong> acts on three bits. It leaves the first two alone and flips the third only if the first two are both 1. Feed it a 0 on the third wire, and the third wire comes out as the AND of the first two, while the inputs survive alongside, so nothing has been lost.</p>
+
+<p>The Toffoli gate is unitary, so it is a legitimate quantum gate. It follows that anything an ordinary computer can do, a quantum computer can do too, with at most a modest overhead in extra qubits and steps. Quantum computing contains ordinary computing as a special case. What it adds lies in the gates that have no ordinary counterpart, and it is to those that we turn.</p>
+
+<h2 id="s4-2"><span class="n">4.2</span>Single-qubit gates: Pauli, Hadamard, phase and T</h2>
+
+<p>A gate acting on one qubit moves its state from one point of the Bloch sphere to another, and because it must be reversible and treat all states even-handedly, it does so by turning the whole sphere rigidly. <em>Every single-qubit gate is a rotation of the Bloch sphere</em>, and every rotation is a gate. To specify one, name an axis and an angle.</p>
+
+<p>Out of this endless supply, six are used so constantly that they are known by single letters.</p>
+
+<figure><svg viewBox="0 0 680 270" role="img" aria-label="Four Bloch spheres showing single-qubit gates as rotations. The X gate carries the north pole to the south pole. The Hadamard gate carries the north pole to the point plus on the equator. The Z gate carries plus half-way round the equator to minus. The T gate carries plus one eighth of the way round the equator."><defs><marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--warm)"/></marker><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs><text x="88.0" y="22.0" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-weight="600" >X gate</text><text x="88.0" y="40.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >half turn about the X axis</text><circle cx="88" cy="140" r="62" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" opacity=".55"/><polyline points="66.8,155.1 69.9,155.3 73.0,155.6 76.2,155.8 79.4,155.9 82.6,156.0 85.8,156.0 89.1,156.0 92.3,156.0 95.6,155.9 98.8,155.8 101.9,155.6 105.1,155.4 108.2,155.2 111.2,154.9 114.2,154.5 117.1,154.2 119.9,153.8 122.7,153.3 125.3,152.8 127.9,152.3 130.3,151.7 132.6,151.1 134.8,150.5 136.9,149.9 138.8,149.2 140.6,148.5 142.2,147.8 143.7,147.0 145.1,146.3 146.3,145.5 147.3,144.7 148.2,143.9 148.9,143.1 149.4,142.2 149.8,141.4 150.0,140.6 150.0,139.7" fill="none" stroke="var(--accent)" stroke-width="1" opacity="1.0" /><polyline points="150.0,139.7 149.8,138.9 149.5,138.0 149.1,137.2 148.4,136.4 147.6,135.6 146.6,134.8 145.5,134.0 144.2,133.2 142.7,132.5 141.1,131.7 139.4,131.0 137.5,130.3 135.5,129.7 133.3,129.1 131.1,128.5 128.7,127.9 126.2,127.4 123.6,126.9 120.9,126.4 118.1,126.0 115.2,125.6 112.2,125.2 109.2,124.9 106.1,124.7 103.0,124.4 99.8,124.2 96.6,124.1 93.4,124.0 90.2,124.0 86.9,124.0 83.7,124.0 80.4,124.1 77.2,124.2 74.1,124.4 70.9,124.6 67.8,124.8 64.8,125.1 61.8,125.5 58.9,125.8 56.1,126.2 53.3,126.7 50.7,127.2 48.1,127.7 45.7,128.3 43.4,128.9 41.2,129.5 39.1,130.1 37.2,130.8 35.4,131.5 33.8,132.2 32.3,133.0 30.9,133.7 29.7,134.5 28.7,135.3 27.8,136.1 27.1,136.9 26.6,137.8 26.2,138.6 26.0,139.4 26.0,140.3" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 4" opacity="0.7" /><polyline points="26.0,140.3 26.2,141.1 26.5,142.0 26.9,142.8 27.6,143.6 28.4,144.4 29.4,145.2 30.5,146.0 31.8,146.8 33.3,147.5 34.9,148.3 36.6,149.0 38.5,149.7 40.5,150.3 42.7,150.9 44.9,151.5 47.3,152.1 49.8,152.6 52.4,153.1 55.1,153.6 57.9,154.0 60.8,154.4 63.8,154.8 66.8,155.1" fill="none" stroke="var(--accent)" stroke-width="1" opacity="1.0" /><line x1="88.0" y1="208.9" x2="88.0" y2="71.1" stroke="var(--muted)" stroke-dasharray="2 4"/><line x1="111.7" y1="123.1" x2="64.3" y2="156.9" stroke="var(--green)" stroke-width="1.6"/><polyline points="88.0,80.1 81.9,79.9 75.9,80.3 70.0,81.3 64.3,83.1 58.9,85.4 53.8,88.3 49.0,91.8 44.7,95.8 40.9,100.4 37.5,105.3 34.8,110.6 32.6,116.3 31.0,122.2 30.1,128.3 29.7,134.5 30.1,140.8 31.0,147.1 32.6,153.3 34.8,159.3 37.5,165.2 40.9,170.8 44.7,176.0 49.0,180.8 53.8,185.2 58.9,189.1 64.3,192.5 70.0,195.3 75.9,197.4 81.9,199.0 88.0,199.9" fill="none" stroke="var(--warm)" stroke-width="2.6" opacity="1.0" marker-end="url(#aw)"/><circle cx="88.0" cy="80.1" r="4.5" fill="var(--ink)"/><text x="88.0" y="234.0" font-size="13" fill="var(--warm)" text-anchor="middle" font-weight="700" font-family="Georgia,serif" font-style="italic">|0⟩ → |1⟩</text><text x="256.0" y="22.0" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-weight="600" >H gate</text><text x="256.0" y="40.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >half turn about a tilted axis</text><circle cx="256" cy="140" r="62" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" opacity=".55"/><polyline points="234.8,155.1 237.9,155.3 241.0,155.6 244.2,155.8 247.4,155.9 250.6,156.0 253.8,156.0 257.1,156.0 260.3,156.0 263.6,155.9 266.8,155.8 269.9,155.6 273.1,155.4 276.2,155.2 279.2,154.9 282.2,154.5 285.1,154.2 287.9,153.8 290.7,153.3 293.3,152.8 295.9,152.3 298.3,151.7 300.6,151.1 302.8,150.5 304.9,149.9 306.8,149.2 308.6,148.5 310.2,147.8 311.7,147.0 313.1,146.3 314.3,145.5 315.3,144.7 316.2,143.9 316.9,143.1 317.4,142.2 317.8,141.4 318.0,140.6 318.0,139.7" fill="none" stroke="var(--accent)" stroke-width="1" opacity="1.0" /><polyline points="318.0,139.7 317.8,138.9 317.5,138.0 317.1,137.2 316.4,136.4 315.6,135.6 314.6,134.8 313.5,134.0 312.2,133.2 310.7,132.5 309.1,131.7 307.4,131.0 305.5,130.3 303.5,129.7 301.3,129.1 299.1,128.5 296.7,127.9 294.2,127.4 291.6,126.9 288.9,126.4 286.1,126.0 283.2,125.6 280.2,125.2 277.2,124.9 274.1,124.7 271.0,124.4 267.8,124.2 264.6,124.1 261.4,124.0 258.2,124.0 254.9,124.0 251.7,124.0 248.4,124.1 245.2,124.2 242.1,124.4 238.9,124.6 235.8,124.8 232.8,125.1 229.8,125.5 226.9,125.8 224.1,126.2 221.3,126.7 218.7,127.2 216.1,127.7 213.7,128.3 211.4,128.9 209.2,129.5 207.1,130.1 205.2,130.8 203.4,131.5 201.8,132.2 200.3,133.0 198.9,133.7 197.7,134.5 196.7,135.3 195.8,136.1 195.1,136.9 194.6,137.8 194.2,138.6 194.0,139.4 194.0,140.3" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 4" opacity="0.7" /><polyline points="194.0,140.3 194.2,141.1 194.5,142.0 194.9,142.8 195.6,143.6 196.4,144.4 197.4,145.2 198.5,146.0 199.8,146.8 201.3,147.5 202.9,148.3 204.6,149.0 206.5,149.7 208.5,150.3 210.7,150.9 212.9,151.5 215.3,152.1 217.8,152.6 220.4,153.1 223.1,153.6 225.9,154.0 228.8,154.4 231.8,154.8 234.8,155.1" fill="none" stroke="var(--accent)" stroke-width="1" opacity="1.0" /><line x1="256.0" y1="208.9" x2="256.0" y2="71.1" stroke="var(--muted)" stroke-dasharray="2 4"/><line x1="272.8" y1="175.5" x2="239.2" y2="104.5" stroke="var(--green)" stroke-width="1.6"/><polyline points="256.0,80.1 251.6,79.9 247.2,80.1 242.8,80.7 238.3,81.8 234.0,83.2 229.8,85.0 225.7,87.1 221.9,89.6 218.3,92.4 215.0,95.5 212.1,98.8 209.5,102.3 207.3,106.0 205.5,109.8 204.2,113.7 203.3,117.7 202.9,121.6 202.9,125.5 203.4,129.3 204.4,133.0 205.8,136.5 207.7,139.8 210.0,142.9 212.6,145.6 215.6,148.1 219.0,150.3 222.6,152.0 226.5,153.5 230.5,154.5 234.8,155.1" fill="none" stroke="var(--warm)" stroke-width="2.6" opacity="1.0" marker-end="url(#aw)"/><circle cx="256.0" cy="80.1" r="4.5" fill="var(--ink)"/><text x="256.0" y="234.0" font-size="13" fill="var(--warm)" text-anchor="middle" font-weight="700" font-family="Georgia,serif" font-style="italic">|0⟩ → |+⟩</text><text x="424.0" y="22.0" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-weight="600" >Z gate</text><text x="424.0" y="40.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >half turn about the Z axis</text><circle cx="424" cy="140" r="62" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" opacity=".55"/><polyline points="402.8,155.1 405.9,155.3 409.0,155.6 412.2,155.8 415.4,155.9 418.6,156.0 421.8,156.0 425.1,156.0 428.3,156.0 431.6,155.9 434.8,155.8 437.9,155.6 441.1,155.4 444.2,155.2 447.2,154.9 450.2,154.5 453.1,154.2 455.9,153.8 458.7,153.3 461.3,152.8 463.9,152.3 466.3,151.7 468.6,151.1 470.8,150.5 472.9,149.9 474.8,149.2 476.6,148.5 478.2,147.8 479.7,147.0 481.1,146.3 482.3,145.5 483.3,144.7 484.2,143.9 484.9,143.1 485.4,142.2 485.8,141.4 486.0,140.6 486.0,139.7" fill="none" stroke="var(--accent)" stroke-width="1" opacity="1.0" /><polyline points="486.0,139.7 485.8,138.9 485.5,138.0 485.1,137.2 484.4,136.4 483.6,135.6 482.6,134.8 481.5,134.0 480.2,133.2 478.7,132.5 477.1,131.7 475.4,131.0 473.5,130.3 471.5,129.7 469.3,129.1 467.1,128.5 464.7,127.9 462.2,127.4 459.6,126.9 456.9,126.4 454.1,126.0 451.2,125.6 448.2,125.2 445.2,124.9 442.1,124.7 439.0,124.4 435.8,124.2 432.6,124.1 429.4,124.0 426.2,124.0 422.9,124.0 419.7,124.0 416.4,124.1 413.2,124.2 410.1,124.4 406.9,124.6 403.8,124.8 400.8,125.1 397.8,125.5 394.9,125.8 392.1,126.2 389.3,126.7 386.7,127.2 384.1,127.7 381.7,128.3 379.4,128.9 377.2,129.5 375.1,130.1 373.2,130.8 371.4,131.5 369.8,132.2 368.3,133.0 366.9,133.7 365.7,134.5 364.7,135.3 363.8,136.1 363.1,136.9 362.6,137.8 362.2,138.6 362.0,139.4 362.0,140.3" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 4" opacity="0.7" /><polyline points="362.0,140.3 362.2,141.1 362.5,142.0 362.9,142.8 363.6,143.6 364.4,144.4 365.4,145.2 366.5,146.0 367.8,146.8 369.3,147.5 370.9,148.3 372.6,149.0 374.5,149.7 376.5,150.3 378.7,150.9 380.9,151.5 383.3,152.1 385.8,152.6 388.4,153.1 391.1,153.6 393.9,154.0 396.8,154.4 399.8,154.8 402.8,155.1" fill="none" stroke="var(--accent)" stroke-width="1" opacity="1.0" /><line x1="424.0" y1="208.9" x2="424.0" y2="71.1" stroke="var(--muted)" stroke-dasharray="2 4"/><line x1="424.0" y1="207.1" x2="424.0" y2="72.9" stroke="var(--green)" stroke-width="1.6"/><polyline points="402.8,155.1 409.0,155.6 415.4,155.9 421.8,156.0 428.3,156.0 434.8,155.8 441.1,155.4 447.2,154.9 453.1,154.2 458.7,153.3 463.9,152.3 468.6,151.1 472.9,149.9 476.6,148.5 479.7,147.0 482.3,145.5 484.2,143.9 485.4,142.2 486.0,140.6 485.8,138.9 485.1,137.2 483.6,135.6 481.5,134.0 478.7,132.5 475.4,131.0 471.5,129.7 467.1,128.5 462.2,127.4 456.9,126.4 451.2,125.6 445.2,124.9" fill="none" stroke="var(--warm)" stroke-width="2.6" opacity="1.0" marker-end="url(#aw)"/><circle cx="402.8" cy="155.1" r="4.5" fill="var(--ink)"/><text x="424.0" y="234.0" font-size="13" fill="var(--warm)" text-anchor="middle" font-weight="700" font-family="Georgia,serif" font-style="italic">|+⟩ → |−⟩</text><text x="592.0" y="22.0" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-weight="600" >T gate</text><text x="592.0" y="40.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >eighth of a turn about Z</text><circle cx="592" cy="140" r="62" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" opacity=".55"/><polyline points="570.8,155.1 573.9,155.3 577.0,155.6 580.2,155.8 583.4,155.9 586.6,156.0 589.8,156.0 593.1,156.0 596.3,156.0 599.6,155.9 602.8,155.8 605.9,155.6 609.1,155.4 612.2,155.2 615.2,154.9 618.2,154.5 621.1,154.2 623.9,153.8 626.7,153.3 629.3,152.8 631.9,152.3 634.3,151.7 636.6,151.1 638.8,150.5 640.9,149.9 642.8,149.2 644.6,148.5 646.2,147.8 647.7,147.0 649.1,146.3 650.3,145.5 651.3,144.7 652.2,143.9 652.9,143.1 653.4,142.2 653.8,141.4 654.0,140.6 654.0,139.7" fill="none" stroke="var(--accent)" stroke-width="1" opacity="1.0" /><polyline points="654.0,139.7 653.8,138.9 653.5,138.0 653.1,137.2 652.4,136.4 651.6,135.6 650.6,134.8 649.5,134.0 648.2,133.2 646.7,132.5 645.1,131.7 643.4,131.0 641.5,130.3 639.5,129.7 637.3,129.1 635.1,128.5 632.7,127.9 630.2,127.4 627.6,126.9 624.9,126.4 622.1,126.0 619.2,125.6 616.2,125.2 613.2,124.9 610.1,124.7 607.0,124.4 603.8,124.2 600.6,124.1 597.4,124.0 594.2,124.0 590.9,124.0 587.7,124.0 584.4,124.1 581.2,124.2 578.1,124.4 574.9,124.6 571.8,124.8 568.8,125.1 565.8,125.5 562.9,125.8 560.1,126.2 557.3,126.7 554.7,127.2 552.1,127.7 549.7,128.3 547.4,128.9 545.2,129.5 543.1,130.1 541.2,130.8 539.4,131.5 537.8,132.2 536.3,133.0 534.9,133.7 533.7,134.5 532.7,135.3 531.8,136.1 531.1,136.9 530.6,137.8 530.2,138.6 530.0,139.4 530.0,140.3" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 4" opacity="0.7" /><polyline points="530.0,140.3 530.2,141.1 530.5,142.0 530.9,142.8 531.6,143.6 532.4,144.4 533.4,145.2 534.5,146.0 535.8,146.8 537.3,147.5 538.9,148.3 540.6,149.0 542.5,149.7 544.5,150.3 546.7,150.9 548.9,151.5 551.3,152.1 553.8,152.6 556.4,153.1 559.1,153.6 561.9,154.0 564.8,154.4 567.8,154.8 570.8,155.1" fill="none" stroke="var(--accent)" stroke-width="1" opacity="1.0" /><line x1="592.0" y1="208.9" x2="592.0" y2="71.1" stroke="var(--muted)" stroke-dasharray="2 4"/><line x1="592.0" y1="207.1" x2="592.0" y2="72.9" stroke="var(--green)" stroke-width="1.6"/><polyline points="570.8,155.1 572.3,155.2 573.9,155.3 575.4,155.5 577.0,155.6 578.6,155.7 580.2,155.8 581.8,155.8 583.4,155.9 585.0,155.9 586.6,156.0 588.2,156.0 589.8,156.0 591.5,156.0 593.1,156.0 594.7,156.0 596.3,156.0 597.9,156.0 599.6,155.9 601.2,155.9 602.8,155.8 604.4,155.7 605.9,155.6 607.5,155.5 609.1,155.4 610.6,155.3 612.2,155.2 613.7,155.0 615.2,154.9 616.7,154.7 618.2,154.5" fill="none" stroke="var(--warm)" stroke-width="2.6" opacity="1.0" marker-end="url(#aw)"/><circle cx="570.8" cy="155.1" r="4.5" fill="var(--ink)"/><text x="592.0" y="234.0" font-size="13" fill="var(--warm)" text-anchor="middle" font-weight="700" font-family="Georgia,serif" font-style="italic">|+⟩ → a new point</text><text x="14.0" y="260.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >Black dot: starting state. Orange: path of the state. Green: axis of rotation.</text></svg><figcaption><b>Figure 4.1.</b> Four of the standard gates, drawn as rotations. A gate is defined by what it does to the whole sphere; each panel shows its effect on one convenient starting state.</figcaption></figure>
+
+<p><strong>The X gate</strong> is a half turn about the X axis. It swaps the north and south poles, turning |0⟩ into |1⟩ and back. It is the quantum version of the ordinary NOT gate and is often called the bit flip.</p>
+
+<p><strong>The Z gate</strong> is a half turn about the vertical axis. It leaves both poles where they are, so it has no effect on a qubit that is definitely 0 or definitely 1, and no ordinary bit could ever notice it. But it carries |+⟩ to |−⟩: it reverses the relative phase. It is called the phase flip, and it has no counterpart in ordinary computing at all.</p>
+
+<p><strong>The Y gate</strong> is a half turn about the third axis, and amounts to doing both of the others. The three together are the <strong>Pauli gates</strong>, after the Austrian physicist Wolfgang Pauli, who introduced the corresponding matrices in 1927 to describe the spin of the electron. They will be with us for the rest of the book, because the errors that afflict qubits turn out to be describable as unwanted X, Y and Z gates. The bit flip and the phase flip are the two basic kinds of quantum error.</p>
+
+<p><strong>The Hadamard gate</strong>, written H, is the one that makes superpositions. It carries |0⟩ to |+⟩ and |1⟩ to |−⟩: from a definite state to an even superposition. Geometrically it is a half turn about an axis tilted halfway between X and Z, and its effect is to exchange those two axes. Applied twice it returns everything to where it began, which is the two-beam-splitter experiment of Chapter 2 in a single line. Nearly every quantum algorithm begins by applying a Hadamard gate to every qubit.</p>
+
+<p><strong>The S gate</strong> is a quarter turn about the vertical axis, and <strong>the T gate</strong> an eighth of a turn. Two T gates make an S, and two S gates make a Z. They look like minor relatives of Z. Section 4.4 will show that the T gate, the smallest of them, is in a precise sense the most important gate in quantum computing and by far the most expensive.</p>
+
+<div class="tw"><table>
+<caption><b>Table 4.1.</b> The standard single-qubit gates. In the matrices, rows are separated by semicolons.</caption>
+<thead><tr><th>Gate</th><th>Rotation of the Bloch sphere</th><th>Effect on |0⟩ and |1⟩</th><th>Matrix</th></tr></thead><tbody>
+<tr><td><b>X</b></td><td>Half turn about X</td><td>|0⟩ → |1⟩, |1⟩ → |0⟩</td><td>[ 0, 1 ; 1, 0 ]</td></tr>
+<tr><td><b>Y</b></td><td>Half turn about Y</td><td>|0⟩ → i|1⟩, |1⟩ → −i|0⟩</td><td>[ 0, −i ; i, 0 ]</td></tr>
+<tr><td><b>Z</b></td><td>Half turn about Z</td><td>|0⟩ → |0⟩, |1⟩ → −|1⟩</td><td>[ 1, 0 ; 0, −1 ]</td></tr>
+<tr><td><b>H</b></td><td>Half turn about the axis midway between X and Z</td><td>|0⟩ → |+⟩, |1⟩ → |−⟩</td><td>(1/√2) [ 1, 1 ; 1, −1 ]</td></tr>
+<tr><td><b>S</b></td><td>Quarter turn about Z</td><td>|0⟩ → |0⟩, |1⟩ → i|1⟩</td><td>[ 1, 0 ; 0, i ]</td></tr>
+<tr><td><b>T</b></td><td>Eighth of a turn about Z</td><td>|0⟩ → |0⟩, |1⟩ → e<sup>iπ/4</sup>|1⟩</td><td>[ 1, 0 ; 0, e<sup>iπ/4</sup> ]</td></tr></tbody></table></div>
+
+<div class="box math"><h4>The mathematics: rotations and useful identities</h4>
+<p>A rotation by angle θ about the X, Y or Z axis is</p>
+<span class="eq">R<sub>x</sub>(θ) = e<sup>−iθX/2</sup>,&nbsp;&nbsp; R<sub>y</sub>(θ) = e<sup>−iθY/2</sup>,&nbsp;&nbsp; R<sub>z</sub>(θ) = e<sup>−iθZ/2</sup> = [ e<sup>−iθ/2</sup>, 0 ; 0, e<sup>iθ/2</sup> ]</span>
+<p>Up to an unobservable global phase, X = R<sub>x</sub>(π), Z = R<sub>z</sub>(π), S = R<sub>z</sub>(π/2) and T = R<sub>z</sub>(π/4). Any single-qubit gate whatever can be written as three rotations, U = e<sup>iα</sup> R<sub>z</sub>(β) R<sub>y</sub>(γ) R<sub>z</sub>(δ). Identities used throughout the book:</p>
+<span class="eq">X² = Y² = Z² = H² = I,&nbsp;&nbsp; T² = S,&nbsp;&nbsp; S² = Z,&nbsp;&nbsp; HXH = Z,&nbsp;&nbsp; HZH = X,&nbsp;&nbsp; XZ = −ZX</span></div>
+
+<h3 id="s4-2-1"><span class="n">4.2.1</span>How a gate is physically performed</h3>
+
+<p>A word on what all this means in the laboratory, to be filled out in Part II. A qubit whose two states differ in energy responds to an oscillating field tuned to exactly that energy difference: microwaves for superconducting circuits and electron spins, laser light or microwaves for atoms and ions. While the field is on, the qubit's state turns steadily about an axis lying in the equator of the Bloch sphere. This steady turning is called a Rabi oscillation, after the American physicist Isidor Rabi.</p>
+
+<p>The engineer has three dials. The <em>duration and strength</em> of the pulse set the angle of rotation: a pulse of a certain length gives a half turn, half that length a quarter turn. The <em>timing</em> of the wave's oscillation, its phase, sets which equatorial axis the rotation is about. And rotations about the vertical axis usually need no pulse at all: since the qubit's phase is defined only in relation to the clock of the control electronics, a Z rotation can be made by adjusting the clock. Such "virtual" Z gates take no time and introduce no error.<sup class="c"><a href="#r3">3</a></sup></p>
+
+<p>The precision required is severe. A pulse that is one percent too long turns the state one percent too far, and since a useful computation may involve millions of gates, such errors accumulate. The calibration of pulses is a daily labour in every quantum computing laboratory, and Chapter 13 describes it.</p>
+
+<h2 id="s4-3"><span class="n">4.3</span>Two-qubit gates: CNOT, CZ and the creation of entanglement</h2>
+
+<p>Single-qubit gates, however many are applied, leave each qubit with a state of its own. A register that has only ever had single-qubit gates applied to it is in a product state, describable by 2<em>n</em> numbers, and Chapter 3 showed that such a register can do nothing an ordinary computer could not easily imitate. To reach the rest of the state space, qubits must be made to affect one another.</p>
+
+<h3 id="s4-3-1"><span class="n">4.3.1</span>The CNOT gate</h3>
+
+<p>The standard gate for the purpose is the <strong>controlled-NOT</strong>, or <strong>CNOT</strong>. It acts on two qubits, called the control and the target. If the control is 0, nothing happens. If the control is 1, the target is flipped.</p>
+
+<div class="tw"><table>
+<caption><b>Table 4.2.</b> The CNOT gate acting on the four basis states. The first qubit is the control.</caption>
+<thead><tr><th>Before</th><th>After</th><th>What happened</th></tr></thead><tbody>
+<tr><td>|00⟩</td><td>|00⟩</td><td>Control is 0: nothing</td></tr>
+<tr><td>|01⟩</td><td>|01⟩</td><td>Control is 0: nothing</td></tr>
+<tr><td>|10⟩</td><td>|11⟩</td><td>Control is 1: target flipped</td></tr>
+<tr><td>|11⟩</td><td>|10⟩</td><td>Control is 1: target flipped</td></tr></tbody></table></div>
+
+<p>On definite states this is ordinary, reversible logic: the target ends up holding the exclusive-OR of the two inputs. Its quantum character appears only when the control is in a superposition. Then, by linearity, the gate does both things, one to each part of the superposition, and the two qubits come out entangled.</p>
+
+<h3 id="s4-3-2"><span class="n">4.3.2</span>Circuit diagrams</h3>
+
+<p>To follow what happens we need the notation promised at the start of the chapter. A <strong>quantum circuit</strong> is drawn with one horizontal line for each qubit and time running from left to right. A single-qubit gate is a box on a line. A CNOT is a vertical stroke joining a solid dot on the control to a circled cross on the target. A measurement is a small meter.</p>
+
+<figure><svg viewBox="0 0 680 184" role="img" aria-label="A sample quantum circuit with two horizontal wires, one for each qubit. Reading from left to right: a Hadamard gate on the first qubit, a CNOT gate with its control dot on the first qubit and its target on the second, a T gate on the second qubit, and a measurement of each qubit."><line x1="90" y1="48" x2="504.0" y2="48" stroke="var(--ink)" stroke-width="1.3"/><text x="82.0" y="53.0" font-size="14" fill="var(--ink)" text-anchor="end" font-weight="600" font-family="Georgia,serif" font-style="italic">|0⟩</text><line x1="90" y1="98" x2="504.0" y2="98" stroke="var(--ink)" stroke-width="1.3"/><text x="82.0" y="103.0" font-size="14" fill="var(--ink)" text-anchor="end" font-weight="600" font-family="Georgia,serif" font-style="italic">|0⟩</text><rect x="215.0" y="32" width="34" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="232.0" y="53.0" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" >H</text><line x1="322.7" y1="48" x2="322.7" y2="109" stroke="var(--ink)" stroke-width="1.5"/><circle cx="322.7" cy="48" r="5" fill="var(--ink)"/><circle cx="322.7" cy="98" r="11" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><line x1="311.7" y1="98" x2="333.7" y2="98" stroke="var(--ink)" stroke-width="1.5"/><line x1="322.7" y1="87" x2="322.7" y2="109" stroke="var(--ink)" stroke-width="1.5"/><rect x="396.3" y="82" width="34" height="32" rx="5" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.5"/><text x="413.3" y="103.0" font-size="14" fill="var(--green)" text-anchor="middle" font-weight="700" >T</text><rect x="487.0" y="32" width="34" height="32" rx="5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><path d="M494.0,55 a10,10 0 0 1 20,0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><line x1="504.0" y1="55" x2="512.0" y2="40" stroke="var(--ink)" stroke-width="1.4"/><rect x="487.0" y="82" width="34" height="32" rx="5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><path d="M494.0,105 a10,10 0 0 1 20,0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><line x1="504.0" y1="105" x2="512.0" y2="90" stroke="var(--ink)" stroke-width="1.4"/><text x="141.3" y="144.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >start</text><text x="232.0" y="144.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >a one-qubit gate</text><text x="322.7" y="144.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >a CNOT</text><text x="413.3" y="144.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >another gate</text><text x="504.0" y="144.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >measure</text><text x="14.0" y="176.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >Each horizontal line is one qubit followed through time. Time runs from left to right.</text></svg><figcaption><b>Figure 4.2.</b> How to read a quantum circuit. The lines are not wires along which anything travels. Each is the history of one stationary qubit, and the symbols on it are the pulses applied to that qubit, in order.</figcaption></figure>
+
+<p>The notation is due largely to David Deutsch, who introduced the circuit model of quantum computation in 1989.<sup class="c"><a href="#r4">4</a></sup> Four numbers describe the size of a circuit, and they are the currency in which the cost of every quantum algorithm in this book will be quoted.</p>
+
+<div class="tw"><table>
+<caption><b>Table 4.3.</b> The vocabulary of circuit size.</caption>
+<thead><tr><th>Term</th><th>Meaning</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td><b>Width</b></td><td>The number of qubits</td><td>How large a machine is needed</td></tr>
+<tr><td><b>Depth</b></td><td>The number of time steps, when gates on different qubits are done together</td><td>How long the qubits must stay coherent</td></tr>
+<tr><td><b>Gate count</b></td><td>The total number of gates</td><td>How many chances there are for an error</td></tr>
+<tr><td><b>T count</b></td><td>The number of T gates</td><td>The dominant cost on a fault-tolerant machine (section 4.4.3)</td></tr></tbody></table></div>
+
+<h3 id="s4-3-3"><span class="n">4.3.3</span>Making entanglement, step by step</h3>
+
+<p>Here is the smallest circuit that does something no ordinary circuit can. Start with two qubits in |0⟩. Apply a Hadamard gate to the first, then a CNOT from the first to the second.</p>
+
+<figure><svg viewBox="0 0 680 164" role="img" aria-label="The circuit that makes a Bell state: a Hadamard gate on the first qubit followed by a CNOT from the first qubit to the second."><line x1="90" y1="48" x2="656.0" y2="48" stroke="var(--ink)" stroke-width="1.3"/><text x="82.0" y="53.0" font-size="14" fill="var(--ink)" text-anchor="end" font-weight="600" font-family="Georgia,serif" font-style="italic">|0⟩</text><line x1="90" y1="98" x2="656.0" y2="98" stroke="var(--ink)" stroke-width="1.3"/><text x="82.0" y="103.0" font-size="14" fill="var(--ink)" text-anchor="end" font-weight="600" font-family="Georgia,serif" font-style="italic">|0⟩</text><rect x="242.2" y="32" width="34" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="259.2" y="53.0" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" >H</text><line x1="476.8" y1="48" x2="476.8" y2="109" stroke="var(--ink)" stroke-width="1.5"/><circle cx="476.8" cy="48" r="5" fill="var(--ink)"/><circle cx="476.8" cy="98" r="11" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><line x1="465.8" y1="98" x2="487.8" y2="98" stroke="var(--ink)" stroke-width="1.5"/><line x1="476.8" y1="87" x2="476.8" y2="109" stroke="var(--ink)" stroke-width="1.5"/><text x="150.4" y="144.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >step 0</text><text x="368.0" y="144.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >step 1</text><text x="585.6" y="144.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >step 2</text></svg>
+<div class="tw" style="margin:1rem 0 0"><table>
+<thead><tr><th>Moment</th><th>State</th><th class="r">Amplitude of |00⟩</th><th class="r">of |01⟩</th><th class="r">of |10⟩</th><th class="r">of |11⟩</th><th>Entangled?</th></tr></thead><tbody>
+<tr><td>Step 0: start</td><td>|00⟩</td><td class="r">1</td><td class="r">0</td><td class="r">0</td><td class="r">0</td><td>No</td></tr>
+<tr><td>Step 1: after H</td><td>(|00⟩ + |10⟩)/√2</td><td class="r">0.707</td><td class="r">0</td><td class="r">0.707</td><td class="r">0</td><td>No</td></tr>
+<tr class="hl"><td>Step 2: after CNOT</td><td>(|00⟩ + |11⟩)/√2</td><td class="r">0.707</td><td class="r">0</td><td class="r">0</td><td class="r">0.707</td><td>Yes</td></tr></tbody></table></div>
+<figcaption><b>Figure 4.3.</b> The Bell-state circuit and the state at each step. The Hadamard puts the first qubit into a superposition of 0 and 1. The CNOT then flips the second qubit in the part of the state where the first is 1, and only there.</figcaption></figure>
+
+<p>After the Hadamard, the first qubit is in |+⟩ and the second still in |0⟩: a product state. The CNOT acts on the two parts of the superposition separately. The part with the control at 0 is left alone, staying |00⟩. The part with the control at 1 has its target flipped, turning |10⟩ into |11⟩. The result is the Bell state of Chapter 3, in which neither qubit has a state of its own. Two gates have produced the thing that Einstein could not accept.</p>
+
+<div class="box note"><h4>The CNOT does not copy</h4>
+<p>Acting on |00⟩ the CNOT gives |00⟩, and on |10⟩ it gives |11⟩. It appears to copy the first qubit onto the second, and for definite 0 and 1 it does. But give it a superposition α|0⟩ + β|1⟩ on the control and the result is α|00⟩ + β|11⟩: an entangled pair, not two independent copies of the original. This is the no-cloning theorem of Chapter 2 seen in a circuit. What the CNOT spreads across two qubits is a single shared state, and that is the starting point of quantum error correction.</p></div>
+
+<h3 id="s4-3-4"><span class="n">4.3.4</span>Phase kickback</h3>
+
+<p>The CNOT holds one more surprise, and it is the working part of almost every quantum algorithm. We described the gate as the control acting on the target. That description depends on the basis in which we look. Prepare the target in the state |−⟩ and something unexpected happens: the target is left exactly as it was, and it is the <em>control</em> that changes, acquiring a phase flip whenever it is 1.</p>
+
+<div class="box math"><h4>The mathematics: phase kickback</h4>
+<p>Flipping a qubit in the state |−⟩ = (|0⟩ − |1⟩)/√2 gives (|1⟩ − |0⟩)/√2 = −|−⟩: the same state with a minus sign. So, for a control in α|0⟩ + β|1⟩,</p>
+<span class="eq">CNOT (α|0⟩ + β|1⟩)|−⟩ = α|0⟩|−⟩ − β|1⟩|−⟩ = (α|0⟩ − β|1⟩)|−⟩</span>
+<p>The target is unchanged. The control has had a Z gate applied to it. More generally, in the X basis the roles of control and target are exchanged altogether.</p></div>
+
+<p>The effect is called <strong>phase kickback</strong>. It lets a quantum computer write the result of a calculation not into the value of a qubit, where it could only be read by a measurement, but into the phase of an amplitude, where it can take part in interference. In the algorithms of section 4.7, every answer is first computed into phases in just this way.</p>
+
+<h3 id="s4-3-5"><span class="n">4.3.5</span>Other two-qubit gates, and what hardware actually provides</h3>
+
+<p>The CNOT is the textbook standard but not the only choice. The <strong>CZ gate</strong>, or controlled-Z, applies a Z to the target when the control is 1. Its whole effect is to reverse the sign of the amplitude of |11⟩, and it treats the two qubits identically. It differs from a CNOT only by a Hadamard gate before and after on the target. The <strong>SWAP gate</strong> exchanges the states of two qubits, and can be built from three CNOTs.</p>
+
+<p>No hardware performs a CNOT directly. Each kind of qubit has its own natural interaction, and so its own <strong>native</strong> two-qubit gate, from which CNOTs are made up with the help of single-qubit gates.</p>
+
+<div class="tw"><table>
+<caption><b>Table 4.4.</b> The native entangling operations of the main hardware platforms. Speeds are typical orders of magnitude, as of 2026.</caption>
+<thead><tr><th>Platform</th><th>Native entangling gate</th><th>Physical mechanism</th><th>Typical duration</th></tr></thead><tbody>
+<tr><td>Superconducting circuits</td><td>CZ, iSWAP-like or cross-resonance gates</td><td>Circuits exchange energy through a coupling element, driven by microwave or flux pulses</td><td>Tens to hundreds of nanoseconds</td></tr>
+<tr><td>Trapped ions</td><td>Mølmer–Sørensen gate</td><td>Laser light couples each ion's state to the shared vibration of the ions in the trap</td><td>Tens to hundreds of microseconds</td></tr>
+<tr><td>Neutral atoms</td><td>CZ</td><td>An atom excited to a very large "Rydberg" state blocks its neighbour from being excited</td><td>Under a microsecond</td></tr>
+<tr><td>Spins in silicon</td><td>CZ or √SWAP</td><td>The exchange interaction between neighbouring electrons, switched by a gate voltage</td><td>Tens of nanoseconds</td></tr>
+<tr><td>Photons</td><td>Fusion measurement</td><td>Photons do not interact, so entanglement is made by measuring pairs of them jointly</td><td>Set by the detectors</td></tr></tbody></table></div>
+
+<p>On every platform, two-qubit gates are the hard part. They are slower than single-qubit gates and, in present machines, several times more error-prone, with the best error rates somewhere between one in a hundred and one in a few thousand, depending on the platform. They also require the two qubits to be physically able to interact, which on a chip usually means being neighbours. The quality of its two-qubit gates is the best single indicator of how good a quantum processor is, and Chapter 5 examines how it is measured.</p>
+
+<h3 id="s4-3-6"><span class="n">4.3.6</span>A complete example: teleportation as a circuit</h3>
+
+<p>We now have enough to write out in full the teleportation procedure described in words at the end of Chapter 3. It needs three qubits, two kinds of single-qubit gate, the CNOT, two measurements, and one feature we have not yet drawn: operations that are applied or not depending on the result of an earlier measurement.</p>
+
+<figure><svg viewBox="0 0 680 234" role="img" aria-label="The teleportation circuit on three qubits. The second and third qubits are first made into a Bell pair. The first qubit, carrying the unknown state, is then combined with the second by a CNOT and a Hadamard, and both are measured. The two measurement results control an X gate and a Z gate on the third qubit."><line x1="90" y1="48" x2="428.4" y2="48" stroke="var(--ink)" stroke-width="1.3"/><text x="82.0" y="53.0" font-size="14" fill="var(--ink)" text-anchor="end" font-weight="600" font-family="Georgia,serif" font-style="italic">|ψ⟩</text><line x1="90" y1="98" x2="428.4" y2="98" stroke="var(--ink)" stroke-width="1.3"/><text x="82.0" y="103.0" font-size="14" fill="var(--ink)" text-anchor="end" font-weight="600" font-family="Georgia,serif" font-style="italic">|0⟩</text><line x1="90" y1="148" x2="656.0" y2="148" stroke="var(--ink)" stroke-width="1.3"/><text x="82.0" y="153.0" font-size="14" fill="var(--ink)" text-anchor="end" font-weight="600" font-family="Georgia,serif" font-style="italic">|0⟩</text><rect x="109.2" y="82" width="34" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="126.2" y="103.0" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" >H</text><line x1="186.7" y1="98" x2="186.7" y2="159" stroke="var(--ink)" stroke-width="1.5"/><circle cx="186.7" cy="98" r="5" fill="var(--ink)"/><circle cx="186.7" cy="148" r="11" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><line x1="175.7" y1="148" x2="197.7" y2="148" stroke="var(--ink)" stroke-width="1.5"/><line x1="186.7" y1="137" x2="186.7" y2="159" stroke="var(--ink)" stroke-width="1.5"/><line x1="307.6" y1="48" x2="307.6" y2="109" stroke="var(--ink)" stroke-width="1.5"/><circle cx="307.6" cy="48" r="5" fill="var(--ink)"/><circle cx="307.6" cy="98" r="11" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><line x1="296.6" y1="98" x2="318.6" y2="98" stroke="var(--ink)" stroke-width="1.5"/><line x1="307.6" y1="87" x2="307.6" y2="109" stroke="var(--ink)" stroke-width="1.5"/><rect x="351.0" y="32" width="34" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="368.0" y="53.0" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" >H</text><rect x="411.4" y="32" width="34" height="32" rx="5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><path d="M418.4,55 a10,10 0 0 1 20,0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><line x1="428.4" y1="55" x2="436.4" y2="40" stroke="var(--ink)" stroke-width="1.4"/><rect x="411.4" y="82" width="34" height="32" rx="5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><path d="M418.4,105 a10,10 0 0 1 20,0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><line x1="428.4" y1="105" x2="436.4" y2="90" stroke="var(--ink)" stroke-width="1.4"/><path d="M445.4,96 H486.9 V132" fill="none" stroke="var(--ink)" stroke-width="1"/><path d="M445.4,100 H490.9 V132" fill="none" stroke="var(--ink)" stroke-width="1"/><path d="M445.4,46 H547.3 V132" fill="none" stroke="var(--ink)" stroke-width="1"/><path d="M445.4,50 H551.3 V132" fill="none" stroke="var(--ink)" stroke-width="1"/><rect x="471.9" y="132" width="34" height="32" rx="5" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.5"/><text x="488.9" y="153.0" font-size="14" fill="var(--green)" text-anchor="middle" font-weight="700" >X</text><rect x="532.3" y="132" width="34" height="32" rx="5" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.5"/><text x="549.3" y="153.0" font-size="14" fill="var(--green)" text-anchor="middle" font-weight="700" >Z</text><text x="156.4" y="194.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >make a Bell pair</text><text x="337.8" y="194.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >sender's joint measurement</text><text x="519.1" y="194.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >receiver's correction</text><text x="14.0" y="226.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >Double lines carry ordinary bits: each measurement result decides whether a gate is applied.</text></svg><figcaption><b>Figure 4.4.</b> Quantum teleportation. The top qubit holds a state unknown to everyone. The lower two are made into a Bell pair and may then be carried far apart. The sender measures the top two qubits; the two bits obtained tell the receiver which corrections to apply to the bottom one.</figcaption></figure>
+
+<p>Every measurement result in this circuit is perfectly random and reveals nothing about the state being sent. Yet after the two corrections the bottom qubit is in exactly the state the top one started in. The top qubit, having been measured, no longer is. One original, one copy at the end, none in between.</p>
+
+<p>The circuit shows two things that will matter greatly later. First, a measurement in the middle of a computation, followed by an action that depends on its outcome, is a normal part of the toolkit. Engineers call it <em>feed-forward</em>, and quantum error correction is built on it. Second, look at which gates were used: H, CNOT, X, Z. Remember that list. It is about to acquire a significance.</p>
+
+<h2 id="s4-4"><span class="n">4.4</span>Universality</h2>
+
+<p>A gate on <em>n</em> qubits is any 2<sup>n</sup> by 2<sup>n</sup> unitary matrix. There are infinitely many of these for every <em>n</em>, and a machine cannot be given a separate mechanism for each. Ordinary computing faced the same question and found a happy answer: the NAND gate alone is enough to build everything. Is there a small set of quantum gates of which the same is true?</p>
+
+<h3 id="s4-4-1"><span class="n">4.4.1</span>Universal gate sets and the Solovay–Kitaev theorem</h3>
+
+<p>The first answer came in 1995, in a paper by nine authors that is among the most cited in the field.<sup class="c"><a href="#r5">5</a></sup> They proved that <em>any</em> gate on any number of qubits can be built exactly from CNOT gates together with single-qubit gates. Two-qubit interactions of one fixed kind are all that is ever needed. No three-qubit or larger interaction has to be engineered. In the same year it was shown that almost any two-qubit gate would serve in place of the CNOT.<sup class="c"><a href="#r6">6</a></sup> This is why building a quantum computer is not hopeless: the physicist has to master one entangling interaction, not thousands.</p>
+
+<p>That result still calls for single-qubit rotations by <em>arbitrary</em> angles, and there are infinitely many angles. For some purposes that is acceptable, since the dials on the pulse generator can be set to any value. For a fault-tolerant machine, as we shall see, it is not: error correction can protect only a limited menu of gates. So we ask for more. Is there a <em>finite</em> set of gates that will do?</p>
+
+<p>Not exactly. A finite set of gates, combined in every possible finite sequence, yields only a countable collection of operations, and there is a continuum of rotations. But exactness is not needed. It is enough to come as close as we wish to any desired gate. A set of gates with that property is called <strong>universal</strong>, and the standard one has just three members:</p>
+
+<div class="box q">The gates H, T and CNOT are universal. Any quantum computation whatever can be carried out, to any desired accuracy, using only these three.<sup class="c"><a href="#r7">7</a></sup></div>
+
+<p>The reason is geometric and rather pretty. H and T are rotations of the Bloch sphere about different axes, and the combination of the two is a rotation through an angle that is not a simple fraction of a full turn. Repeat it, and the state never returns exactly to where it began. It visits new points for ever, and in time comes arbitrarily close to every point of the sphere.</p>
+
+<p>That leaves the practical question. Approaching a target "in time" is no use if the time is astronomical. How many gates from the set does it take to imitate a given rotation to within an error ε? The answer is the <strong>Solovay–Kitaev theorem</strong>, found independently in the 1990s by the mathematician Robert Solovay and the physicist Alexei Kitaev.<sup class="c"><a href="#r8">8</a></sup> It says that the number of gates needed grows only as a power of the number of digits of accuracy required. Halving the error does not double the cost. It adds a little to it.</p>
+
+<p>Later work using number theory did better still for the H and T set, finding sequences of essentially the shortest possible length.<sup class="c"><a href="#r9">9</a></sup></p>
+
+<div class="tw"><table>
+<caption><b>Table 4.5.</b> The approximate number of T gates needed to imitate one arbitrary rotation about the Z axis, using the best known method.</caption>
+<thead><tr><th class="r">Accuracy required</th><th class="r">Error ε</th><th class="r">T gates needed, about 3 log₂(1/ε)</th></tr></thead><tbody>
+<tr><td class="r">3 decimal digits</td><td class="r">10⁻³</td><td class="r">30</td></tr>
+<tr><td class="r">6 decimal digits</td><td class="r">10⁻⁶</td><td class="r">60</td></tr>
+<tr><td class="r">10 decimal digits</td><td class="r">10⁻¹⁰</td><td class="r">100</td></tr>
+<tr><td class="r">15 decimal digits</td><td class="r">10⁻¹⁵</td><td class="r">150</td></tr></tbody></table></div>
+
+<p>Each extra decimal digit of precision costs about ten more T gates. That gentle growth is what makes digital quantum computing possible. Restricting ourselves to a tiny menu of gates costs a modest factor and nothing worse.</p>
+
+<div class="box note"><h4>Honest labels: universal does not mean efficient</h4>
+<p>Universality says that every operation <em>can</em> be built. It does not say every operation can be built <em>quickly</em>. A counting argument shows that almost all gates on <em>n</em> qubits need a number of elementary gates that grows exponentially with <em>n</em>.<sup class="c"><a href="#r10">10</a></sup> The quantum computations worth doing are the rare ones that can be assembled from a number of gates growing only polynomially. The whole art of quantum algorithms is the search for those.</p></div>
+
+<h3 id="s4-4-2"><span class="n">4.4.2</span>The Clifford group and the Gottesman–Knill theorem</h3>
+
+<p>Take the T gate away from the universal set and put the S gate in its place. The gates H, S and CNOT, with the Pauli gates that can be built from them, are called the <strong>Clifford gates</strong>, after the nineteenth-century English mathematician William Clifford.</p>
+
+<p>On one qubit, the Clifford gates have a simple description. Recall the six standard states at the ends of the three axes of the Bloch sphere. The Clifford gates are exactly the rotations that carry those six points onto one another: quarter turns and half turns about the axes, and their combinations. There are twenty-four of them, the same twenty-four ways one can pick up a cube and set it down again in the same place. However many Clifford gates are applied to a qubit that starts at a pole, it only ever hops among those six points.</p>
+
+<p>That sounds limited. But the Clifford gates include the Hadamard, which makes superpositions, and the CNOT, which makes entanglement. With them one can prepare Bell states and GHZ states of any size, and can run the teleportation circuit of Figure 4.4, which used nothing else. All the circuits of quantum error correction in Part IV are built from Clifford gates. A register of a thousand qubits, after a long Clifford circuit, can be in a state of enormous entanglement, with 2<sup>1000</sup> non-zero amplitudes.</p>
+
+<p>And yet such a circuit can be simulated on a laptop.</p>
+
+<p>This is the <strong>Gottesman–Knill theorem</strong>, established in 1998 by Daniel Gottesman, building on an observation of Emanuel Knill.<sup class="c"><a href="#r11">11</a></sup> It states that any circuit consisting only of Clifford gates, starting from qubits in |0⟩ and ending with ordinary measurements, can be simulated efficiently by an ordinary computer. Modern programs do it for thousands of qubits and millions of gates.</p>
+
+<p>How can that be, when the state has exponentially many amplitudes? Because for these particular states there is a far shorter description than the list of amplitudes. Take the Bell state. Instead of listing four amplitudes, one can say: "it is the state that is unchanged when an X gate is applied to both qubits, and also unchanged when a Z gate is applied to both". Those two statements pin it down completely. In general, a state reachable by Clifford gates on <em>n</em> qubits is pinned down by just <em>n</em> such statements, each naming a string of Pauli gates that leaves the state unchanged. When a Clifford gate is applied, each statement turns into another of the same kind by a simple rule. The simulator updates <em>n</em> short statements and never touches an amplitude.</p>
+
+<div class="box math"><h4>The mathematics: stabilizers</h4>
+<p>An operator P <em>stabilizes</em> a state |ψ⟩ if P|ψ⟩ = |ψ⟩. The Bell state |Φ⁺⟩ = (|00⟩ + |11⟩)/√2 is the unique state stabilized by both</p>
+<span class="eq">X⊗X&nbsp;&nbsp; and&nbsp;&nbsp; Z⊗Z</span>
+<p>A <em>stabilizer state</em> of <i>n</i> qubits is one fixed by <i>n</i> independent, mutually commuting strings of Pauli operators. A Clifford gate U is, by definition, one for which UPU† is again a Pauli string whenever P is. So if P stabilizes |ψ⟩, then UPU† stabilizes U|ψ⟩, and the description is updated in about <i>n</i>² simple steps per gate. Storing it takes about 2<i>n</i>² bits, against 2ⁿ amplitudes. This <em>stabilizer formalism</em> is the language of quantum error correction, and Chapter 17 develops it fully.</p></div>
+
+<p>The Gottesman–Knill theorem is the precise form of the warning given in Chapter 2. Superposition, interference and entanglement, even in vast amounts, are not sufficient for a quantum advantage. A computation can have all three and still be easy to imitate. Something further is needed.</p>
+
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="Three nested regions. The innermost holds the Pauli gates X, Y and Z. Around it are the Clifford gates, which add H, S and CNOT; circuits built only from these can be simulated efficiently on an ordinary computer. The outermost region adds the T gate and contains every possible quantum computation.">
+<rect x="14" y="14" width="652" height="252" rx="16" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.5"/>
+<rect x="34" y="70" width="430" height="176" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+<rect x="54" y="130" width="190" height="96" rx="12" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="34.0" y="44.0" font-size="14" fill="var(--warm)" text-anchor="start" font-weight="700" >Universal: Clifford gates + T</text><text x="300.0" y="44.0" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="400" >every quantum computation</text>
+<text x="54.0" y="100.0" font-size="14" fill="var(--accent)" text-anchor="start" font-weight="700" >Clifford gates: add H, S, CNOT</text><text x="54.0" y="118.0" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="400" >create superposition and entanglement</text>
+<text x="74.0" y="160.0" font-size="14" fill="var(--ink)" text-anchor="start" font-weight="700" >Pauli gates: X, Y, Z</text><text x="74.0" y="180.0" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="400" >half turns of the</text><text x="74.0" y="196.0" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="400" >Bloch sphere</text>
+<text x="270.0" y="168.0" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="400" >Bell and GHZ states,</text><text x="270.0" y="185.0" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="400" >teleportation, and all of</text><text x="270.0" y="202.0" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="400" >error correction live here</text>
+<text x="270.0" y="228.0" font-size="12.5" fill="var(--accent)" text-anchor="start" font-weight="700" >Simulable on a laptop</text>
+<text x="484.0" y="130.0" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="400" >Shor's algorithm,</text><text x="484.0" y="147.0" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="400" >quantum chemistry,</text><text x="484.0" y="164.0" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="400" >every known speed-up</text><text x="484.0" y="181.0" font-size="12" fill="var(--muted)" text-anchor="start" font-weight="400" >needs this outer region</text>
+<text x="14.0" y="290.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >Each region contains the one inside it.</text>
+</svg><figcaption><b>Figure 4.5.</b> Three families of gates. The Clifford gates are powerful enough to create any amount of entanglement, and still fall short of quantum computation. Adding the single gate T crosses the line.</figcaption></figure>
+
+<h3 id="s4-4-3"><span class="n">4.4.3</span>Why the T gate is the expensive one</h3>
+
+<p>The something further is the T gate, or any other gate outside the Clifford family. The T gate turns the Bloch sphere by an eighth of a revolution, and so carries the six standard points to places that are not among the six. One such step and the tidy bookkeeping of the previous section fails. The short description no longer exists, and the cost of simulating the circuit on an ordinary computer begins to climb, roughly doubling with every few T gates added.<sup class="c"><a href="#r12">12</a></sup> Physicists have taken to calling the property that the T gate supplies, and Clifford gates lack, by the informal name <strong>magic</strong>.</p>
+
+<p>There is an irony here that organises much of this book. On today's noisy machines, the T gate is the cheapest gate there is. It is a rotation about the vertical axis, done by adjusting a clock, costing no time and adding no error. The costly gates are the two-qubit ones.</p>
+
+<p>On a fault-tolerant machine, the costs are reversed. The methods of error correction that protect quantum information happen to make Clifford gates easy to perform on protected qubits. The same protection makes the T gate very hard: a theorem that we will meet in Chapter 22 says that no error-correcting code can make every gate of a universal set easy. The standard way out, devised by Sergey Bravyi and Alexei Kitaev in 2005,<sup class="c"><a href="#r13">13</a></sup> is to manufacture special resource states, called magic states, in dedicated regions of the machine, purify them at great expense, and consume one for each T gate. In designs for large quantum computers, these "magic-state factories" account for a large share of all the qubits.</p>
+
+<div class="tw"><table>
+<caption><b>Table 4.6.</b> What gates cost in the two eras of quantum computing.</caption>
+<thead><tr><th>Gate</th><th>On a noisy machine today (NISQ)</th><th>On a fault-tolerant machine (FTQC)</th></tr></thead><tbody>
+<tr><td>Z, S, T and other Z rotations</td><td>Free: done by adjusting the control clock</td><td>Z and S cheap. <b>T very expensive</b>: needs one distilled magic state each</td></tr>
+<tr><td>X, H and other one-qubit rotations</td><td>Cheap: one short pulse, error around 1 in 10,000 on good hardware</td><td>Cheap for Clifford gates. Arbitrary angles must be built from many T gates (Table 4.5)</td></tr>
+<tr><td>CNOT or CZ</td><td><b>The expensive gate</b>: slower, with the highest error rate</td><td>Moderately cheap</td></tr>
+<tr><td>How an algorithm's cost is counted</td><td>Number of two-qubit gates, and depth</td><td>Number of T gates</td></tr></tbody></table></div>
+
+<p>This is why the literature on large quantum algorithms speaks constantly of <strong>T count</strong>. When Chapter 25 estimates what it would take to factor a number used in encryption, or to simulate the nitrogenase cluster, the answer will be stated as so many billion T gates, and that number will decide the size of the machine. The three-qubit Toffoli gate of section 4.1, for example, on which all reversible arithmetic rests, costs seven T gates in its standard construction.</p>
+
+<h2 id="s4-5"><span class="n">4.5</span>The circuit model and its alternatives</h2>
+
+<p>Qubits, a universal set of gates applied in sequence, and measurement at the end: this is the <strong>circuit model</strong>, and it is the language of nearly all of this book. It is not the only way to organise a quantum computation. Several others have been proposed, and some suit particular hardware much better.</p>
+
+<div class="tw"><table>
+<caption><b>Table 4.7.</b> Models of quantum computation.</caption>
+<thead><tr><th>Model</th><th>How the computation proceeds</th><th>As powerful as the circuit model?</th><th>Natural home</th></tr></thead><tbody>
+<tr><td><b>Circuit model</b></td><td>A sequence of gates on qubits, then measurement</td><td>It is the standard</td><td>Superconducting circuits, ions, atoms, spins</td></tr>
+<tr><td><b>Measurement-based</b></td><td>Prepare one large entangled state first, then do nothing but measure single qubits, each measurement chosen according to earlier results</td><td>Yes<sup class="c"><a href="#r14">14</a></sup></td><td>Photons (Chapter 9)</td></tr>
+<tr><td><b>Adiabatic</b></td><td>Start in the lowest-energy state of a simple system and change the system slowly into one whose lowest-energy state encodes the answer</td><td>Yes, in its general form<sup class="c"><a href="#r15">15</a></sup></td><td>Mostly a theoretical tool</td></tr>
+<tr><td><b>Quantum annealing</b></td><td>A restricted, noisy version of the adiabatic idea, aimed at optimisation problems</td><td>Not known to be; no proven speed-up</td><td>Special-purpose machines (Chapter 30)</td></tr>
+<tr><td><b>Analog simulation</b></td><td>Build a controllable quantum system that obeys the same equations as the one to be studied, and watch it</td><td>No: limited to the systems it can imitate</td><td>Cold atoms, atom arrays (Chapters 8, 16)</td></tr>
+<tr><td><b>Topological</b></td><td>Move exotic particle-like objects around one another; the pattern of their paths is the computation</td><td>Yes, for suitable kinds of particle<sup class="c"><a href="#r16">16</a></sup></td><td>Proposed Majorana devices (Chapter 11)</td></tr></tbody></table></div>
+
+<p>The <strong>measurement-based</strong> model, proposed by Robert Raussendorf and Hans Briegel in 2001, is the most startling. All the entanglement is created at the start, in a standard state that has nothing to do with the problem. The entire computation then consists of measuring qubits one at a time. Each measurement destroys the qubit measured, so the resource state is consumed as the computation runs, which is why the scheme is also called one-way quantum computing. It is teleportation, repeated: each measurement pushes the information on to the next qubit and applies a gate to it in passing. The model matters because particles of light are easy to measure and very hard to make interact.</p>
+
+<p>The <strong>adiabatic</strong> model, put forward by Edward Farhi and colleagues in 2000, rests on a theorem of quantum mechanics: a system in its lowest-energy state will stay in the lowest-energy state if its circumstances are changed slowly enough. How slowly depends on the problem, and for hard problems the required time can grow exponentially. In 2004 it was proved that the general adiabatic model can do everything the circuit model can and no more. <strong>Quantum annealing</strong>, the technology of the first commercially sold quantum devices, is a restricted relative for which no such equivalence is known.</p>
+
+<p>For the models marked "yes" in the table, each can imitate the others with only a polynomial overhead. So the answer to "which problems can a quantum computer solve efficiently?" does not depend on which of them one has in mind. That makes it possible to ask the question once, for all of them.</p>
+
+<h2 id="s4-6"><span class="n">4.6</span>What quantum computers can and cannot do: BQP among the complexity classes</h2>
+
+<p>Chapter 1 introduced the class <strong>P</strong>: the problems an ordinary computer can solve in a number of steps that grows only polynomially with the size of the problem. The quantum counterpart is called <strong>BQP</strong>, for "bounded-error quantum polynomial time". It was defined in 1993 by Ethan Bernstein and Umesh Vazirani.<sup class="c"><a href="#r17">17</a></sup> A problem is in BQP if there is a quantum circuit, of size growing only polynomially with the size of the problem, that gives the right answer at least two times in three. The two-thirds is not a weakness: by running the circuit repeatedly and taking the majority answer, the chance of error can be made as small as one likes.</p>
+
+<p>BQP is the exact statement of "what a quantum computer is good for". Where does it sit among the problems we already know?</p>
+
+<figure><svg viewBox="0 0 680 370" role="img" aria-label="Diagram of complexity classes as overlapping regions. A large region PSPACE contains everything. Inside it, NP and BQP are two overlapping ovals, and P lies inside both. Factoring sits in the overlap of NP and BQP but outside P. The NP-complete problems sit in NP outside BQP. Simulating quantum systems sits in BQP outside NP.">
+<rect x="14" y="14" width="652" height="312" rx="20" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="34.0" y="42.0" font-size="12.5" fill="var(--muted)" text-anchor="start" font-weight="600" >PSPACE: solvable with a modest amount of memory, in any amount of time</text>
+<ellipse cx="265" cy="190" rx="215" ry="112" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.6" opacity=".8"/>
+<ellipse cx="435" cy="190" rx="205" ry="112" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.6" opacity=".7"/>
+<ellipse cx="350" cy="238" rx="74" ry="44" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/>
+<text x="160.0" y="142.0" font-size="18" fill="var(--green)" text-anchor="middle" font-weight="700" >NP</text><text x="160.0" y="160.0" font-size="11.5" fill="var(--green)" text-anchor="middle" font-weight="400" >answers easy to check</text>
+<text x="572.0" y="142.0" font-size="18" fill="var(--warm)" text-anchor="middle" font-weight="700" >BQP</text><text x="572.0" y="160.0" font-size="11.5" fill="var(--warm)" text-anchor="middle" font-weight="400" >easy for a quantum computer</text>
+<text x="350.0" y="234.0" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="700" >P</text><text x="350.0" y="252.0" font-size="11" fill="var(--ink)" text-anchor="middle" font-weight="400" >easy for any computer</text>
+<circle cx="350" cy="140" r="5" fill="var(--ink)"/><text x="350.0" y="126.0" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="600" >factoring</text>
+<circle cx="84" cy="200" r="5" fill="var(--ink)"/><text x="96.0" y="204.0" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600" >NP-complete problems</text><text x="96.0" y="221.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >scheduling, routing, packing</text>
+<circle cx="560" cy="200" r="5" fill="var(--ink)"/><text x="548.0" y="204.0" font-size="12.5" fill="var(--ink)" text-anchor="end" font-weight="600" >simulating</text><text x="548.0" y="221.0" font-size="12.5" fill="var(--ink)" text-anchor="end" font-weight="600" >quantum systems</text>
+<circle cx="350" cy="270" r="4" fill="var(--ink)"/><text x="360.0" y="274.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="400" >sorting</text>
+<text x="14.0" y="352.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >The picture most researchers believe. Not one of the boundaries shown has been proved to be a real separation.</text>
+</svg><figcaption><b>Figure 4.6.</b> The conjectured map of what is easy for which kind of computer. P is contained in both NP and BQP, and everything shown lies inside PSPACE. Those containments are proved. That the regions are genuinely different in the ways drawn is believed, on strong evidence, and unproved.</figcaption></figure>
+
+<p>Four statements about this map are known to be true.</p>
+
+<p><strong>A quantum computer can do everything an ordinary one can.</strong> P lies inside BQP. This is the lesson of the Toffoli gate in section 4.1.</p>
+
+<p><strong>A quantum computer cannot compute the uncomputable.</strong> There are problems, discovered by Turing in the same 1936 paper that defined the computer, that no ordinary computer can solve in any amount of time. A quantum computer cannot solve them either, because an ordinary computer can always simulate a quantum one, given long enough.</p>
+
+<p><strong>An ordinary computer can simulate a quantum one using little memory.</strong> BQP lies inside PSPACE. One might think that simulating <em>n</em> qubits requires storing 2<sup>n</sup> amplitudes. It does not: the amplitude of any single outcome can be computed by adding up the contributions of all the paths that lead to it, one at a time, re-using the same memory. This takes exponential time and only modest space. It is the path-by-path sum of Chapter 2 turned into a program.<sup class="c"><a href="#r18">18</a></sup></p>
+
+<p><strong>Nobody has proved that quantum computers are more powerful than ordinary ones.</strong> This is the statement that surprises people. To prove that BQP is strictly larger than P would settle, as a by-product, questions that have defeated mathematicians for half a century. What we have is evidence: problems such as factoring for which a fast quantum method is known and no fast ordinary method has been found despite centuries of trying.</p>
+
+<p>And there is one conjecture that matters more than any other for separating hope from hype.</p>
+
+<div class="box q">Quantum computers are not believed to solve NP-complete problems efficiently.</div>
+
+<p>The NP-complete problems are the hardest in NP, and include most of the famous hard problems of logistics and planning: the best route for a delivery fleet, the tightest packing, the optimal schedule. It is widely supposed, outside the field, that a quantum computer would dispose of these by trying all the possibilities at once. Section 2.4 explained why that picture is wrong, and in 1997 it was proved wrong in a precise sense. Charles Bennett, Ethan Bernstein, Gilles Brassard and Umesh Vazirani showed that a quantum computer searching among <em>N</em> possibilities with no structure to exploit must take at least about √<em>N</em> steps.<sup class="c"><a href="#r19">19</a></sup> That is a real saving over <em>N</em>, and Grover's algorithm achieves it. But the square root of an exponential is still an exponential. Unless these problems have hidden structure that nobody has yet found, a quantum computer will solve somewhat larger instances than an ordinary one and will not make them easy.</p>
+
+<p>Factoring is different, and the difference is instructive. Factoring is in NP, since a proposed factor is easy to check, but it is not believed to be among the hardest problems there. It has a great deal of special structure, a hidden periodic pattern, and Shor's algorithm is built to detect exactly that.</p>
+
+<div class="tw"><table>
+<caption><b>Table 4.8.</b> Where quantum computers help, and how firmly we know it. "Size" is the natural measure of each problem: digits for factoring, particles for simulation, items for searching.</caption>
+<thead><tr><th>Problem</th><th>Best known ordinary method</th><th>Best known quantum method</th><th>Advantage</th><th>How certain</th></tr></thead><tbody>
+<tr><td>Simulating a quantum system</td><td>Exponential in general</td><td>Polynomial</td><td>Exponential</td><td>Believed; the central case</td></tr>
+<tr><td>Factoring a number</td><td>Nearly exponential</td><td>Polynomial (Shor)</td><td>Nearly exponential</td><td>Rests on the unproved belief that factoring is hard</td></tr>
+<tr><td>Searching N unsorted items</td><td>N steps</td><td>√N steps (Grover)</td><td>Square root</td><td>Proved, and proved to be the best possible</td></tr>
+<tr><td>NP-complete problems</td><td>Exponential</td><td>Exponential, with at most a square-root saving known</td><td>Modest</td><td>Believed not to be efficiently solvable</td></tr>
+<tr><td>Sorting a list</td><td>About N log N comparisons</td><td>About N log N comparisons</td><td>None</td><td>Proved<sup class="c"><a href="#r20">20</a></sup></td></tr>
+<tr><td>Word processing, video, databases, the web</td><td>Fast already</td><td>No better</td><td>None</td><td>No reason to expect any</td></tr></tbody></table></div>
+
+<div class="box plain"><h4>In plain words</h4>
+<p>A quantum computer is not a faster computer. It is a computer with a different set of strengths. On a small number of problem types, chiefly those with a hidden pattern that interference can pick out, and above all the simulation of quantum matter itself, it is expected to be overwhelmingly better. On a wider range it offers a modest gain. On most everyday tasks it offers nothing. The economic case for building one rests on how valuable that first, small group of problems is, which is the subject of Part VI.</p></div>
+
+<div class="box note"><h4>Honest labels: where the strongest evidence comes from</h4>
+<p>The firmest results on quantum advantage concern artificial tasks. In 2018 Ran Raz and Avishay Tal proved that, relative to a suitable black box, there are problems a quantum computer solves efficiently that lie outside a very large family of classical complexity classes.<sup class="c"><a href="#r21">21</a></sup> And in 2011 Scott Aaronson and Alex Arkhipov showed that merely <em>sampling</em> the outputs of certain simple quantum experiments cannot be done efficiently on an ordinary computer unless a widely believed conjecture of complexity theory is false.<sup class="c"><a href="#r22">22</a></sup> Arguments of this second kind underlie the "quantum supremacy" experiments of Chapter 15. They are evidence that quantum computers are different in kind. They are not evidence about any particular useful problem.</p></div>
+
+<h2 id="s4-7"><span class="n">4.7</span>First algorithms: Deutsch–Jozsa, Bernstein–Vazirani, Simon</h2>
+
+<p>It is time to see an advantage produced, gate by gate. The four algorithms of this section were found between 1985 and 1994. None of them solves a problem anyone needs solved. Each was designed to isolate one question: is there any task at all, however contrived, at which a quantum computer provably does better? Between them they built the technique that Peter Shor then turned on a problem that mattered.</p>
+
+<h3 id="s4-7-1"><span class="n">4.7.1</span>The rules of the game: black boxes and queries</h3>
+
+<p>All four are stated in the same setting. We are handed a device, a <strong>black box</strong> or <strong>oracle</strong>, that computes some function <em>f</em>. We may give it an input and receive the output, and that is all: we may not look inside. We are promised something about <em>f</em>, and must find out some property of it. The cost of a method is the number of times it consults the box, the number of <strong>queries</strong>.</p>
+
+<p>This framework is artificial, but it has a great merit. In it, things can be <em>proved</em>. One can show beyond doubt that an ordinary computer needs so many queries, and exhibit a quantum circuit that needs fewer.</p>
+
+<p>A quantum computer needs the box in quantum form. Since every gate must be reversible, the box cannot simply replace the input by the output. It keeps the input and adds the output onto a second register. And because it is a quantum gate, it can be given a superposition of inputs and will answer for all of them, as linearity demands. Combined with phase kickback from section 4.3.4, this gives the form in which every one of these algorithms uses it: the box marks each input, within a superposition, with a plus or minus sign according to the value of the function there.</p>
+
+<div class="box math"><h4>The mathematics: the quantum oracle</h4>
+<p>For a function <i>f</i> with a one-bit output, the oracle is the unitary</p>
+<span class="eq">U<sub>f</sub> |x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩</span>
+<p>where ⊕ is addition modulo 2. With the second register in the state |−⟩, kickback gives</p>
+<span class="eq">U<sub>f</sub> |x⟩|−⟩ = (−1)<sup>f(x)</sup> |x⟩|−⟩</span>
+<p>so the value of <i>f</i> at <i>x</i> appears as the sign of the amplitude of |x⟩.</p></div>
+
+<h3 id="s4-7-2"><span class="n">4.7.2</span>Deutsch's algorithm: one question instead of two</h3>
+
+<p>The simplest case was posed by David Deutsch in the 1985 paper that defined the universal quantum computer, and brought to its modern form in 1998.<sup class="c"><a href="#r23">23</a></sup> The function takes a single bit and returns a single bit. There are only four such functions. Two of them are <em>constant</em>: they return the same value whatever the input. Two are <em>balanced</em>: they return 0 for one input and 1 for the other. We must decide which kind we have.</p>
+
+<p>An ordinary computer must ask twice. Knowing <em>f</em>(0) tells it nothing about whether <em>f</em>(1) is the same. A quantum computer asks once.</p>
+
+<figure><svg viewBox="0 0 680 164" role="img" aria-label="The circuit for Deutsch's algorithm. Two qubits start in zero and one. A Hadamard gate is applied to each. Both pass through the oracle for the function f. A second Hadamard is applied to the first qubit, which is then measured."><line x1="90" y1="48" x2="594.7" y2="48" stroke="var(--ink)" stroke-width="1.3"/><text x="82.0" y="53.0" font-size="14" fill="var(--ink)" text-anchor="end" font-weight="600" font-family="Georgia,serif" font-style="italic">|0⟩</text><line x1="90" y1="98" x2="656.0" y2="98" stroke="var(--ink)" stroke-width="1.3"/><text x="82.0" y="103.0" font-size="14" fill="var(--ink)" text-anchor="end" font-weight="600" font-family="Georgia,serif" font-style="italic">|1⟩</text><rect x="215.0" y="32" width="34" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="232.0" y="53.0" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" >H</text><rect x="215.0" y="82" width="34" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="232.0" y="103.0" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" >H</text><rect x="300.7" y="28" width="134.7" height="90" rx="7" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.5"/><text x="368.0" y="78.0" font-size="14" fill="var(--warm)" text-anchor="middle" font-weight="700" >oracle for f</text><rect x="487.0" y="32" width="34" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="504.0" y="53.0" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" >H</text><rect x="577.7" y="32" width="34" height="32" rx="5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><path d="M584.7,55 a10,10 0 0 1 20,0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><line x1="594.7" y1="55" x2="602.7" y2="40" stroke="var(--ink)" stroke-width="1.4"/><text x="232.0" y="144.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >superpose</text><text x="368.0" y="144.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >one question</text><text x="504.0" y="144.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >interfere</text><text x="594.7" y="144.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >read</text></svg><figcaption><b>Figure 4.7.</b> Deutsch's algorithm. The pattern of superpose, query, interfere and read is the pattern of every quantum algorithm that followed.</figcaption></figure>
+
+<p>Follow the top qubit. The first Hadamard puts it into an even superposition of 0 and 1. The box, consulted once, attaches to each of those two parts a sign determined by the function's value there. If the function is constant, the two signs are the same, and the qubit is in the state |+⟩, give or take an overall sign that does not matter. If the function is balanced, the signs differ, and the qubit is in |−⟩. Those two states are at opposite ends of an axis of the Bloch sphere and can be told apart perfectly. The second Hadamard turns |+⟩ into |0⟩ and |−⟩ into |1⟩, and the measurement reads the answer with certainty.</p>
+
+<div class="tw"><table>
+<caption><b>Table 4.9.</b> Deutsch's algorithm on each of the four possible functions.</caption>
+<thead><tr><th>Function</th><th>f(0)</th><th>f(1)</th><th>Kind</th><th>Signs attached to |0⟩ and |1⟩</th><th>State before final H</th><th>Measured</th></tr></thead><tbody>
+<tr><td>Always 0</td><td>0</td><td>0</td><td>Constant</td><td>+ , +</td><td>|+⟩</td><td>0</td></tr>
+<tr><td>Always 1</td><td>1</td><td>1</td><td>Constant</td><td>− , −</td><td>−|+⟩</td><td>0</td></tr>
+<tr><td>Copy the input</td><td>0</td><td>1</td><td>Balanced</td><td>+ , −</td><td>|−⟩</td><td>1</td></tr>
+<tr><td>Flip the input</td><td>1</td><td>0</td><td>Balanced</td><td>− , +</td><td>−|−⟩</td><td>1</td></tr></tbody></table></div>
+
+<p>Notice what the algorithm does <em>not</em> learn. At the end we know whether <em>f</em>(0) and <em>f</em>(1) are equal, and we know neither of them. The quantum computer has not evaluated the function twice in the time of once. It has extracted a single fact about the relationship between the two values, a fact that depends on both, and paid for it by learning nothing else. That is exactly what Holevo's bound permits: one qubit measured, one bit obtained. The gain was in choosing <em>which</em> bit.</p>
+
+<div class="box math"><h4>The mathematics: Deutsch's algorithm</h4>
+<p>Ignoring the second qubit, which stays in |−⟩ throughout:</p>
+<span class="eq">|0⟩ → (|0⟩ + |1⟩)/√2 → ((−1)<sup>f(0)</sup>|0⟩ + (−1)<sup>f(1)</sup>|1⟩)/√2</span>
+<p>After the final Hadamard, the amplitude of |0⟩ is ½[(−1)<sup>f(0)</sup> + (−1)<sup>f(1)</sup>], which is ±1 if <i>f</i> is constant and 0 if it is balanced. The two contributions reinforce in one case and cancel in the other. This is interference, deciding the answer.</p></div>
+
+<h3 id="s4-7-3"><span class="n">4.7.3</span>Deutsch–Jozsa: the same trick on many bits</h3>
+
+<p>Saving one query out of two is not much. In 1992 Deutsch and Richard Jozsa extended the idea to a function of <em>n</em> bits.<sup class="c"><a href="#r24">24</a></sup> The function is promised to be either constant, giving the same output for all 2<sup>n</sup> inputs, or balanced, giving 0 for exactly half the inputs and 1 for the other half. Which?</p>
+
+<p>The quantum circuit is the one in Figure 4.7 with <em>n</em> qubits on top in place of one: a Hadamard on each, one query, a Hadamard on each again, and measurement. If the function is constant, every qubit reads 0, with certainty. If it is balanced, at least one qubit reads 1, with certainty. One query, whatever the value of <em>n</em>.</p>
+
+<p>An ordinary computer that must be <em>certain</em> of its answer may be unlucky: it might see the same output for the first half of all the inputs, and still not know whether the function is constant or balanced with all its other values still to come. In the worst case it needs just over half of all the inputs, 2<sup>n−1</sup> + 1 queries. One against exponentially many.</p>
+
+<div class="box note"><h4>Honest labels</h4>
+<p>The exponential gap in Deutsch–Jozsa disappears if the ordinary computer is allowed a small chance of error. Try twenty inputs at random. If the function is balanced, the chance that all twenty give the same output is less than one in half a million. So an ordinary computer using random choices solves the problem to any practical standard of certainty in a couple of dozen queries. The Deutsch–Jozsa algorithm showed that quantum computers can beat ordinary ones at being <em>exactly</em> right. It did not show they can beat them in practice.</p></div>
+
+<p>It deserves its place in history all the same, for it was the first quantum algorithm ever run on real hardware: in 1998, on two qubits formed by atomic nuclei in a molecule, controlled by the techniques of magnetic resonance,<sup class="c"><a href="#r25">25</a></sup> and in 2003 on a single trapped ion.<sup class="c"><a href="#r26">26</a></sup></p>
+
+<h3 id="s4-7-4"><span class="n">4.7.4</span>Bernstein–Vazirani: reading a hidden number in one go</h3>
+
+<p>In 1993 Bernstein and Vazirani found a problem where the quantum advantage survives even against an ordinary computer that is allowed to use chance.<sup class="c"><a href="#r17">17</a></sup></p>
+
+<p>The box hides a secret string <em>s</em> of <em>n</em> bits. Given an input <em>x</em>, it looks at those positions where <em>s</em> has a 1, counts how many of them have a 1 in <em>x</em> as well, and reports whether that count is odd or even. The task is to find <em>s</em>.</p>
+
+<p>An ordinary computer has an obvious method. Ask about the input 100…0 and the answer is the first bit of <em>s</em>. Ask about 010…0 for the second, and so on. That takes <em>n</em> queries, and since each query yields one bit and <em>s</em> has <em>n</em> bits, no method, random or otherwise, can do better.</p>
+
+<p>The quantum computer asks once, and reads the whole of <em>s</em> off its qubits.</p>
+
+<figure><svg viewBox="0 0 680 264" role="img" aria-label="The Bernstein–Vazirani circuit for the hidden string 101. Three input qubits and one helper qubit each receive a Hadamard gate. The oracle consists of CNOT gates from the first and third input qubits onto the helper. Hadamard gates are applied again to the three input qubits, which are then measured and read 1, 0, 1."><line x1="90" y1="48" x2="606.0" y2="48" stroke="var(--ink)" stroke-width="1.3"/><text x="82.0" y="53.0" font-size="14" fill="var(--ink)" text-anchor="end" font-weight="600" font-family="Georgia,serif" font-style="italic">|0⟩</text><line x1="90" y1="98" x2="606.0" y2="98" stroke="var(--ink)" stroke-width="1.3"/><text x="82.0" y="103.0" font-size="14" fill="var(--ink)" text-anchor="end" font-weight="600" font-family="Georgia,serif" font-style="italic">|0⟩</text><line x1="90" y1="148" x2="606.0" y2="148" stroke="var(--ink)" stroke-width="1.3"/><text x="82.0" y="153.0" font-size="14" fill="var(--ink)" text-anchor="end" font-weight="600" font-family="Georgia,serif" font-style="italic">|0⟩</text><line x1="90" y1="198" x2="656.0" y2="198" stroke="var(--ink)" stroke-width="1.3"/><text x="82.0" y="203.0" font-size="14" fill="var(--ink)" text-anchor="end" font-weight="600" font-family="Georgia,serif" font-style="italic">|1⟩</text><rect x="181.0" y="32" width="34" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="198.0" y="53.0" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" >H</text><rect x="181.0" y="82" width="34" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="198.0" y="103.0" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" >H</text><rect x="181.0" y="132" width="34" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="198.0" y="153.0" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" >H</text><rect x="181.0" y="182" width="34" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="198.0" y="203.0" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" >H</text><line x1="334.0" y1="48" x2="334.0" y2="209" stroke="var(--ink)" stroke-width="1.5"/><circle cx="334.0" cy="48" r="5" fill="var(--ink)"/><circle cx="334.0" cy="198" r="11" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><line x1="323.0" y1="198" x2="345.0" y2="198" stroke="var(--ink)" stroke-width="1.5"/><line x1="334.0" y1="187" x2="334.0" y2="209" stroke="var(--ink)" stroke-width="1.5"/><line x1="402.0" y1="148" x2="402.0" y2="209" stroke="var(--ink)" stroke-width="1.5"/><circle cx="402.0" cy="148" r="5" fill="var(--ink)"/><circle cx="402.0" cy="198" r="11" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><line x1="391.0" y1="198" x2="413.0" y2="198" stroke="var(--ink)" stroke-width="1.5"/><line x1="402.0" y1="187" x2="402.0" y2="209" stroke="var(--ink)" stroke-width="1.5"/><rect x="521.0" y="32" width="34" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="538.0" y="53.0" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" >H</text><rect x="521.0" y="82" width="34" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="538.0" y="103.0" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" >H</text><rect x="521.0" y="132" width="34" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="538.0" y="153.0" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="700" >H</text><rect x="589.0" y="32" width="34" height="32" rx="5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><path d="M596.0,55 a10,10 0 0 1 20,0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><line x1="606.0" y1="55" x2="614.0" y2="40" stroke="var(--ink)" stroke-width="1.4"/><rect x="589.0" y="82" width="34" height="32" rx="5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><path d="M596.0,105 a10,10 0 0 1 20,0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><line x1="606.0" y1="105" x2="614.0" y2="90" stroke="var(--ink)" stroke-width="1.4"/><rect x="589.0" y="132" width="34" height="32" rx="5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><path d="M596.0,155 a10,10 0 0 1 20,0" fill="none" stroke="var(--ink)" stroke-width="1.4"/><line x1="606.0" y1="155" x2="614.0" y2="140" stroke="var(--ink)" stroke-width="1.4"/><text x="198.0" y="244.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >superpose</text><text x="368.0" y="244.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >oracle for s = 101</text><text x="538.0" y="244.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >interfere</text><text x="606.0" y="244.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >read 1, 0, 1</text></svg><figcaption><b>Figure 4.8.</b> The Bernstein–Vazirani algorithm for a three-bit secret, s = 101. The oracle consists of CNOT gates from just those qubits where the secret has a 1. After the final Hadamards, the three qubits are found in the state |101⟩: the secret itself.</figcaption></figure>
+
+<p>The explanation is phase kickback at its clearest. The helper qubit at the bottom is in the state |−⟩. Each CNOT inside the oracle has one of the upper qubits as its control and the helper as its target. By section 4.3.4, such a CNOT leaves the helper untouched and sends a phase flip back to its control. So each upper qubit where the secret has a 1 is turned from |+⟩ to |−⟩, and each where the secret has a 0 stays |+⟩. The final Hadamards convert |−⟩ to |1⟩ and |+⟩ to |0⟩. The secret has been written, bit by bit, into the qubits.</p>
+
+<div class="box plain"><h4>In plain words</h4>
+<p>The box was built to let its inputs act on the helper. Seen in a different basis, the same box lets the helper's state act back on the inputs, imprinting the secret wiring of the box onto them. The ordinary computer can only ask the box questions. The quantum computer, by choosing its basis, gets the box to show its own structure.</p></div>
+
+<h3 id="s4-7-5"><span class="n">4.7.5</span>Simon's algorithm: the first exponential advantage</h3>
+
+<p>The step that led directly to Shor was taken in 1994 by Daniel Simon.<sup class="c"><a href="#r27">27</a></sup> His problem again involves a hidden string <em>s</em>, but hidden in a subtler way. The function now returns a string of many bits, and it is promised to have a peculiar symmetry: two different inputs give the same output exactly when they differ by <em>s</em>, that is, when one can be turned into the other by flipping the bits at the positions where <em>s</em> has a 1. Every output therefore occurs for exactly two inputs. Find <em>s</em>.</p>
+
+<p>For an ordinary computer this is a search for a coincidence. It must keep trying inputs until two of them happen to give the same output. Like the well-known puzzle of how many people must be in a room before two share a birthday, the number of attempts needed is about the square root of the number of possible outputs. For inputs of <em>n</em> bits that is about 2<sup>n/2</sup> queries, and it can be proved that no ordinary method, even one using random choices and tolerating some chance of error, does essentially better.</p>
+
+<p>Simon's quantum method uses the familiar pattern. Superpose all inputs, query once, apply Hadamards, measure. This time the measurement does not give <em>s</em> directly. It gives a random string, but one that is guaranteed to stand in a certain relation to <em>s</em>: every string that would violate the relation has had its amplitude cancelled by interference. Each run of the circuit supplies one such clue. After about <em>n</em> runs there are enough clues to pin <em>s</em> down, by solving a small set of simultaneous equations on an ordinary computer.</p>
+
+<p>About <em>n</em> queries against about 2<sup>n/2</sup>. For a hundred-bit secret, that is a hundred or so against a million billion. This was the first problem for which a quantum computer was proved to need exponentially fewer queries than any ordinary method whatever, with no escape through randomness.</p>
+
+<div class="box math"><h4>The mathematics: the Hadamard transform and Simon's clue</h4>
+<p>Applying a Hadamard gate to each of <i>n</i> qubits in the basis state |x⟩ gives</p>
+<span class="eq">H<sup>⊗n</sup>|x⟩ = 2<sup>−n/2</sup> Σ<sub>z</sub> (−1)<sup>x·z</sup> |z⟩</span>
+<p>where x·z is the number of positions where both strings have a 1, taken modulo 2. In Simon's algorithm, after the query and a measurement of the output register, the input register is left in (|x₀⟩ + |x₀ ⊕ s⟩)/√2 for some x₀. Applying the Hadamards, the amplitude of |z⟩ is proportional to</p>
+<span class="eq">(−1)<sup>x₀·z</sup> + (−1)<sup>(x₀⊕s)·z</sup> = (−1)<sup>x₀·z</sup> [1 + (−1)<sup>s·z</sup>]</span>
+<p>which vanishes unless s·z = 0. Every measured z therefore satisfies s·z = 0, one linear equation in the bits of s. About <i>n</i> independent equations determine s.</p></div>
+
+<div class="tw"><table>
+<caption><b>Table 4.10.</b> The four early algorithms. Queries are counted for inputs of n bits.</caption>
+<thead><tr><th>Algorithm</th><th>Year</th><th>Ordinary queries, exact</th><th>Ordinary queries, with randomness</th><th>Quantum queries</th><th>What it established</th></tr></thead><tbody>
+<tr><td>Deutsch</td><td>1985</td><td>2</td><td>2</td><td>1</td><td>A quantum computer can do something in fewer steps</td></tr>
+<tr><td>Deutsch–Jozsa</td><td>1992</td><td>2<sup>n−1</sup> + 1</td><td>A few dozen</td><td>1</td><td>An exponential gap, but only for exact answers</td></tr>
+<tr><td>Bernstein–Vazirani</td><td>1993</td><td>n</td><td>n</td><td>1</td><td>A gap that survives randomness</td></tr>
+<tr class="hl"><td>Simon</td><td>1994</td><td>about 2<sup>n/2</sup></td><td>about 2<sup>n/2</sup></td><td>about n</td><td>An exponential gap that survives randomness</td></tr></tbody></table></div>
+
+<p>Peter Shor has said that Simon's paper was what set him on his way. Simon's problem is that of finding a hidden repeating pattern in a function, where "repeating" is understood in the bit-flipping arithmetic of strings. Shor asked whether the same could be done for a function that repeats in the ordinary arithmetic of numbers, with a hidden period. He found that it could, by replacing the Hadamard gates with a more general transformation, the quantum Fourier transform. And he knew that the problem of factoring a large number can be converted into exactly such a period-finding problem.<sup class="c"><a href="#r28">28</a></sup> Within a few months of Simon's result, quantum computing had its first application of consequence. Chapter 27 tells that story in full.</p>
+
+<h2 id="s4-8">The end of Part I</h2>
+
+<p>This chapter completes the first part of the book, and with it the whole theory of what a quantum computer is. It is worth setting out, in one view, what the four chapters have established.</p>
+
+<div class="tw"><table>
+<caption><b>Table 4.11.</b> Part I in summary.</caption>
+<thead><tr><th>Chapter</th><th>The question</th><th>The answer</th></tr></thead><tbody>
+<tr><td>1</td><td>What can ordinary computers not do?</td><td>Follow the exponentially large state of a quantum system, among other things. Faster chips will not change that.</td></tr>
+<tr><td>2</td><td>What are the rules of the quantum world?</td><td>Amplitudes that add and cancel, random measurement that disturbs, entanglement, no copying, and decoherence.</td></tr>
+<tr><td>3</td><td>What is the unit of quantum information?</td><td>The qubit: a point on a sphere. Many qubits need 2ⁿ amplitudes to describe and yield n bits when read.</td></tr>
+<tr><td>4</td><td>How does one compute with qubits?</td><td>With reversible gates. H, T and CNOT suffice for everything. The advantage is real, selective, and comes from arranging interference.</td></tr></tbody></table></div>
+
+<p>Everything so far has been done on paper, with perfect qubits and perfect gates. Not one such thing exists. Real qubits lose their states in a fraction of a second, and real gates miss their targets. Between the mathematics of Part I and a working machine stands the whole of experimental physics. The next part of the book goes into the laboratory.</p>
+
+<div class="brief"><h4>The chapter in brief</h4><ul>
+<li>A quantum gate is a short, controlled burst of reversible evolution, described by a unitary matrix. On most hardware it is a pulse applied to stationary qubits.</li>
+<li>Every single-qubit gate is a rotation of the Bloch sphere. The standard ones are X, Y, Z (half turns), H (creates superposition), S (quarter turn) and T (eighth of a turn).</li>
+<li>Two-qubit gates such as CNOT and CZ create entanglement. They are the slowest and least accurate operations on present hardware.</li>
+<li>Phase kickback writes the result of a computation into the sign of an amplitude, where it can interfere.</li>
+<li>H, T and CNOT form a universal set. By the Solovay–Kitaev theorem and its refinements, any rotation can be approximated to <em>d</em> decimal digits with about 10<em>d</em> T gates.</li>
+<li>Clifford gates (H, S, CNOT) create superposition and entanglement and yet can be simulated efficiently on an ordinary computer. The T gate supplies what they lack. It is nearly free on noisy machines and the dominant cost on fault-tolerant ones.</li>
+<li>BQP is the class of problems easy for a quantum computer. It contains P and lies inside PSPACE. Quantum computers are not believed to solve NP-complete problems efficiently, and no unconditional proof exists that they beat ordinary computers at all.</li>
+<li>The algorithms of Deutsch, Deutsch–Jozsa, Bernstein–Vazirani and Simon share one pattern: superpose, query, interfere, read. Simon's gave the first exponential advantage and led directly to Shor's.</li>
+</ul></div>
+
+<p><strong>What the next chapter must solve.</strong> We have been asking what a perfect qubit can do. Part II asks what a real one is. Before looking at any particular technology, Chapter 5 sets out the standard that all of them must meet: what a physical system needs in order to serve as a qubit at all, the numbers by which its quality is judged, and the forms that its failures take.</p>
+
+<h2 id="refs">Sources for this chapter</h2>
+<ol class="refs">
+<li id="r1">C. H. Bennett, "Logical reversibility of computation", <i>IBM Journal of Research and Development</i> 17, 525–532 (1973).</li>
+<li id="r2">T. Toffoli, "Reversible computing", in <i>Automata, Languages and Programming</i>, Lecture Notes in Computer Science 85, 632–644, Springer (1980).</li>
+<li id="r3">D. C. McKay, C. J. Wood, S. Sheldon, J. M. Chow and J. M. Gambetta, "Efficient Z gates for quantum computing", <i>Physical Review A</i> 96, 022330 (2017).</li>
+<li id="r4">D. Deutsch, "Quantum computational networks", <i>Proceedings of the Royal Society A</i> 425, 73–90 (1989).</li>
+<li id="r5">A. Barenco, C. H. Bennett, R. Cleve, D. P. DiVincenzo, N. Margolus, P. Shor, T. Sleator, J. A. Smolin and H. Weinfurter, "Elementary gates for quantum computation", <i>Physical Review A</i> 52, 3457–3467 (1995).</li>
+<li id="r6">D. Deutsch, A. Barenco and A. Ekert, "Universality in quantum computation", <i>Proceedings of the Royal Society A</i> 449, 669–677 (1995); S. Lloyd, "Almost any quantum logic gate is universal", <i>Physical Review Letters</i> 75, 346–349 (1995).</li>
+<li id="r7">P. O. Boykin, T. Mor, M. Pulver, V. Roychowdhury and F. Vatan, "A new universal and fault-tolerant quantum basis", <i>Information Processing Letters</i> 75, 101–107 (2000).</li>
+<li id="r8">A. Yu. Kitaev, "Quantum computations: algorithms and error correction", <i>Russian Mathematical Surveys</i> 52, 1191–1249 (1997); C. M. Dawson and M. A. Nielsen, "The Solovay–Kitaev algorithm", <i>Quantum Information and Computation</i> 6, 81–95 (2006).</li>
+<li id="r9">N. J. Ross and P. Selinger, "Optimal ancilla-free Clifford+T approximation of z-rotations", <i>Quantum Information and Computation</i> 16, 901–953 (2016).</li>
+<li id="r10">E. Knill, "Approximation by quantum circuits", arXiv:quant-ph/9508006 (1995).</li>
+<li id="r11">D. Gottesman, "The Heisenberg representation of quantum computers", arXiv:quant-ph/9807006 (1998); S. Aaronson and D. Gottesman, "Improved simulation of stabilizer circuits", <i>Physical Review A</i> 70, 052328 (2004).</li>
+<li id="r12">S. Bravyi and D. Gosset, "Improved classical simulation of quantum circuits dominated by Clifford gates", <i>Physical Review Letters</i> 116, 250501 (2016).</li>
+<li id="r13">S. Bravyi and A. Kitaev, "Universal quantum computation with ideal Clifford gates and noisy ancillas", <i>Physical Review A</i> 71, 022316 (2005).</li>
+<li id="r14">R. Raussendorf and H. J. Briegel, "A one-way quantum computer", <i>Physical Review Letters</i> 86, 5188–5191 (2001).</li>
+<li id="r15">E. Farhi, J. Goldstone, S. Gutmann and M. Sipser, "Quantum computation by adiabatic evolution", arXiv:quant-ph/0001106 (2000); D. Aharonov, W. van Dam, J. Kempe, Z. Landau, S. Lloyd and O. Regev, "Adiabatic quantum computation is equivalent to standard quantum computation", <i>SIAM Journal on Computing</i> 37, 166–194 (2007).</li>
+<li id="r16">A. Yu. Kitaev, "Fault-tolerant quantum computation by anyons", <i>Annals of Physics</i> 303, 2–30 (2003).</li>
+<li id="r17">E. Bernstein and U. Vazirani, "Quantum complexity theory", <i>SIAM Journal on Computing</i> 26, 1411–1473 (1997). First presented in 1993.</li>
+<li id="r18">L. M. Adleman, J. DeMarrais and M.-D. A. Huang, "Quantum computability", <i>SIAM Journal on Computing</i> 26, 1524–1540 (1997).</li>
+<li id="r19">C. H. Bennett, E. Bernstein, G. Brassard and U. Vazirani, "Strengths and weaknesses of quantum computing", <i>SIAM Journal on Computing</i> 26, 1510–1523 (1997).</li>
+<li id="r20">P. Høyer, J. Neerbek and Y. Shi, "Quantum complexities of ordered searching, sorting, and element distinctness", <i>Algorithmica</i> 34, 429–448 (2002).</li>
+<li id="r21">R. Raz and A. Tal, "Oracle separation of BQP and PH", <i>Proceedings of the 51st Annual ACM Symposium on Theory of Computing</i>, 13–23 (2019).</li>
+<li id="r22">S. Aaronson and A. Arkhipov, "The computational complexity of linear optics", <i>Proceedings of the 43rd Annual ACM Symposium on Theory of Computing</i>, 333–342 (2011).</li>
+<li id="r23">D. Deutsch, "Quantum theory, the Church–Turing principle and the universal quantum computer", <i>Proceedings of the Royal Society A</i> 400, 97–117 (1985); R. Cleve, A. Ekert, C. Macchiavello and M. Mosca, "Quantum algorithms revisited", <i>Proceedings of the Royal Society A</i> 454, 339–354 (1998).</li>
+<li id="r24">D. Deutsch and R. Jozsa, "Rapid solution of problems by quantum computation", <i>Proceedings of the Royal Society A</i> 439, 553–558 (1992).</li>
+<li id="r25">I. L. Chuang, L. M. K. Vandersypen, X. Zhou, D. W. Leung and S. Lloyd, "Experimental realization of a quantum algorithm", <i>Nature</i> 393, 143–146 (1998); J. A. Jones and M. Mosca, "Implementation of a quantum algorithm on a nuclear magnetic resonance quantum computer", <i>Journal of Chemical Physics</i> 109, 1648–1653 (1998).</li>
+<li id="r26">S. Gulde, M. Riebe, G. P. T. Lancaster, C. Becher, J. Eschner, H. Häffner, F. Schmidt-Kaler, I. L. Chuang and R. Blatt, "Implementation of the Deutsch–Jozsa algorithm on an ion-trap quantum computer", <i>Nature</i> 421, 48–50 (2003).</li>
+<li id="r27">D. R. Simon, "On the power of quantum computation", <i>SIAM Journal on Computing</i> 26, 1474–1483 (1997). First presented in 1994.</li>
+<li id="r28">P. W. Shor, "Algorithms for quantum computation: discrete logarithms and factoring", <i>Proceedings of the 35th Annual Symposium on Foundations of Computer Science</i>, 124–134 (1994).</li>
+<li id="r29">General reference for the whole chapter: M. A. Nielsen and I. L. Chuang, <i>Quantum Computation and Quantum Information</i>, Cambridge University Press (2000).</li>
+</ol>
+
+</article>
+<div class="pager"><a class="pv" href="chapter-03.html"><small>Previous</small>Chapter 3. The qubit</a><a class="nx" href="chapter-05.html"><small>Next</small>Chapter 5. What makes a good qubit</a></div>
+</main>
+</div>
+<footer><div class="in">
+  <p><strong>The Quantum Processor: From Noisy Qubits to Fault-Tolerant Machines</strong></p>
+  <p>Mainaksh NP Singh. M.Tech, National University of Singapore. B.Tech, National Institute of Technology, Hamirpur (HP).</p>
+  <p><strong>Copyright © 2026 Mainaksh NP Singh. All rights reserved.</strong> This chapter is copyrighted material. No part of it may be reproduced, stored, distributed or transmitted in any form or by any means without prior written permission, except for brief quotations with attribution.</p>
+  <p>Permissions, corrections and correspondence: <a href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a></p>
+</div></footer>
+<script>
+(function(){var p=document.getElementById('prog'),links=[].slice.call(document.querySelectorAll('.side a')),
+heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function tick(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;p.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+var cur=0;for(var i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<120)cur=i;}
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});}
+window.addEventListener('scroll',tick,{passive:true});tick();})();
+</script>
+<div id="protect-wm" aria-hidden="true"></div>
+<script id="protect-js">
+(function(){
+  var NOTICE='Copyright © 2026 Mainaksh NP Singh. All rights reserved. Copying, saving and printing of this book are not permitted.';
+  function stop(e){e.preventDefault();e.stopPropagation();return false;}
+  ['contextmenu','selectstart','dragstart','cut'].forEach(function(t){document.addEventListener(t,stop,true);});
+  document.addEventListener('copy',function(e){try{e.clipboardData.setData('text/plain',NOTICE);}catch(x){}e.preventDefault();},true);
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+    if(k==='f12'||k==='printscreen'||(m&&!e.shiftKey&&['c','x','s','p','u','a'].indexOf(k)>=0)||(m&&e.shiftKey&&['i','j','c','s','k'].indexOf(k)>=0)||(e.metaKey&&e.altKey&&['i','j','c','u'].indexOf(k)>=0)){return stop(e);}
+  },true);
+  window.addEventListener('beforeprint',function(){document.documentElement.setAttribute('data-printing','1');});
+  window.addEventListener('afterprint',function(){document.documentElement.removeAttribute('data-printing');});
+  setInterval(function(){var s=window.getSelection&&window.getSelection();if(s&&s.rangeCount&&!s.isCollapsed){s.removeAllRanges();}},400);
+})();
+</script>
+</body>
+</html>

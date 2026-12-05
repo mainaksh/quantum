@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary. Every term, defined once | The Quantum Processor</title>
+<meta name="description" content="Glossary of quantum computing: plain-language definitions of qubits, gates, noise, error-correcting codes, fault tolerance, algorithms and applications, each with a pointer to the chapter that explains it.">
+<style>
+:root{--paper:#faf7f1;--card:#fff;--ink:#1b1d2a;--muted:#5d6172;--line:#e2dccf;--accent:#2b3a8c;--accent-soft:#e8ebfa;
+--warm:#b4532a;--warm-soft:#fbeee6;--green:#1f7a5c;--green-soft:#e3f3ec;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#12131b;--card:#1a1c27;--ink:#ecebe6;--muted:#a2a6b8;--line:#2c2f3f;--accent:#9aa8ff;
+--accent-soft:#232848;--warm:#f0a078;--warm-soft:#3a251c;--green:#6fd0ab;--green-soft:#17332a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.16rem;line-height:1.72;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--warm);z-index:20}
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:.9rem}
+.bar .in{max-width:72rem;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;gap:1rem;height:3.4rem}
+.bar .brand{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.bar .where{color:var(--muted);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar a.nav{color:var(--muted);text-decoration:none;white-space:nowrap}.bar a.nav:hover{color:var(--accent)}
+.page{max-width:72rem;margin:0 auto;padding:0 1.25rem;display:grid;grid-template-columns:15rem minmax(0,46rem);gap:3.5rem;justify-content:center}
+@media (max-width:1000px){.page{grid-template-columns:minmax(0,46rem);gap:0}.side{display:none}}
+.side{position:sticky;top:4.4rem;align-self:start;max-height:calc(100vh - 5rem);overflow:auto;padding:2.5rem 0 2rem;font-family:var(--sans);font-size:.86rem;line-height:1.4}
+.side b{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--warm);margin-bottom:.7rem}
+.side a{display:block;color:var(--muted);text-decoration:none;padding:.28rem 0 .28rem .7rem;border-left:2px solid var(--line)}
+.side a.l3{padding-left:1.5rem;font-size:.82rem}
+.side a:hover,.side a.on{color:var(--accent);border-left-color:var(--accent)}
+header.ch{padding:3.5rem 0 1rem}
+.eyebrow{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);font-weight:600;display:block;margin-bottom:.6rem}
+h1{font-size:clamp(2.3rem,6vw,3.5rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 .8rem;font-weight:600}
+.deck{font-size:1.32rem;line-height:1.5;color:var(--muted);font-style:italic;margin:0 0 1.5rem}
+.meta{font-family:var(--sans);font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.7rem 0}
+h2{font-size:1.9rem;line-height:1.2;margin:3.6rem 0 .9rem;font-weight:600;letter-spacing:-.01em;padding-top:1.4rem;border-top:2px solid var(--ink)}
+h2 .n,h3 .n{font-family:var(--sans);color:var(--warm);font-size:.62em;font-weight:700;letter-spacing:.04em;margin-right:.6rem;vertical-align:.12em}
+h3{font-size:1.4rem;line-height:1.25;margin:2.6rem 0 .6rem;font-weight:600}
+h4{font-family:var(--sans);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .5rem;font-weight:700}
+p{margin:0 0 1.15rem}
+article>p:first-of-type::first-letter{font-size:3.6em;float:left;line-height:.85;padding:.08em .1em 0 0;font-weight:600;color:var(--accent)}
+sup.c{font-family:var(--sans);font-size:.62em;line-height:0}sup.c a{text-decoration:none;padding:0 .1em}
+.box{border-radius:.6rem;padding:1.15rem 1.3rem;margin:1.8rem 0;font-size:1.05rem;line-height:1.62;border:1px solid var(--line);background:var(--card)}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.plain{border-left:4px solid var(--green)}.box.plain h4{color:var(--green)}
+.box.math{border-left:4px solid var(--warm);background:var(--warm-soft);border-color:transparent;border-left-color:var(--warm)}.box.math h4{color:var(--warm)}
+.box.note{border-left:4px solid var(--accent);background:var(--accent-soft);border-color:transparent;border-left-color:var(--accent)}.box.note h4{color:var(--accent)}
+.box.q{background:none;border:0;border-left:4px solid var(--ink);border-radius:0;font-size:1.3rem;font-style:italic;padding:.3rem 0 .3rem 1.3rem}
+.eq{font-family:var(--mono);font-size:1rem;display:block;margin:.7rem 0;padding:.6rem .8rem;background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:.4rem;overflow-x:auto;white-space:nowrap}
+figure{margin:2.2rem 0;background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.1rem 1.1rem .9rem}
+figure svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+figcaption{font-family:var(--sans);font-size:.84rem;color:var(--muted);margin-top:.7rem;line-height:1.5}
+figcaption b{color:var(--ink)}
+.tw{overflow-x:auto;margin:2rem 0}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.92rem;line-height:1.45}
+caption{caption-side:top;text-align:left;font-size:.84rem;color:var(--muted);padding-bottom:.6rem}caption b{color:var(--ink)}
+th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--warm-soft)}
+.tl{list-style:none;margin:2rem 0;padding:0 0 0 1.2rem;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 1.15rem 1.2rem;font-size:1.02rem;line-height:1.5}
+.tl li::before{content:"";position:absolute;left:-1.62rem;top:.45rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.tl li.k::before{background:var(--warm);border-color:var(--warm)}
+.tl time{font-family:var(--sans);font-weight:700;font-size:.9rem;color:var(--accent);display:block}
+.flow{list-style:none;margin:2rem 0;padding:0;display:grid;gap:.5rem;font-family:var(--sans)}
+.flow li{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.75rem 1rem;display:grid;grid-template-columns:5.2rem 1fr;gap:.2rem 1rem;position:relative;font-size:.95rem;line-height:1.45}
+.flow li:not(:last-child)::after{content:"↓";position:absolute;left:2.2rem;bottom:-.95rem;color:var(--muted);z-index:1;font-size:.9rem}
+.flow .p{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:.15rem}
+.flow strong{font-family:var(--serif);font-size:1.08rem}
+.flow span.d{grid-column:2;color:var(--muted)}
+.flow .now{background:var(--warm-soft);border-color:var(--warm)}.flow .key{background:var(--accent-soft);border-color:var(--accent)}
+.brief{background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.4rem 1.5rem;margin:2rem 0}
+.brief ul{margin:0;padding-left:1.2rem}.brief li{margin-bottom:.55rem}
+.refs{font-family:var(--sans);font-size:.86rem;line-height:1.5;padding-left:1.6rem;color:var(--muted)}.refs li{margin-bottom:.5rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:3rem 0 0;font-family:var(--sans)}
+.pager a,.pager span{display:block;border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.1rem;text-decoration:none;color:var(--ink);background:var(--card)}
+.pager a:hover{border-color:var(--accent)}.pager small{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.pager .nx{text-align:right}.pager span{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:3.5rem;padding:2rem 0 3.5rem;font-family:var(--sans);font-size:.86rem;color:var(--muted);line-height:1.6}
+footer .in{max-width:46rem;margin:0 auto;padding:0 1.25rem}footer p{margin:.35rem 0}footer strong{color:var(--ink)}
+@media (max-width:600px){body{font-size:1.08rem}.flow li{grid-template-columns:1fr}.flow span.d{grid-column:1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar,.side,#prog,.pager{display:none}.page{display:block}}
+</style>
+<meta name="robots" content="index, follow, noarchive, noimageindex">
+<meta name="googlebot" content="noarchive">
+<style id="protect-css">
+html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,svg,a{-webkit-user-drag:none;user-drag:none}
+#protect-wm{position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Georgia,serif' font-size='17' fill='%23808080'>© 2026 Mainaksh NP Singh · do not copy</text></svg>");background-repeat:repeat}
+@media print{html body>*{display:none!important}html body::before{content:"Copyright © 2026 Mainaksh NP Singh. All rights reserved. Copying, saving and printing of this book are not permitted.";display:block!important;padding:3cm 2cm;font:16pt Georgia,serif;color:#000}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="bar"><div class="in">
+  <a class="brand" href="index.html">The Quantum Processor</a>
+  <span class="where">Glossary</span>
+  <a class="nav" href="index.html#contents">Contents</a>
+</div></div>
+<div class="page">
+<nav class="side" aria-label="Sections of this glossary">
+<b>In this glossary</b>
+<a class="l2" href="#sG-a">A</a>
+<a class="l2" href="#sG-b">B</a>
+<a class="l2" href="#sG-c">C</a>
+<a class="l2" href="#sG-d">D</a>
+<a class="l2" href="#sG-e">E</a>
+<a class="l2" href="#sG-f">F</a>
+<a class="l2" href="#sG-g">G</a>
+<a class="l2" href="#sG-h">H</a>
+<a class="l2" href="#sG-i">I</a>
+<a class="l2" href="#sG-j">J</a>
+<a class="l2" href="#sG-k">K</a>
+<a class="l2" href="#sG-l">L</a>
+<a class="l2" href="#sG-m">M</a>
+<a class="l2" href="#sG-n">N</a>
+<a class="l2" href="#sG-o">O</a>
+<a class="l2" href="#sG-p">P</a>
+<a class="l2" href="#sG-q">Q</a>
+<a class="l2" href="#sG-r">R</a>
+<a class="l2" href="#sG-s">S</a>
+<a class="l2" href="#sG-t">T</a>
+<a class="l2" href="#sG-u">U</a>
+<a class="l2" href="#sG-v">V</a>
+<a class="l2" href="#sG-w">W</a>
+<a class="l2" href="#sG-y">Y</a>
+<a class="l2" href="#sG-z">Z</a>
+<a class="l2" href="#sG-abbr">Abbreviations</a>
+</nav>
+<main>
+<header class="ch">
+  <span class="eyebrow">Back matter · Glossary</span>
+  <h1>Every term, defined once</h1>
+  <p class="deck">Plain-language definitions of the technical terms of the book, in alphabetical order, each with the chapter where it is explained.</p>
+  <div class="meta"><span>About 32 minutes to read</span><span>5,973 words</span><span>Edition of November 2026</span></div>
+</header>
+<article>
+
+<p>This glossary defines the technical terms of the book, each once and in plain words, and gives the chapter in which the term is explained. It has 325 entries and 24 cross-references. The definitions are meant to remind and to orient. They are short, and a short definition of a technical idea always leaves something out: the chapter named is where the idea is treated properly.</p>
+
+<p style="font-size:1.05em;line-height:2.1;word-spacing:.25em"><strong>Jump to:</strong> <a href="#sG-a" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">A</a> <a href="#sG-b" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">B</a> <a href="#sG-c" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">C</a> <a href="#sG-d" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">D</a> <a href="#sG-e" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">E</a> <a href="#sG-f" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">F</a> <a href="#sG-g" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">G</a> <a href="#sG-h" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">H</a> <a href="#sG-i" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">I</a> <a href="#sG-j" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">J</a> <a href="#sG-k" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">K</a> <a href="#sG-l" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">L</a> <a href="#sG-m" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">M</a> <a href="#sG-n" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">N</a> <a href="#sG-o" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">O</a> <a href="#sG-p" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">P</a> <a href="#sG-q" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">Q</a> <a href="#sG-r" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">R</a> <a href="#sG-s" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">S</a> <a href="#sG-t" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">T</a> <a href="#sG-u" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">U</a> <a href="#sG-v" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">V</a> <a href="#sG-w" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">W</a> <a href="#sG-y" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">Y</a> <a href="#sG-z" style="display:inline-block;min-width:1.5em;text-align:center;padding:0 .3em;border:1px solid var(--line);border-radius:5px;text-decoration:none">Z</a> <a href="#sG-abbr" style="display:inline-block;padding:0 .5em;border:1px solid var(--line);border-radius:5px;text-decoration:none">Abbreviations</a></p>
+
+<div class="box note"><h4>Honest labels: how this glossary was made</h4>
+<p>Chapters 17 to 32 each end with a table of their own vocabulary. The 218 entries that come from those tables are reproduced here word for word, so that the glossary cannot disagree with the chapters. The remaining 107 entries, mostly for the terms of Parts I to III, were written for this glossary. Where a term has two names, both are listed. Where two chapters define the same term, the earlier definition is given and both chapters are named.</p></div>
+
+<figure><svg viewBox="0 0 680 302" role="img" aria-label="The vocabulary of the book arranged as a stack of seven layers, from the quantum rules at the bottom, through physical qubits, operation, error correction, logical operations and algorithms, to applications at the top, with a few of the terms belonging to each layer."><text x="16.0" y="22.0" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="600" >The vocabulary as a stack: each layer is built on the one below</text><rect x="16" y="40" width="648" height="28" rx="6" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.4"/><text x="30.0" y="58.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >Applications</text><text x="170.0" y="58.0" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="400" >chemical accuracy · key agreement · amplitude estimation · quantum sensor</text><text x="650.0" y="58.0" font-size="10.5" fill="var(--warm)" text-anchor="end" font-weight="700" >Part VI</text><rect x="16" y="74" width="648" height="28" rx="6" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.4"/><text x="30.0" y="92.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >Algorithms</text><text x="170.0" y="92.0" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="400" >phase estimation · Shor's algorithm · Grover's algorithm · oracle</text><text x="650.0" y="92.0" font-size="10.5" fill="var(--warm)" text-anchor="end" font-weight="700" >Chapter 27</text><rect x="16" y="108" width="648" height="28" rx="6" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.4"/><text x="30.0" y="126.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >Logical operations</text><text x="170.0" y="126.0" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="400" >transversal gate · lattice surgery · magic state · T-count</text><text x="650.0" y="126.0" font-size="10.5" fill="var(--green)" text-anchor="end" font-weight="700" >Part V</text><rect x="16" y="142" width="648" height="28" rx="6" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.4"/><text x="30.0" y="160.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >Error correction</text><text x="170.0" y="160.0" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="400" >check · syndrome · decoder · distance · threshold · logical qubit</text><text x="650.0" y="160.0" font-size="10.5" fill="var(--green)" text-anchor="end" font-weight="700" >Part IV</text><rect x="16" y="176" width="648" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/><text x="30.0" y="194.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >Operation</text><text x="170.0" y="194.0" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="400" >gate · pulse · calibration · fidelity · benchmarking · mitigation</text><text x="650.0" y="194.0" font-size="10.5" fill="var(--accent)" text-anchor="end" font-weight="700" >Part III</text><rect x="16" y="210" width="648" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/><text x="30.0" y="228.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >Physical qubits</text><text x="170.0" y="228.0" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="400" >transmon · ion trap · Rydberg state · photon · spin · coherence time</text><text x="650.0" y="228.0" font-size="10.5" fill="var(--accent)" text-anchor="end" font-weight="700" >Part II</text><rect x="16" y="244" width="648" height="28" rx="6" fill="var(--card)" stroke="var(--muted)" stroke-width="1.4"/><text x="30.0" y="262.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >Quantum rules</text><text x="170.0" y="262.0" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="400" >superposition · amplitude · interference · entanglement · measurement</text><text x="650.0" y="262.0" font-size="10.5" fill="var(--ink)" text-anchor="end" font-weight="700" >Part I</text><text x="16.0" y="294.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >A reader meeting an unfamiliar term can usually place it in one of these layers first.</text></svg><figcaption><b>Figure G.1.</b> The vocabulary as a stack.</figcaption></figure>
+
+<figure><svg viewBox="0 0 680 252" role="img" aria-label="Bar chart of the number of glossary terms first explained in each part of the book: Part I, 38; Part II, 47; Part III, 21; Part IV, 58; Part V, 59; Part VI, 87; Part VII, 15."><text x="16.0" y="22.0" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="600" >Where the terms are first explained</text><text x="242.0" y="54.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Part I: Why a quantum computer</text><rect x="250" y="42" width="152.9" height="17" rx="3" fill="var(--accent)" opacity=".88"/><text x="408.9" y="55.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >38</text><text x="242.0" y="80.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Part II: The physical qubit</text><rect x="250" y="68" width="189.1" height="17" rx="3" fill="var(--accent)" opacity=".88"/><text x="445.1" y="81.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >47</text><text x="242.0" y="106.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Part III: Building the NISQ processor</text><rect x="250" y="94" width="84.5" height="17" rx="3" fill="var(--accent)" opacity=".88"/><text x="340.5" y="107.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >21</text><text x="242.0" y="132.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Part IV: Error correction</text><rect x="250" y="120" width="233.3" height="17" rx="3" fill="var(--green)" opacity=".88"/><text x="489.3" y="133.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >58</text><text x="242.0" y="158.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Part V: The fault-tolerant machine</text><rect x="250" y="146" width="237.4" height="17" rx="3" fill="var(--green)" opacity=".88"/><text x="493.4" y="159.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >59</text><text x="242.0" y="184.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Part VI: Algorithms and applications</text><rect x="250" y="172" width="350.0" height="17" rx="3" fill="var(--warm)" opacity=".88"/><text x="606.0" y="185.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >87</text><text x="242.0" y="210.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Part VII: The road ahead</text><rect x="250" y="198" width="60.3" height="17" rx="3" fill="var(--warm)" opacity=".88"/><text x="316.3" y="211.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >15</text><text x="16.0" y="242.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >Counted from this glossary. A term used in several chapters is counted where it first appears.</text></svg><figcaption><b>Figure G.2.</b> Terms by part of the book.</figcaption></figure>
+
+<h2 id="sG-a">A</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Active space</strong></td><td>The subset of a molecule's electrons and orbitals included in a calculation.</td><td class="r" style="white-space:nowrap"><a href="chapter-25.html">25</a>, <a href="chapter-28.html">28</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Active volume</strong></td><td>The part of the space-time volume in which operations are actually happening.</td><td class="r" style="white-space:nowrap"><a href="chapter-24.html">24</a>, <a href="chapter-25.html">25</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>AES</strong></td><td>The standard symmetric cipher.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Algorithm</strong></td><td>A precise recipe of steps for solving a problem.</td><td class="r" style="white-space:nowrap"><a href="chapter-01.html">1</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Algorithmic fault tolerance</strong></td><td>Using transversal gates with joint decoding so that one round of checks per gate suffices.</td><td class="r" style="white-space:nowrap"><a href="chapter-22.html">22</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Amplitude</strong></td><td>The complex number attached to each possible outcome in a quantum state. Its squared size is the probability of that outcome.</td><td class="r" style="white-space:nowrap"><a href="chapter-02.html">2</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Amplitude amplification</strong></td><td>Grover's method applied to any procedure with a small chance of success.</td><td class="r" style="white-space:nowrap"><a href="chapter-27.html">27</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Amplitude encoding</strong></td><td>Storing a list of numbers as the amplitudes of a quantum state.</td><td class="r" style="white-space:nowrap"><a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Amplitude estimation</strong></td><td>The quantum algorithm that estimates an average with quadratically fewer queries.</td><td class="r" style="white-space:nowrap"><a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Analog quantum simulator</strong></td><td>A controllable quantum system built to imitate another one directly, without breaking the evolution into gates.</td><td class="r" style="white-space:nowrap"><a href="chapter-16.html">16</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Ancilla</strong></td><td>See <em>Helper; ancilla; measure qubit</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Anharmonicity</strong></td><td>The difference between successive energy gaps of a circuit or atom, which lets two levels be addressed without disturbing the others.</td><td class="r" style="white-space:nowrap"><a href="chapter-06.html">6</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Ansatz</strong></td><td>The chosen form of a trial circuit, with adjustable parameters, in a variational algorithm.</td><td class="r" style="white-space:nowrap"><a href="chapter-16.html">16</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Anyon</strong></td><td>A particle-like excitation in a two-dimensional material whose exchange with another changes the state in ways impossible for ordinary particles.</td><td class="r" style="white-space:nowrap"><a href="chapter-11.html">11</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Architecture</strong></td><td>The organisation of a computer as its programmer sees it, as distinct from its implementation.</td><td class="r" style="white-space:nowrap"><a href="chapter-24.html">24</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>ASIC</strong></td><td>See <em>FPGA; ASIC</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Atom interferometer</strong></td><td>An instrument that splits and recombines the wave of an atom to measure acceleration or gravity.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-b">B</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Backlog</strong></td><td>Unprocessed data, growing if throughput is inadequate.</td><td class="r" style="white-space:nowrap"><a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Barren plateau</strong></td><td>The exponential flattening of the training landscape of large variational circuits.</td><td class="r" style="white-space:nowrap"><a href="chapter-16.html">16</a>, <a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Baseline</strong></td><td>The classical method with which a quantum result is compared.</td><td class="r" style="white-space:nowrap"><a href="chapter-32.html">32</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Basis</strong></td><td>A set of mutually exclusive states in terms of which any state can be written. Every measurement is made in some basis.</td><td class="r" style="white-space:nowrap"><a href="chapter-03.html">3</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Beam splitter</strong></td><td>An optical element that divides a beam of light, or the amplitude of a single photon, between two paths.</td><td class="r" style="white-space:nowrap"><a href="chapter-09.html">9</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Belief propagation</strong></td><td>Iterative passing of probabilities between qubits and checks.</td><td class="r" style="white-space:nowrap"><a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Bell pair</strong></td><td>See <em>Bell state; Bell pair</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Bell state; Bell pair</strong></td><td>One of four states of two qubits that are as entangled as two qubits can be.</td><td class="r" style="white-space:nowrap"><a href="chapter-03.html">3</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Bell's inequality</strong></td><td>A limit obeyed by every theory in which particles carry their own pre-set answers, and violated by entangled particles.</td><td class="r" style="white-space:nowrap"><a href="chapter-02.html">2</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Below threshold</strong></td><td>Logical error falling as the code is enlarged.</td><td class="r" style="white-space:nowrap"><a href="chapter-26.html">26</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Biased noise</strong></td><td>Noise in which one kind of error is much commoner than the other.</td><td class="r" style="white-space:nowrap"><a href="chapter-20.html">20</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Binding free energy</strong></td><td>The measure of how strongly a small molecule sticks to a protein.</td><td class="r" style="white-space:nowrap"><a href="chapter-28.html">28</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Bit</strong></td><td>The unit of classical information: 0 or 1.</td><td class="r" style="white-space:nowrap"><a href="chapter-01.html">1</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Bit flip; phase flip</strong></td><td>The errors X and Z.</td><td class="r" style="white-space:nowrap"><a href="chapter-17.html">17</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Bivariate bicycle code</strong></td><td>IBM's family of sparse codes with six-qubit checks on a wrapped grid.</td><td class="r" style="white-space:nowrap"><a href="chapter-20.html">20</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Bloch sphere</strong></td><td>The picture of a qubit's state as a point on a sphere, with 0 at the north pole and 1 at the south.</td><td class="r" style="white-space:nowrap"><a href="chapter-03.html">3</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Block encoding</strong></td><td>A unitary matrix containing a given matrix, scaled, in one corner.</td><td class="r" style="white-space:nowrap"><a href="chapter-27.html">27</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Bond dimension</strong></td><td>See <em>Tensor network; bond dimension</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Born rule</strong></td><td>The rule that the probability of an outcome is the squared size of its amplitude.</td><td class="r" style="white-space:nowrap"><a href="chapter-02.html">2</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Boson sampling</strong></td><td>Sampling from the pattern in which identical photons leave a network of beam splitters: a task believed hard for classical computers.</td><td class="r" style="white-space:nowrap"><a href="chapter-15.html">15</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Bosonic code</strong></td><td>A code that stores a qubit in the many levels of one oscillator.</td><td class="r" style="white-space:nowrap"><a href="chapter-20.html">20</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Braiding</strong></td><td>Moving anyons around one another, which in a topological quantum computer performs a gate.</td><td class="r" style="white-space:nowrap"><a href="chapter-11.html">11</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Branch-and-bound</strong></td><td>Exact search that discards whole families of solutions proven to be inferior.</td><td class="r" style="white-space:nowrap"><a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Break-even</strong></td><td>An encoded qubit performing better than the best physical qubit it is made from.</td><td class="r" style="white-space:nowrap"><a href="chapter-26.html">26</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-c">C</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Calibration</strong></td><td>Measuring and adjusting the control settings of every qubit and gate so that each does what is intended.</td><td class="r" style="white-space:nowrap"><a href="chapter-13.html">13</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Cat qubit</strong></td><td>A qubit whose two states are opposite oscillations of a field.</td><td class="r" style="white-space:nowrap"><a href="chapter-20.html">20</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>CCZ state</strong></td><td>A three-qubit magic state; one is consumed per Toffoli gate.</td><td class="r" style="white-space:nowrap"><a href="chapter-23.html">23</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Certificate</strong></td><td>A signed statement that a public key belongs to a named party.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Check; stabilizer</strong></td><td>A joint measurement that every code word passes.</td><td class="r" style="white-space:nowrap"><a href="chapter-17.html">17</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Chemical accuracy</strong></td><td>An energy error of about one kilocalorie per mole.</td><td class="r" style="white-space:nowrap"><a href="chapter-25.html">25</a>, <a href="chapter-28.html">28</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Circuit</strong></td><td>A sequence of gates and measurements applied to a set of qubits, drawn with one horizontal line per qubit and time running from left to right.</td><td class="r" style="white-space:nowrap"><a href="chapter-04.html">4</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Circuit QED</strong></td><td>Circuit quantum electrodynamics: superconducting qubits coupled to microwave resonators, which provides their control, coupling and readout.</td><td class="r" style="white-space:nowrap"><a href="chapter-06.html">6</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Classical</strong></td><td>Not quantum: describing ordinary bits, ordinary computers and the physics of everyday objects.</td><td class="r" style="white-space:nowrap"><a href="chapter-01.html">1</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Clifford gates</strong></td><td>Gates built from H, S and CNOT; they turn Pauli errors into Pauli errors.</td><td class="r" style="white-space:nowrap"><a href="chapter-04.html">4</a>, <a href="chapter-22.html">22</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Clifford hierarchy</strong></td><td>The classification of gates into levels: Pauli, Clifford, then T and Toffoli.</td><td class="r" style="white-space:nowrap"><a href="chapter-22.html">22</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Cluster state</strong></td><td>A large entangled state on which a computation can be carried out by measurements alone.</td><td class="r" style="white-space:nowrap"><a href="chapter-09.html">9</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>CNOT</strong></td><td>The controlled-NOT gate: it flips the target qubit if the control qubit is 1.</td><td class="r" style="white-space:nowrap"><a href="chapter-04.html">4</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Code space</strong></td><td>See <em>Code word; code space</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Code switching</strong></td><td>Moving protected information between two codes with different easy gates.</td><td class="r" style="white-space:nowrap"><a href="chapter-22.html">22</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Code word; code space</strong></td><td>An allowed state of the physical qubits; the set of all of them.</td><td class="r" style="white-space:nowrap"><a href="chapter-17.html">17</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Coherence</strong></td><td>The persistence of the definite phase relations in a superposition.</td><td class="r" style="white-space:nowrap"><a href="chapter-05.html">5</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Coherence time (T₂)</strong></td><td>The time over which a superposition loses its phase.</td><td class="r" style="white-space:nowrap"><a href="chapter-05.html">5</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Collapse</strong></td><td>The sudden change of a quantum state to match the outcome of a measurement.</td><td class="r" style="white-space:nowrap"><a href="chapter-02.html">2</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Compiler; transpiler</strong></td><td>The software that translates an algorithm into the gates, layout and timing a particular machine can execute.</td><td class="r" style="white-space:nowrap"><a href="chapter-13.html">13</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Concatenation</strong></td><td>One layer of protection built on top of another.</td><td class="r" style="white-space:nowrap"><a href="chapter-20.html">20</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Condition number</strong></td><td>The ratio of a matrix's largest to its smallest characteristic value.</td><td class="r" style="white-space:nowrap"><a href="chapter-27.html">27</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Configuration</strong></td><td>See <em>Orbital; configuration</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Connectivity</strong></td><td>Which pairs of qubits in a processor can interact directly.</td><td class="r" style="white-space:nowrap"><a href="chapter-05.html">5</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Cooper pair</strong></td><td>Two electrons bound together in a superconductor. The pairs carry the current that flows without resistance.</td><td class="r" style="white-space:nowrap"><a href="chapter-06.html">6</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Correlation, dynamic and strong</strong></td><td>Departure from the average picture: a small correction, or a qualitative failure.</td><td class="r" style="white-space:nowrap"><a href="chapter-28.html">28</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Coupled cluster</strong></td><td>A systematic, accurate method for weakly correlated molecules.</td><td class="r" style="white-space:nowrap"><a href="chapter-28.html">28</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Cross-entropy benchmarking (XEB)</strong></td><td>Estimating the fidelity of a random circuit by comparing the outcomes observed with the probabilities computed for them.</td><td class="r" style="white-space:nowrap"><a href="chapter-14.html">14</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Crossover</strong></td><td>The problem size or running time at which a quantum method overtakes a classical one.</td><td class="r" style="white-space:nowrap"><a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Crosstalk</strong></td><td>An operation on one qubit disturbing another.</td><td class="r" style="white-space:nowrap"><a href="chapter-05.html">5</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>CRQC</strong></td><td>Cryptographically relevant quantum computer: one able to break public-key methods in use.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Cryogenic electronics</strong></td><td>Control circuits that operate inside the refrigerator.</td><td class="r" style="white-space:nowrap"><a href="chapter-32.html">32</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Crypto-agility</strong></td><td>The ability to replace an algorithm without redesigning the system.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>CSS code</strong></td><td>A code whose checks are each purely X-type or purely Z-type.</td><td class="r" style="white-space:nowrap"><a href="chapter-17.html">17</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Cultivation</strong></td><td>Growing and repeatedly testing a single magic state within one patch.</td><td class="r" style="white-space:nowrap"><a href="chapter-23.html">23</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Cycle; round</strong></td><td>One complete measurement of all the checks.</td><td class="r" style="white-space:nowrap"><a href="chapter-19.html">19</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Cytochrome P450</strong></td><td>A family of iron-containing enzymes that oxidise foreign molecules.</td><td class="r" style="white-space:nowrap"><a href="chapter-28.html">28</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-d">D</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Data qubit</strong></td><td>A qubit that carries part of the encoded state.</td><td class="r" style="white-space:nowrap"><a href="chapter-19.html">19</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Decoder</strong></td><td>The classical program that infers the error from the syndromes.</td><td class="r" style="white-space:nowrap"><a href="chapter-17.html">17</a>, <a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Decoding graph</strong></td><td>Points for checks in space and time; lines for possible faults.</td><td class="r" style="white-space:nowrap"><a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Decoherence</strong></td><td>The loss of a qubit's quantum state through unwanted interaction with its surroundings.</td><td class="r" style="white-space:nowrap"><a href="chapter-05.html">5</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Degeneracy</strong></td><td>The existence of many equivalent explanations of the same events.</td><td class="r" style="white-space:nowrap"><a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Degenerate code</strong></td><td>One in which different errors have the same effect and need not be distinguished.</td><td class="r" style="white-space:nowrap"><a href="chapter-17.html">17</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Density functional theory</strong></td><td>The standard workhorse method, based on the electron density.</td><td class="r" style="white-space:nowrap"><a href="chapter-28.html">28</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Dephasing</strong></td><td>The loss of the phase of a superposition without any loss of energy.</td><td class="r" style="white-space:nowrap"><a href="chapter-05.html">5</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Dequantization</strong></td><td>Finding a classical algorithm that matches a quantum one under equal access to data.</td><td class="r" style="white-space:nowrap"><a href="chapter-27.html">27</a>, <a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Derivative</strong></td><td>A contract whose pay-out depends on the future value of something else.</td><td class="r" style="white-space:nowrap"><a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Detection event</strong></td><td>A check whose result differs from the previous round.</td><td class="r" style="white-space:nowrap"><a href="chapter-19.html">19</a>, <a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Detection probability</strong></td><td>The fraction of checks giving a detection event in a round.</td><td class="r" style="white-space:nowrap"><a href="chapter-19.html">19</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Detector error model</strong></td><td>The list of possible faults with their probabilities.</td><td class="r" style="white-space:nowrap"><a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Digital signature</strong></td><td>Proof, checkable by anyone, that a message comes from the holder of a private key.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Dilution refrigerator</strong></td><td>The machine that cools superconducting and spin processors to about a hundredth of a degree above absolute zero.</td><td class="r" style="white-space:nowrap"><a href="chapter-06.html">6</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Discrete logarithm</strong></td><td>Finding the exponent, given a number and its power.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Distance</strong></td><td>The number of qubits in the smallest logical operator.</td><td class="r" style="white-space:nowrap"><a href="chapter-17.html">17</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Distillation</strong></td><td>Producing a few good magic states from many poor ones.</td><td class="r" style="white-space:nowrap"><a href="chapter-23.html">23</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Distributed quantum computing</strong></td><td>Several quantum processors linked by entanglement to act as one.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>DiVincenzo criteria</strong></td><td>Five requirements that a physical system must meet to serve as a quantum computer.</td><td class="r" style="white-space:nowrap"><a href="chapter-05.html">5</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Donor</strong></td><td>An impurity atom, usually phosphorus, placed in silicon. Its electron or its nucleus can serve as a spin qubit.</td><td class="r" style="white-space:nowrap"><a href="chapter-10.html">10</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Dual-rail qubit</strong></td><td>A qubit stored as one excitation shared between two elements.</td><td class="r" style="white-space:nowrap"><a href="chapter-20.html">20</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Dynamical decoupling</strong></td><td>A sequence of pulses that reverses the effect of slowly varying noise and so extends coherence. The simplest case is the echo.</td><td class="r" style="white-space:nowrap"><a href="chapter-05.html">5</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-e">E</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Early fault tolerance</strong></td><td>The regime of small error-corrected machines, between the noisy era and application scale.</td><td class="r" style="white-space:nowrap"><a href="chapter-26.html">26</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Eastin–Knill theorem</strong></td><td>No error-detecting code has a universal set of transversal gates.</td><td class="r" style="white-space:nowrap"><a href="chapter-22.html">22</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Eigenstate; eigenvalue</strong></td><td>A state an operation leaves unchanged apart from a factor; the factor.</td><td class="r" style="white-space:nowrap"><a href="chapter-27.html">27</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Eigenvalue</strong></td><td>See <em>Eigenstate; eigenvalue</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Electronic-structure problem</strong></td><td>Finding the lowest energy of the electrons for fixed positions of the nuclei.</td><td class="r" style="white-space:nowrap"><a href="chapter-28.html">28</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Elliptic curve</strong></td><td>A set of points with an addition rule, used for compact public-key systems.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Embedding</strong></td><td>Treating a small region accurately inside a cheaper description of its surroundings.</td><td class="r" style="white-space:nowrap"><a href="chapter-28.html">28</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Encoding rate</strong></td><td>Logical qubits divided by physical qubits, k/n.</td><td class="r" style="white-space:nowrap"><a href="chapter-20.html">20</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Entanglement</strong></td><td>A joint state of two or more systems that cannot be described by giving the state of each separately.</td><td class="r" style="white-space:nowrap"><a href="chapter-02.html">2</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Entanglement swapping</strong></td><td>Joining two entangled pairs into one longer one by measuring the middle qubits.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Erasure</strong></td><td>An error at a known location.</td><td class="r" style="white-space:nowrap"><a href="chapter-20.html">20</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Erasure conversion</strong></td><td>Engineering a qubit so that its dominant error is flagged.</td><td class="r" style="white-space:nowrap"><a href="chapter-20.html">20</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Error budget</strong></td><td>The allowed probability of failure, divided among its sources.</td><td class="r" style="white-space:nowrap"><a href="chapter-25.html">25</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Error chain</strong></td><td>A connected line of errors, visible only at its ends.</td><td class="r" style="white-space:nowrap"><a href="chapter-19.html">19</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Error detection; post-selection</strong></td><td>Noticing errors and discarding the affected runs.</td><td class="r" style="white-space:nowrap"><a href="chapter-26.html">26</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Error mitigation</strong></td><td>Reducing the effect of noise on averaged results by extra runs and classical processing, without correcting the errors themselves.</td><td class="r" style="white-space:nowrap"><a href="chapter-16.html">16</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Exchange interaction</strong></td><td>The coupling between the spins of neighbouring electrons whose wavefunctions overlap, used for two-qubit gates in quantum dots.</td><td class="r" style="white-space:nowrap"><a href="chapter-10.html">10</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Expected running time</strong></td><td>Time per run divided by the probability that a run succeeds.</td><td class="r" style="white-space:nowrap"><a href="chapter-25.html">25</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Exponential growth</strong></td><td>Growth by a constant factor at each step, as in the 2ⁿ amplitudes of n qubits.</td><td class="r" style="white-space:nowrap"><a href="chapter-01.html">1</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Export control</strong></td><td>A legal restriction on selling a technology abroad.</td><td class="r" style="white-space:nowrap"><a href="chapter-32.html">32</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-f">F</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Factory</strong></td><td>The region of a processor where magic states are produced.</td><td class="r" style="white-space:nowrap"><a href="chapter-23.html">23</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Factory-limited; reaction-limited</strong></td><td>Running at the pace of the supply of magic states; at the pace of the control system.</td><td class="r" style="white-space:nowrap"><a href="chapter-25.html">25</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>FASQ</strong></td><td>Fault-tolerant application-scale quantum computing: Preskill's name for the eventual goal.</td><td class="r" style="white-space:nowrap"><a href="chapter-26.html">26</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Fault tolerance</strong></td><td>The design of every operation on encoded qubits so that the faults occurring during it do not spread beyond what the code can correct.</td><td class="r" style="white-space:nowrap"><a href="chapter-18.html">18</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Fault-tolerant gate</strong></td><td>A logical gate in which one faulty component causes at most a correctable number of errors.</td><td class="r" style="white-space:nowrap"><a href="chapter-22.html">22</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>FeMoco</strong></td><td>The iron–molybdenum cofactor of the enzyme nitrogenase.</td><td class="r" style="white-space:nowrap"><a href="chapter-25.html">25</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Fermi–Hubbard model</strong></td><td>The simplest model of interacting electrons on a lattice.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Fidelity</strong></td><td>The probability that a state is the one intended.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Fluxonium</strong></td><td>A superconducting qubit in which the junction is shunted by a large inductance, giving long coherence at low frequency.</td><td class="r" style="white-space:nowrap"><a href="chapter-06.html">6</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>FPGA; ASIC</strong></td><td>Reconfigurable and custom logic chips.</td><td class="r" style="white-space:nowrap"><a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Fusion</strong></td><td>A joint measurement of two photons that entangles the photons left behind: the basic operation of photonic quantum computing.</td><td class="r" style="white-space:nowrap"><a href="chapter-09.html">9</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Fusion-based computation</strong></td><td>The photonic design in which small entangled states are joined by destructive measurements.</td><td class="r" style="white-space:nowrap"><a href="chapter-24.html">24</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-g">G</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Gain</strong></td><td>The factor by which it does so.</td><td class="r" style="white-space:nowrap"><a href="chapter-26.html">26</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Gate</strong></td><td>An elementary operation on one or a few qubits.</td><td class="r" style="white-space:nowrap"><a href="chapter-04.html">4</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Gate teleportation</strong></td><td>Applying a gate to data by consuming a prepared state, using Clifford operations and a measurement.</td><td class="r" style="white-space:nowrap"><a href="chapter-23.html">23</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Gauge fixing</strong></td><td>Setting the gauge qubits by measurement, turning one code into another.</td><td class="r" style="white-space:nowrap"><a href="chapter-22.html">22</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Gauge qubits</strong></td><td>See <em>Subsystem code; gauge qubits</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Global phase; relative phase</strong></td><td>A phase factor multiplying the whole state, which has no observable effect; and a phase between the parts of a superposition, which does.</td><td class="r" style="white-space:nowrap"><a href="chapter-03.html">3</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Good code</strong></td><td>A family in which both k and d grow in proportion to n.</td><td class="r" style="white-space:nowrap"><a href="chapter-20.html">20</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Gravitational redshift</strong></td><td>The slowing of time deeper in a gravitational field.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Grid (GKP) state</strong></td><td>An oscillator state forming a regular lattice in position and momentum.</td><td class="r" style="white-space:nowrap"><a href="chapter-20.html">20</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Gross code</strong></td><td>The [[144, 12, 12]] member of that family.</td><td class="r" style="white-space:nowrap"><a href="chapter-20.html">20</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Grover's algorithm</strong></td><td>The quantum search among N unsorted items in about √N steps, where a classical search needs about N.</td><td class="r" style="white-space:nowrap"><a href="chapter-27.html">27</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-h">H</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Hadamard gate (H)</strong></td><td>The single-qubit gate that turns 0 into an equal superposition of 0 and 1, and back again.</td><td class="r" style="white-space:nowrap"><a href="chapter-04.html">4</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Hamiltonian</strong></td><td>The operator for the energy of a system, which governs its evolution.</td><td class="r" style="white-space:nowrap"><a href="chapter-27.html">27</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Hardware assumptions</strong></td><td>The error rate, speed and connectivity taken as given.</td><td class="r" style="white-space:nowrap"><a href="chapter-25.html">25</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Hartree</strong></td><td>The atomic unit of energy: 627.5 kilocalories per mole.</td><td class="r" style="white-space:nowrap"><a href="chapter-28.html">28</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Hartree–Fock; mean field</strong></td><td>The approximation in which each electron feels the average of the others.</td><td class="r" style="white-space:nowrap"><a href="chapter-28.html">28</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Harvest now, decrypt later</strong></td><td>Recording encrypted traffic for decryption when a CRQC exists.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Hash function</strong></td><td>A function producing a short fingerprint that cannot be reversed.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Heisenberg limit</strong></td><td>The best precision reachable with N entangled particles: 1/N.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Helium-3</strong></td><td>The rare isotope on which dilution refrigerators depend.</td><td class="r" style="white-space:nowrap"><a href="chapter-32.html">32</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Helper; ancilla; measure qubit</strong></td><td>An extra qubit used to carry out a check.</td><td class="r" style="white-space:nowrap"><a href="chapter-17.html">17</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Heuristic</strong></td><td>A method that works well in practice without a guarantee.</td><td class="r" style="white-space:nowrap"><a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Hidden subgroup problem</strong></td><td>The general problem of which period finding is a case.</td><td class="r" style="white-space:nowrap"><a href="chapter-27.html">27</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Hot and cold storage</strong></td><td>Logical qubits kept ready for use, and those packed away.</td><td class="r" style="white-space:nowrap"><a href="chapter-24.html">24</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Hybrid</strong></td><td>Using a classical and a post-quantum method together.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Hybrid computation</strong></td><td>One in which classical and quantum processors each do part of the work.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Hyperfine qubit</strong></td><td>A qubit stored in two levels of an atom or ion that are split by the interaction between its nucleus and its outer electron.</td><td class="r" style="white-space:nowrap"><a href="chapter-07.html">7</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-i">I</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Instruction set</strong></td><td>The list of fault-tolerant operations a machine offers.</td><td class="r" style="white-space:nowrap"><a href="chapter-24.html">24</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Interconnect</strong></td><td>A link that creates entanglement between modules.</td><td class="r" style="white-space:nowrap"><a href="chapter-24.html">24</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Interference</strong></td><td>The adding and cancelling of amplitudes, by which a quantum algorithm strengthens right answers and suppresses wrong ones.</td><td class="r" style="white-space:nowrap"><a href="chapter-02.html">2</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Ion trap</strong></td><td>A set of electrodes that holds charged atoms in a vacuum by electric fields.</td><td class="r" style="white-space:nowrap"><a href="chapter-07.html">7</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Ising model</strong></td><td>See <em>QUBO; Ising model</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-j">J</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Josephson junction</strong></td><td>Two superconductors separated by a thin insulating barrier: the non-linear element that turns a superconducting circuit into a qubit.</td><td class="r" style="white-space:nowrap"><a href="chapter-06.html">6</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-k">K</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Key agreement; key encapsulation</strong></td><td>Establishing a shared secret key over an open channel.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Key encapsulation</strong></td><td>See <em>Key agreement; key encapsulation</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-l">L</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Λ (lambda)</strong></td><td>The factor by which logical error falls when the code distance is raised by two.</td><td class="r" style="white-space:nowrap"><a href="chapter-32.html">32</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Laser cooling</strong></td><td>Slowing atoms or ions with light until they are nearly at rest.</td><td class="r" style="white-space:nowrap"><a href="chapter-07.html">7</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Latency</strong></td><td>Delay between the data and the answer.</td><td class="r" style="white-space:nowrap"><a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Lattice gauge theory</strong></td><td>A quantum field theory of forces placed on a grid for computation.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Lattice; learning with errors</strong></td><td>A regular grid of points; the problem of solving linear equations with small errors.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Lattice surgery</strong></td><td>Joining and splitting patches to perform logical operations.</td><td class="r" style="white-space:nowrap"><a href="chapter-19.html">19</a>, <a href="chapter-22.html">22</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Layer fidelity</strong></td><td>A benchmark that measures the error of a whole layer of two-qubit gates applied at once across a processor.</td><td class="r" style="white-space:nowrap"><a href="chapter-14.html">14</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>LDPC code; qLDPC</strong></td><td>A code in which each check involves few qubits and each qubit few checks.</td><td class="r" style="white-space:nowrap"><a href="chapter-20.html">20</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Leakage</strong></td><td>A qubit straying outside its two working states.</td><td class="r" style="white-space:nowrap"><a href="chapter-19.html">19</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Learning rate; Wright's law</strong></td><td>The fractional fall in unit cost with each doubling of production.</td><td class="r" style="white-space:nowrap"><a href="chapter-32.html">32</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Learning with errors</strong></td><td>See <em>Lattice; learning with errors</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Level 1, 2, 3</strong></td><td>Microsoft's classification: noisy; resilient, with useful logical qubits; at scale.</td><td class="r" style="white-space:nowrap"><a href="chapter-26.html">26</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Likelihood ratio</strong></td><td>How much more probable a piece of evidence is if a claim is true than if it is false.</td><td class="r" style="white-space:nowrap"><a href="chapter-32.html">32</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Local optimum</strong></td><td>A solution that no small change improves, though better ones exist.</td><td class="r" style="white-space:nowrap"><a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Logical counts</strong></td><td>The number of logical qubits and of non-Clifford gates in an algorithm.</td><td class="r" style="white-space:nowrap"><a href="chapter-25.html">25</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Logical memory</strong></td><td>The zone where idle logical qubits are stored densely.</td><td class="r" style="white-space:nowrap"><a href="chapter-24.html">24</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Logical operator</strong></td><td>An operation that changes the encoded information while passing every check.</td><td class="r" style="white-space:nowrap"><a href="chapter-17.html">17</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Logical processing unit</strong></td><td>The zone, or hardware, where logical operations are performed.</td><td class="r" style="white-space:nowrap"><a href="chapter-24.html">24</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Logical qubit</strong></td><td>A protected qubit, stored in the joint state of many physical ones.</td><td class="r" style="white-space:nowrap"><a href="chapter-17.html">17</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-m">M</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Magic state</strong></td><td>A state that, added to Clifford operations, makes them universal.</td><td class="r" style="white-space:nowrap"><a href="chapter-23.html">23</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Majorana zero mode</strong></td><td>A state at the end of a special superconducting wire, a pair of which would store a qubit non-locally. Its existence in real devices is disputed.</td><td class="r" style="white-space:nowrap"><a href="chapter-11.html">11</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Matching</strong></td><td>Pairing up detection events to infer the errors.</td><td class="r" style="white-space:nowrap"><a href="chapter-19.html">19</a>, <a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Max-Cut</strong></td><td>Dividing a network in two so as to cut the most links: the standard test problem.</td><td class="r" style="white-space:nowrap"><a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Maximum-likelihood decoding</strong></td><td>Choosing the likeliest class of explanations: the ideal.</td><td class="r" style="white-space:nowrap"><a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Mean field</strong></td><td>See <em>Hartree–Fock; mean field</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Measure qubit</strong></td><td>A qubit at the centre of a square, used to measure that square's check.</td><td class="r" style="white-space:nowrap"><a href="chapter-19.html">19</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Measurement</strong></td><td>The act of reading a qubit, which gives 0 or 1 at random with probabilities set by the amplitudes and leaves the qubit in the state found.</td><td class="r" style="white-space:nowrap"><a href="chapter-02.html">2</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Measurement-based computing</strong></td><td>Quantum computing carried out by a sequence of measurements on a previously prepared entangled state.</td><td class="r" style="white-space:nowrap"><a href="chapter-09.html">9</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Megaquop</strong></td><td>A machine able to perform about a million logical operations reliably.</td><td class="r" style="white-space:nowrap"><a href="chapter-25.html">25</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Megaquop, gigaquop, teraquop</strong></td><td>Machines able to run a million, a thousand million, a million million reliable quantum operations.</td><td class="r" style="white-space:nowrap"><a href="chapter-32.html">32</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Megaquop machine</strong></td><td>One able to perform about a million logical operations reliably.</td><td class="r" style="white-space:nowrap"><a href="chapter-26.html">26</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Merge; split</strong></td><td>Switching on, and off, the checks that join two patches.</td><td class="r" style="white-space:nowrap"><a href="chapter-22.html">22</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Mid-circuit measurement</strong></td><td>Measuring some qubits while the computation on the others continues: a requirement of error correction.</td><td class="r" style="white-space:nowrap"><a href="chapter-05.html">5</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Minimum gap</strong></td><td>The smallest energy difference met during an anneal, which sets the time required.</td><td class="r" style="white-space:nowrap"><a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Module</strong></td><td>A unit of hardware of the natural size for a platform.</td><td class="r" style="white-space:nowrap"><a href="chapter-24.html">24</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Mølmer–Sørensen gate</strong></td><td>The standard entangling gate for trapped ions, in which laser light couples two ions through their shared motion.</td><td class="r" style="white-space:nowrap"><a href="chapter-07.html">7</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Monte Carlo method</strong></td><td>Estimating an average by random sampling.</td><td class="r" style="white-space:nowrap"><a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Moore's law</strong></td><td>The observation that the number of components on a chip doubled about every two years for half a century.</td><td class="r" style="white-space:nowrap"><a href="chapter-01.html">1</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Mott insulator</strong></td><td>A solid kept from conducting by the repulsion between its electrons.</td><td class="r" style="white-space:nowrap"><a href="chapter-28.html">28</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Multiplexing</strong></td><td>Controlling or reading several qubits through one line.</td><td class="r" style="white-space:nowrap"><a href="chapter-32.html">32</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-n">N</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>[[n, k, d]]</strong></td><td>n physical qubits, k logical qubits, distance d.</td><td class="r" style="white-space:nowrap"><a href="chapter-17.html">17</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>National Quantum Mission</strong></td><td>India's programme for quantum technology, 2023–31.</td><td class="r" style="white-space:nowrap"><a href="chapter-32.html">32</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Native gate</strong></td><td>A gate that a given kind of hardware performs directly, as opposed to one assembled from others.</td><td class="r" style="white-space:nowrap"><a href="chapter-04.html">4</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>NISQ</strong></td><td>Noisy intermediate-scale quantum: the era, and the machines, of tens to thousands of physical qubits used without error correction.</td><td class="r" style="white-space:nowrap"><a href="chapter-15.html">15</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Nitrogenase; FeMoco</strong></td><td>The enzyme that fixes nitrogen; its iron–molybdenum centre.</td><td class="r" style="white-space:nowrap"><a href="chapter-28.html">28</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>No-cloning theorem</strong></td><td>The theorem that an unknown quantum state cannot be copied.</td><td class="r" style="white-space:nowrap"><a href="chapter-02.html">2</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Noise channel</strong></td><td>The mathematical description of what a given kind of noise does to a quantum state.</td><td class="r" style="white-space:nowrap"><a href="chapter-05.html">5</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>NV centre</strong></td><td>A defect in diamond, a nitrogen atom beside a missing carbon atom, whose spin serves as a qubit.</td><td class="r" style="white-space:nowrap"><a href="chapter-10.html">10</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-o">O</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>One-time pad</strong></td><td>A provably unbreakable cipher needing a key as long as the message.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Optical clock</strong></td><td>A clock that counts the oscillations of light in step with an atomic transition.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Optical tweezer</strong></td><td>A tightly focused laser beam that holds a single atom.</td><td class="r" style="white-space:nowrap"><a href="chapter-08.html">8</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Optimisation</strong></td><td>Finding the best of many possible choices, subject to constraints.</td><td class="r" style="white-space:nowrap"><a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Oracle; query</strong></td><td>A black box that evaluates a function; one use of it.</td><td class="r" style="white-space:nowrap"><a href="chapter-27.html">27</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Orbital; configuration</strong></td><td>A state one electron can occupy; an assignment of all the electrons to orbitals.</td><td class="r" style="white-space:nowrap"><a href="chapter-28.html">28</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Order, or period</strong></td><td>The number of steps after which the powers of a number, modulo N, repeat.</td><td class="r" style="white-space:nowrap"><a href="chapter-27.html">27</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-p">P</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>P, NP, BQP</strong></td><td>Problems quick to solve classically; quick to check; quick to solve on a quantum computer.</td><td class="r" style="white-space:nowrap"><a href="chapter-27.html">27</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Partial fault tolerance</strong></td><td>Protecting some operations fully and others only by detection.</td><td class="r" style="white-space:nowrap"><a href="chapter-26.html">26</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Patch</strong></td><td>One piece of surface code holding one logical qubit.</td><td class="r" style="white-space:nowrap"><a href="chapter-19.html">19</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Pauli frame</strong></td><td>The running record of corrections, kept in software.</td><td class="r" style="white-space:nowrap"><a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Pauli operators</strong></td><td>I, X, Y and Z, and strings of them.</td><td class="r" style="white-space:nowrap"><a href="chapter-17.html">17</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Pauli-based computation</strong></td><td>Computing with joint Pauli measurements and magic states alone.</td><td class="r" style="white-space:nowrap"><a href="chapter-22.html">22</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Peer review</strong></td><td>Scrutiny of a paper by independent experts before publication.</td><td class="r" style="white-space:nowrap"><a href="chapter-32.html">32</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Phase</strong></td><td>The angle of a complex amplitude. Differences of phase between amplitudes are what interference depends on.</td><td class="r" style="white-space:nowrap"><a href="chapter-02.html">2</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Phase estimation</strong></td><td>A procedure that reads the phase an operation gives to one of its eigenstates.</td><td class="r" style="white-space:nowrap"><a href="chapter-27.html">27</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Phase flip</strong></td><td>See <em>Bit flip; phase flip</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Phonon</strong></td><td>A quantum of vibration, such as the shared motion of ions in a trap.</td><td class="r" style="white-space:nowrap"><a href="chapter-07.html">7</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Photon</strong></td><td>A quantum of light.</td><td class="r" style="white-space:nowrap"><a href="chapter-09.html">9</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Physical qubit</strong></td><td>An actual device: an atom, an ion, a circuit.</td><td class="r" style="white-space:nowrap"><a href="chapter-17.html">17</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Plaquette</strong></td><td>One square of the board: a check on four data qubits, or two at the rim.</td><td class="r" style="white-space:nowrap"><a href="chapter-19.html">19</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Post-quantum cryptography</strong></td><td>Public-key methods on classical computers, believed safe against quantum attack.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Post-selection</strong></td><td>Discarding attempts in which an error was detected.</td><td class="r" style="white-space:nowrap"><a href="chapter-23.html">23</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Pre-decoder</strong></td><td>A fast simple first stage that handles the easy events.</td><td class="r" style="white-space:nowrap"><a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Preprint</strong></td><td>A paper made public before review by other experts.</td><td class="r" style="white-space:nowrap"><a href="chapter-32.html">32</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Product formula; Trotter step</strong></td><td>Simulation by short alternating slices; one round of slices.</td><td class="r" style="white-space:nowrap"><a href="chapter-27.html">27</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Public-key cryptography</strong></td><td>Methods using a published key and a private key.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Pulse</strong></td><td>A shaped burst of microwaves or laser light that performs a gate.</td><td class="r" style="white-space:nowrap"><a href="chapter-13.html">13</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Purification</strong></td><td>Distilling one good entangled pair from several poor ones.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-q">Q</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>QAOA</strong></td><td>The quantum approximate optimisation algorithm: a variational circuit that alternates two kinds of layer to seek good solutions of an optimisation problem.</td><td class="r" style="white-space:nowrap"><a href="chapter-16.html">16</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>QCCD</strong></td><td>The trapped-ion architecture in which ions are moved between zones.</td><td class="r" style="white-space:nowrap"><a href="chapter-07.html">7</a>, <a href="chapter-24.html">24</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>QLDPC</strong></td><td>See <em>LDPC code; qLDPC</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>QRAM</strong></td><td>A hypothetical memory that returns stored data in superposition.</td><td class="r" style="white-space:nowrap"><a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>QSVT</strong></td><td>Quantum singular value transformation: applying a polynomial to a block-encoded matrix.</td><td class="r" style="white-space:nowrap"><a href="chapter-27.html">27</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Quantum advantage</strong></td><td>Loosely, a quantum computer doing something a classical one cannot do in reasonable time. In the strict sense, doing something useful.</td><td class="r" style="white-space:nowrap"><a href="chapter-15.html">15</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Quantum annealing</strong></td><td>Optimisation by slowly changing a quantum system so that it stays in its lowest-energy state.</td><td class="r" style="white-space:nowrap"><a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Quantum data</strong></td><td>Data that exist as quantum states, such as the output of a quantum sensor or simulator.</td><td class="r" style="white-space:nowrap"><a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Quantum dot</strong></td><td>A region of semiconductor small enough to trap a single electron.</td><td class="r" style="white-space:nowrap"><a href="chapter-10.html">10</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Quantum Fourier transform</strong></td><td>The Fourier transform applied to the amplitudes of a register.</td><td class="r" style="white-space:nowrap"><a href="chapter-27.html">27</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Quantum key distribution</strong></td><td>Agreeing a key with single photons, so that eavesdropping is detectable.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Quantum repeater</strong></td><td>A station with a quantum memory that extends entanglement by swapping, without being trusted.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Quantum sensor</strong></td><td>A device that uses a quantum system, coherence or entanglement to measure something.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Quantum supremacy</strong></td><td>A quantum machine performing some task, useful or not, beyond the reach of existing classical computers. Also called beyond-classical computation.</td><td class="r" style="white-space:nowrap"><a href="chapter-15.html">15</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Quantum volume</strong></td><td>A single-number benchmark: the largest square circuit, as many layers as qubits, that a machine runs successfully.</td><td class="r" style="white-space:nowrap"><a href="chapter-14.html">14</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Quantum-inspired</strong></td><td>A classical algorithm suggested by a quantum one.</td><td class="r" style="white-space:nowrap"><a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Quasiparticle</strong></td><td>A loose electron in a superconductor, produced when a pair is broken.</td><td class="r" style="white-space:nowrap"><a href="chapter-19.html">19</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Qubit</strong></td><td>The unit of quantum information: a system with two basis states, 0 and 1, that can be in any superposition of them.</td><td class="r" style="white-space:nowrap"><a href="chapter-03.html">3</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Qubitization</strong></td><td>The construction of a walk operator from a block encoding.</td><td class="r" style="white-space:nowrap"><a href="chapter-27.html">27</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>QUBO; Ising model</strong></td><td>Optimisation over yes-or-no variables taken singly and in pairs; the same thing written as interacting magnets.</td><td class="r" style="white-space:nowrap"><a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Quench</strong></td><td>A sudden change in the conditions of a quantum system, after which its evolution is followed.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Query</strong></td><td>See <em>Oracle; query</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Quop</strong></td><td>A quantum operation: a unit of circuit size, about one logical qubit for one layer.</td><td class="r" style="white-space:nowrap"><a href="chapter-26.html">26</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-r">R</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Ramsey sequence</strong></td><td>Superpose, wait, convert phase to probability, measure.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Random circuit sampling</strong></td><td>Running a randomly chosen circuit and recording its outputs: the task used in the first claims of computation beyond classical reach.</td><td class="r" style="white-space:nowrap"><a href="chapter-15.html">15</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Randomized benchmarking</strong></td><td>Estimating the average error per gate from the decay of success with the length of random gate sequences.</td><td class="r" style="white-space:nowrap"><a href="chapter-14.html">14</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Reaction time</strong></td><td>Delay from a logical measurement to action on its corrected result.</td><td class="r" style="white-space:nowrap"><a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Reaction-limited</strong></td><td>See <em>Factory-limited; reaction-limited</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Readout</strong></td><td>The measurement of a qubit at the end of, or during, a computation.</td><td class="r" style="white-space:nowrap"><a href="chapter-05.html">5</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Relative phase</strong></td><td>See <em>Global phase; relative phase</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Relaxation time (T₁)</strong></td><td>The time over which a qubit in the state 1 loses its energy and falls to 0.</td><td class="r" style="white-space:nowrap"><a href="chapter-05.html">5</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Replication</strong></td><td>Repetition of a result by a different group.</td><td class="r" style="white-space:nowrap"><a href="chapter-32.html">32</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Residue arithmetic</strong></td><td>Computing with the remainders of a number in place of the number.</td><td class="r" style="white-space:nowrap"><a href="chapter-25.html">25</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Resonator</strong></td><td>A structure that holds an electromagnetic field oscillating at a particular frequency. Also called a cavity.</td><td class="r" style="white-space:nowrap"><a href="chapter-06.html">6</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Resource estimate</strong></td><td>A calculation of the physical qubits and time needed to solve a stated problem.</td><td class="r" style="white-space:nowrap"><a href="chapter-25.html">25</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Resource state</strong></td><td>A small entangled group of photons, the raw material of a fusion-based machine.</td><td class="r" style="white-space:nowrap"><a href="chapter-24.html">24</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Reversible</strong></td><td>Able to be undone. Every quantum gate is reversible; a measurement is not.</td><td class="r" style="white-space:nowrap"><a href="chapter-04.html">4</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Roadmap</strong></td><td>An organisation's published plan: a statement of intent.</td><td class="r" style="white-space:nowrap"><a href="chapter-26.html">26</a>, <a href="chapter-32.html">32</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Rotation gate</strong></td><td>A gate that turns the Bloch sphere through a chosen angle about a chosen axis.</td><td class="r" style="white-space:nowrap"><a href="chapter-04.html">4</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Round</strong></td><td>See <em>Cycle; round</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Routing space</strong></td><td>Physical qubits kept free so that distant patches can be joined.</td><td class="r" style="white-space:nowrap"><a href="chapter-24.html">24</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>RSA</strong></td><td>The public-key system based on factoring.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Rydberg blockade</strong></td><td>The effect by which one atom in a Rydberg state prevents its neighbours from being excited: the basis of neutral-atom gates.</td><td class="r" style="white-space:nowrap"><a href="chapter-08.html">8</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Rydberg state</strong></td><td>A state of an atom in which one electron is excited to a very large orbit, making the atom interact strongly with others.</td><td class="r" style="white-space:nowrap"><a href="chapter-08.html">8</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-s">S</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Sample-based quantum diagonalisation</strong></td><td>A hybrid method in which a quantum processor proposes configurations and a classical computer solves within them.</td><td class="r" style="white-space:nowrap"><a href="chapter-28.html">28</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Shor's algorithm</strong></td><td>The quantum algorithm that finds the prime factors of a large number in a time that grows only as a power of its length.</td><td class="r" style="white-space:nowrap"><a href="chapter-27.html">27</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Sign problem</strong></td><td>The failure of Monte Carlo sampling when the quantities sampled are not all positive.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Simulated annealing</strong></td><td>Optimisation by random changes with a gradually falling tolerance for worsening.</td><td class="r" style="white-space:nowrap"><a href="chapter-30.html">30</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Soft information</strong></td><td>The confidence of a measurement, as well as its outcome.</td><td class="r" style="white-space:nowrap"><a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Space-time volume</strong></td><td>Qubits multiplied by time: the overall cost of a computation.</td><td class="r" style="white-space:nowrap"><a href="chapter-23.html">23</a>, <a href="chapter-24.html">24</a>, <a href="chapter-25.html">25</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>SPAM</strong></td><td>State preparation and measurement: the errors made in starting and in reading a computation.</td><td class="r" style="white-space:nowrap"><a href="chapter-05.html">5</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Spin</strong></td><td>The intrinsic angular momentum of a particle. An electron's spin has two states, up and down, which form a natural qubit.</td><td class="r" style="white-space:nowrap"><a href="chapter-10.html">10</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Split</strong></td><td>See <em>Merge; split</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Squeezed light</strong></td><td>Light whose noise is reduced in one variable at the expense of another.</td><td class="r" style="white-space:nowrap"><a href="chapter-09.html">9</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Squeezed state</strong></td><td>A state with reduced quantum noise in one quantity and increased noise in another.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Stabilizer</strong></td><td>See <em>Check; stabilizer</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Standard quantum limit</strong></td><td>The precision reachable with N independent particles: 1/√N.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>STAR architecture</strong></td><td>A partially fault-tolerant design with protected Clifford gates and directly made small rotations.</td><td class="r" style="white-space:nowrap"><a href="chapter-26.html">26</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>State injection</strong></td><td>Encoding an unprotected physical state as the content of a logical qubit.</td><td class="r" style="white-space:nowrap"><a href="chapter-23.html">23</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>State vector</strong></td><td>The list of amplitudes that describes a quantum system completely.</td><td class="r" style="white-space:nowrap"><a href="chapter-03.html">3</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>String breaking</strong></td><td>The snapping of the force field between two confined particles, creating a new pair.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Subsystem code; gauge qubits</strong></td><td>A code with unused logical qubits that may be set freely.</td><td class="r" style="white-space:nowrap"><a href="chapter-22.html">22</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Superconductivity</strong></td><td>The flow of electric current without resistance in certain materials below a critical temperature.</td><td class="r" style="white-space:nowrap"><a href="chapter-06.html">6</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Superposition</strong></td><td>A state that is a weighted combination of basis states, each with its own amplitude.</td><td class="r" style="white-space:nowrap"><a href="chapter-02.html">2</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Surface code</strong></td><td>The error-correcting code in which qubits on a square grid are checked by their neighbours, four at a time: the most studied design for a fault-tolerant machine.</td><td class="r" style="white-space:nowrap"><a href="chapter-19.html">19</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Symmetric cipher</strong></td><td>One using the same secret key to encrypt and decrypt.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Syndrome</strong></td><td>The list of results of all the checks in one round.</td><td class="r" style="white-space:nowrap"><a href="chapter-17.html">17</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-t">T</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>T gate</strong></td><td>An eighth of a turn about the Z axis: the standard gate outside the Clifford set, and the expensive one on a fault-tolerant machine.</td><td class="r" style="white-space:nowrap"><a href="chapter-04.html">4</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>T state</strong></td><td>The magic state T|+⟩; one is consumed per T gate.</td><td class="r" style="white-space:nowrap"><a href="chapter-23.html">23</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>T-count; Toffoli count</strong></td><td>The number of such gates in an algorithm.</td><td class="r" style="white-space:nowrap"><a href="chapter-23.html">23</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Teleportation</strong></td><td>Transfer of a quantum state using shared entanglement and two classical bits.</td><td class="r" style="white-space:nowrap"><a href="chapter-03.html">3</a>, <a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Tensor network; bond dimension</strong></td><td>A compressed description of a quantum state; the size of its tables, which grows with entanglement.</td><td class="r" style="white-space:nowrap"><a href="chapter-31.html">31</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Thematic hub</strong></td><td>One of the mission's four coordinating centres.</td><td class="r" style="white-space:nowrap"><a href="chapter-32.html">32</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Threshold</strong></td><td>The physical error rate below which enlarging an error-correcting code makes the encoded qubit better and not worse.</td><td class="r" style="white-space:nowrap"><a href="chapter-18.html">18</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Threshold theorem</strong></td><td>The theorem that, below the threshold, quantum computations of any length can be carried out reliably at a modest cost in extra qubits.</td><td class="r" style="white-space:nowrap"><a href="chapter-18.html">18</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Throughput</strong></td><td>Data processed per unit time.</td><td class="r" style="white-space:nowrap"><a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Toffoli count</strong></td><td>See <em>T-count; Toffoli count</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Toffoli gate</strong></td><td>The three-qubit gate that flips the third qubit if the first two are both 1.</td><td class="r" style="white-space:nowrap"><a href="chapter-04.html">4</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Tomography</strong></td><td>Reconstructing a quantum state or operation from the statistics of many different measurements.</td><td class="r" style="white-space:nowrap"><a href="chapter-14.html">14</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Topological qubit</strong></td><td>A qubit stored in a property of a whole material that no local disturbance can change.</td><td class="r" style="white-space:nowrap"><a href="chapter-11.html">11</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Transistor</strong></td><td>The electrical switch from which classical chips are built.</td><td class="r" style="white-space:nowrap"><a href="chapter-01.html">1</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Transmon</strong></td><td>The commonest superconducting qubit: a Josephson junction shunted by a large capacitor, which makes it insensitive to charge noise.</td><td class="r" style="white-space:nowrap"><a href="chapter-06.html">6</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Transpiler</strong></td><td>See <em>Compiler; transpiler</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Transversal gate</strong></td><td>A logical gate made of separate physical gates on each qubit of a block, or between corresponding qubits of two blocks.</td><td class="r" style="white-space:nowrap"><a href="chapter-22.html">22</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Trotter step</strong></td><td>See <em>Product formula; Trotter step</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+<tr><td style="min-width:9.5em"><strong>Trusted node</strong></td><td>A relay at which keys exist unprotected and which must be physically secure.</td><td class="r" style="white-space:nowrap"><a href="chapter-29.html">29</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Tunable coupler</strong></td><td>A circuit element that switches the interaction between two qubits on and off.</td><td class="r" style="white-space:nowrap"><a href="chapter-06.html">6</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Tunnelling</strong></td><td>The passage of a quantum particle through a barrier that it could not cross classically.</td><td class="r" style="white-space:nowrap"><a href="chapter-01.html">1</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Turing machine</strong></td><td>Alan Turing's abstract model of a computer, to which every classical computer is equivalent in what it can compute.</td><td class="r" style="white-space:nowrap"><a href="chapter-01.html">1</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-u">U</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Uncertainty principle</strong></td><td>The principle that certain pairs of quantities, such as position and momentum, cannot both be sharply defined.</td><td class="r" style="white-space:nowrap"><a href="chapter-02.html">2</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Union-find</strong></td><td>Growing and merging clusters round events until each can be explained locally.</td><td class="r" style="white-space:nowrap"><a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Unitary</strong></td><td>The kind of transformation, reversible and probability-preserving, by which an isolated quantum system changes.</td><td class="r" style="white-space:nowrap"><a href="chapter-04.html">4</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Universal gate set</strong></td><td>A set from which any computation can be built; Clifford gates with T, for example.</td><td class="r" style="white-space:nowrap"><a href="chapter-04.html">4</a>, <a href="chapter-22.html">22</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Utility scale</strong></td><td>DARPA's term for a machine whose computational value exceeds its cost.</td><td class="r" style="white-space:nowrap"><a href="chapter-26.html">26</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-v">V</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Variational algorithm</strong></td><td>A hybrid method in which a classical optimiser adjusts the parameters of a short quantum circuit to lower a measured cost.</td><td class="r" style="white-space:nowrap"><a href="chapter-16.html">16</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>VQE</strong></td><td>The variational quantum eigensolver: a variational algorithm for estimating the lowest energy of a molecule or material.</td><td class="r" style="white-space:nowrap"><a href="chapter-16.html">16</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-w">W</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Wavefunction</strong></td><td>The full quantum state of the electrons.</td><td class="r" style="white-space:nowrap"><a href="chapter-28.html">28</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Window decoding</strong></td><td>Decoding overlapping stretches of the stream, keeping only the trusted middle of each.</td><td class="r" style="white-space:nowrap"><a href="chapter-21.html">21</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Windowing</strong></td><td>Processing several bits of a number at once with the help of a lookup table.</td><td class="r" style="white-space:nowrap"><a href="chapter-25.html">25</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Wright's law</strong></td><td>See <em>Learning rate; Wright's law</em>.</td><td class="r" style="white-space:nowrap"></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-y">Y</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Yield</strong></td><td>The fraction of manufactured components that work to specification.</td><td class="r" style="white-space:nowrap"><a href="chapter-32.html">32</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Yield exponent</strong></td><td>How steeply the number of raw states grows with the quality demanded.</td><td class="r" style="white-space:nowrap"><a href="chapter-23.html">23</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-z">Z</h2>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th class="r">Chapter</th></tr></thead><tbody>
+<tr><td style="min-width:9.5em"><strong>Zero-noise extrapolation</strong></td><td>An error-mitigation method: run the circuit with the noise deliberately increased, and extrapolate the results back to zero noise.</td><td class="r" style="white-space:nowrap"><a href="chapter-16.html">16</a></td></tr>
+<tr><td style="min-width:9.5em"><strong>Zoned architecture</strong></td><td>The neutral-atom design with separate storage, entangling and readout regions.</td><td class="r" style="white-space:nowrap"><a href="chapter-24.html">24</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sG-abbr">Abbreviations</h2>
+<div class="tw"><table>
+<caption><b>Table G.1.</b> Abbreviations used in the book.</caption>
+<thead><tr><th>Abbreviation</th><th>Stands for</th></tr></thead><tbody>
+<tr><td><strong>ASIC</strong></td><td>Application-specific integrated circuit</td></tr>
+<tr><td><strong>BQP</strong></td><td>Bounded-error quantum polynomial time: the problems a quantum computer solves efficiently</td></tr>
+<tr><td><strong>CNOT, CX</strong></td><td>Controlled-NOT gate</td></tr>
+<tr><td><strong>CSS</strong></td><td>Calderbank–Shor–Steane, a family of codes</td></tr>
+<tr><td><strong>CZ</strong></td><td>Controlled-Z gate</td></tr>
+<tr><td><strong>FPGA</strong></td><td>Field-programmable gate array</td></tr>
+<tr><td><strong>FTQC</strong></td><td>Fault-tolerant quantum computing</td></tr>
+<tr><td><strong>GKP</strong></td><td>Gottesman–Kitaev–Preskill, the grid code</td></tr>
+<tr><td><strong>HHL</strong></td><td>Harrow–Hassidim–Lloyd, the algorithm for linear equations</td></tr>
+<tr><td><strong>LDPC</strong></td><td>Low-density parity-check, a family of sparse codes</td></tr>
+<tr><td><strong>MWPM</strong></td><td>Minimum-weight perfect matching, a decoding method</td></tr>
+<tr><td><strong>NISQ</strong></td><td>Noisy intermediate-scale quantum</td></tr>
+<tr><td><strong>NIST</strong></td><td>National Institute of Standards and Technology, United States</td></tr>
+<tr><td><strong>NV</strong></td><td>Nitrogen-vacancy centre in diamond</td></tr>
+<tr><td><strong>PQC</strong></td><td>Post-quantum cryptography</td></tr>
+<tr><td><strong>QAOA</strong></td><td>Quantum approximate optimisation algorithm</td></tr>
+<tr><td><strong>QCCD</strong></td><td>Quantum charge-coupled device, an ion-trap architecture</td></tr>
+<tr><td><strong>QEC</strong></td><td>Quantum error correction</td></tr>
+<tr><td><strong>QED</strong></td><td>Quantum electrodynamics</td></tr>
+<tr><td><strong>QFT</strong></td><td>Quantum Fourier transform</td></tr>
+<tr><td><strong>QKD</strong></td><td>Quantum key distribution</td></tr>
+<tr><td><strong>QPE</strong></td><td>Quantum phase estimation</td></tr>
+<tr><td><strong>QUBO</strong></td><td>Quadratic unconstrained binary optimisation</td></tr>
+<tr><td><strong>RB</strong></td><td>Randomized benchmarking</td></tr>
+<tr><td><strong>RSA</strong></td><td>Rivest–Shamir–Adleman, the public-key cipher</td></tr>
+<tr><td><strong>SPAM</strong></td><td>State preparation and measurement</td></tr>
+<tr><td><strong>T₁, T₂</strong></td><td>Relaxation time and coherence time of a qubit</td></tr>
+<tr><td><strong>VQE</strong></td><td>Variational quantum eigensolver</td></tr>
+<tr><td><strong>XEB</strong></td><td>Cross-entropy benchmarking</td></tr>
+<tr><td><strong>Λ</strong></td><td>Lambda: the factor by which the logical error falls when the code distance is increased by two</td></tr></tbody></table></div>
+
+<p><strong>What follows.</strong> The last page of the book lists the sources, chapter by chapter.</p>
+
+</article>
+<div class="pager"><a class="pv" href="appendix-d.html"><small>Previous</small>Appendix D. Timeline</a><a class="nx" href="references.html"><small>Next</small>References. Sources by chapter</a></div>
+</main>
+</div>
+<footer><div class="in">
+  <p><strong>The Quantum Processor: From Noisy Qubits to Fault-Tolerant Machines</strong></p>
+  <p>Mainaksh NP Singh. M.Tech, National University of Singapore. B.Tech, National Institute of Technology, Hamirpur (HP).</p>
+  <p><strong>Copyright © 2026 Mainaksh NP Singh. All rights reserved.</strong> This glossary is copyrighted material. No part of it may be reproduced, stored, distributed or transmitted in any form or by any means without prior written permission, except for brief quotations with attribution.</p>
+  <p>Permissions, corrections and correspondence: <a href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a></p>
+</div></footer>
+<script>
+(function(){var p=document.getElementById('prog'),links=[].slice.call(document.querySelectorAll('.side a')),
+heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function tick(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;p.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+var cur=0;for(var i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<120)cur=i;}
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});}
+window.addEventListener('scroll',tick,{passive:true});tick();})();
+</script>
+<div id="protect-wm" aria-hidden="true"></div>
+<script id="protect-js">
+(function(){
+  var NOTICE='Copyright © 2026 Mainaksh NP Singh. All rights reserved. Copying, saving and printing of this book are not permitted.';
+  function stop(e){e.preventDefault();e.stopPropagation();return false;}
+  ['contextmenu','selectstart','dragstart','cut'].forEach(function(t){document.addEventListener(t,stop,true);});
+  document.addEventListener('copy',function(e){try{e.clipboardData.setData('text/plain',NOTICE);}catch(x){}e.preventDefault();},true);
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+    if(k==='f12'||k==='printscreen'||(m&&!e.shiftKey&&['c','x','s','p','u','a'].indexOf(k)>=0)||(m&&e.shiftKey&&['i','j','c','s','k'].indexOf(k)>=0)||(e.metaKey&&e.altKey&&['i','j','c','u'].indexOf(k)>=0)){return stop(e);}
+  },true);
+  window.addEventListener('beforeprint',function(){document.documentElement.setAttribute('data-printing','1');});
+  window.addEventListener('afterprint',function(){document.documentElement.removeAttribute('data-printing');});
+  setInterval(function(){var s=window.getSelection&&window.getSelection();if(s&&s.rangeCount&&!s.isCollapsed){s.removeAllRanges();}},400);
+})();
+</script>
+</body>
+</html>

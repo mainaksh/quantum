@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix C. Reference tables | The Quantum Processor</title>
+<meta name="description" content="Reference tables for quantum computing: physical constants and energy scales, single- and two-qubit gates with matrices and identities, noise channels, error-correcting codes, the surface-code scaling law, logical operations, magic-state distillation, and hardware platform parameters as of late 2026.">
+<style>
+:root{--paper:#faf7f1;--card:#fff;--ink:#1b1d2a;--muted:#5d6172;--line:#e2dccf;--accent:#2b3a8c;--accent-soft:#e8ebfa;
+--warm:#b4532a;--warm-soft:#fbeee6;--green:#1f7a5c;--green-soft:#e3f3ec;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#12131b;--card:#1a1c27;--ink:#ecebe6;--muted:#a2a6b8;--line:#2c2f3f;--accent:#9aa8ff;
+--accent-soft:#232848;--warm:#f0a078;--warm-soft:#3a251c;--green:#6fd0ab;--green-soft:#17332a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.16rem;line-height:1.72;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--warm);z-index:20}
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:.9rem}
+.bar .in{max-width:72rem;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;gap:1rem;height:3.4rem}
+.bar .brand{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.bar .where{color:var(--muted);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar a.nav{color:var(--muted);text-decoration:none;white-space:nowrap}.bar a.nav:hover{color:var(--accent)}
+.page{max-width:72rem;margin:0 auto;padding:0 1.25rem;display:grid;grid-template-columns:15rem minmax(0,46rem);gap:3.5rem;justify-content:center}
+@media (max-width:1000px){.page{grid-template-columns:minmax(0,46rem);gap:0}.side{display:none}}
+.side{position:sticky;top:4.4rem;align-self:start;max-height:calc(100vh - 5rem);overflow:auto;padding:2.5rem 0 2rem;font-family:var(--sans);font-size:.86rem;line-height:1.4}
+.side b{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--warm);margin-bottom:.7rem}
+.side a{display:block;color:var(--muted);text-decoration:none;padding:.28rem 0 .28rem .7rem;border-left:2px solid var(--line)}
+.side a.l3{padding-left:1.5rem;font-size:.82rem}
+.side a:hover,.side a.on{color:var(--accent);border-left-color:var(--accent)}
+header.ch{padding:3.5rem 0 1rem}
+.eyebrow{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);font-weight:600;display:block;margin-bottom:.6rem}
+h1{font-size:clamp(2.3rem,6vw,3.5rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 .8rem;font-weight:600}
+.deck{font-size:1.32rem;line-height:1.5;color:var(--muted);font-style:italic;margin:0 0 1.5rem}
+.meta{font-family:var(--sans);font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.7rem 0}
+h2{font-size:1.9rem;line-height:1.2;margin:3.6rem 0 .9rem;font-weight:600;letter-spacing:-.01em;padding-top:1.4rem;border-top:2px solid var(--ink)}
+h2 .n,h3 .n{font-family:var(--sans);color:var(--warm);font-size:.62em;font-weight:700;letter-spacing:.04em;margin-right:.6rem;vertical-align:.12em}
+h3{font-size:1.4rem;line-height:1.25;margin:2.6rem 0 .6rem;font-weight:600}
+h4{font-family:var(--sans);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .5rem;font-weight:700}
+p{margin:0 0 1.15rem}
+article>p:first-of-type::first-letter{font-size:3.6em;float:left;line-height:.85;padding:.08em .1em 0 0;font-weight:600;color:var(--accent)}
+sup.c{font-family:var(--sans);font-size:.62em;line-height:0}sup.c a{text-decoration:none;padding:0 .1em}
+.box{border-radius:.6rem;padding:1.15rem 1.3rem;margin:1.8rem 0;font-size:1.05rem;line-height:1.62;border:1px solid var(--line);background:var(--card)}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.plain{border-left:4px solid var(--green)}.box.plain h4{color:var(--green)}
+.box.math{border-left:4px solid var(--warm);background:var(--warm-soft);border-color:transparent;border-left-color:var(--warm)}.box.math h4{color:var(--warm)}
+.box.note{border-left:4px solid var(--accent);background:var(--accent-soft);border-color:transparent;border-left-color:var(--accent)}.box.note h4{color:var(--accent)}
+.box.q{background:none;border:0;border-left:4px solid var(--ink);border-radius:0;font-size:1.3rem;font-style:italic;padding:.3rem 0 .3rem 1.3rem}
+.eq{font-family:var(--mono);font-size:1rem;display:block;margin:.7rem 0;padding:.6rem .8rem;background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:.4rem;overflow-x:auto;white-space:nowrap}
+figure{margin:2.2rem 0;background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.1rem 1.1rem .9rem}
+figure svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+figcaption{font-family:var(--sans);font-size:.84rem;color:var(--muted);margin-top:.7rem;line-height:1.5}
+figcaption b{color:var(--ink)}
+.tw{overflow-x:auto;margin:2rem 0}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.92rem;line-height:1.45}
+caption{caption-side:top;text-align:left;font-size:.84rem;color:var(--muted);padding-bottom:.6rem}caption b{color:var(--ink)}
+th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--warm-soft)}
+.tl{list-style:none;margin:2rem 0;padding:0 0 0 1.2rem;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 1.15rem 1.2rem;font-size:1.02rem;line-height:1.5}
+.tl li::before{content:"";position:absolute;left:-1.62rem;top:.45rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.tl li.k::before{background:var(--warm);border-color:var(--warm)}
+.tl time{font-family:var(--sans);font-weight:700;font-size:.9rem;color:var(--accent);display:block}
+.flow{list-style:none;margin:2rem 0;padding:0;display:grid;gap:.5rem;font-family:var(--sans)}
+.flow li{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.75rem 1rem;display:grid;grid-template-columns:5.2rem 1fr;gap:.2rem 1rem;position:relative;font-size:.95rem;line-height:1.45}
+.flow li:not(:last-child)::after{content:"↓";position:absolute;left:2.2rem;bottom:-.95rem;color:var(--muted);z-index:1;font-size:.9rem}
+.flow .p{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:.15rem}
+.flow strong{font-family:var(--serif);font-size:1.08rem}
+.flow span.d{grid-column:2;color:var(--muted)}
+.flow .now{background:var(--warm-soft);border-color:var(--warm)}.flow .key{background:var(--accent-soft);border-color:var(--accent)}
+.brief{background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.4rem 1.5rem;margin:2rem 0}
+.brief ul{margin:0;padding-left:1.2rem}.brief li{margin-bottom:.55rem}
+.refs{font-family:var(--sans);font-size:.86rem;line-height:1.5;padding-left:1.6rem;color:var(--muted)}.refs li{margin-bottom:.5rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:3rem 0 0;font-family:var(--sans)}
+.pager a,.pager span{display:block;border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.1rem;text-decoration:none;color:var(--ink);background:var(--card)}
+.pager a:hover{border-color:var(--accent)}.pager small{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.pager .nx{text-align:right}.pager span{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:3.5rem;padding:2rem 0 3.5rem;font-family:var(--sans);font-size:.86rem;color:var(--muted);line-height:1.6}
+footer .in{max-width:46rem;margin:0 auto;padding:0 1.25rem}footer p{margin:.35rem 0}footer strong{color:var(--ink)}
+@media (max-width:600px){body{font-size:1.08rem}.flow li{grid-template-columns:1fr}.flow span.d{grid-column:1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar,.side,#prog,.pager{display:none}.page{display:block}}
+</style>
+<meta name="robots" content="index, follow, noarchive, noimageindex">
+<meta name="googlebot" content="noarchive">
+<style id="protect-css">
+html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,svg,a{-webkit-user-drag:none;user-drag:none}
+#protect-wm{position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Georgia,serif' font-size='17' fill='%23808080'>© 2026 Mainaksh NP Singh · do not copy</text></svg>");background-repeat:repeat}
+@media print{html body>*{display:none!important}html body::before{content:"Copyright © 2026 Mainaksh NP Singh. All rights reserved. Copying, saving and printing of this book are not permitted.";display:block!important;padding:3cm 2cm;font:16pt Georgia,serif;color:#000}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="bar"><div class="in">
+  <a class="brand" href="index.html">The Quantum Processor</a>
+  <span class="where">Appendix C</span>
+  <a class="nav" href="index.html#contents">Contents</a>
+</div></div>
+<div class="page">
+<nav class="side" aria-label="Sections of this appendix">
+<b>In this appendix</b>
+<a class="l2" href="#sC-1">C.1 Constants, units and scales</a>
+<a class="l2" href="#sC-2">C.2 Gates</a>
+<a class="l3" href="#sC-2-1">C.2.1 Single-qubit gates</a>
+<a class="l3" href="#sC-2-2">C.2.2 Gates on two and three qubits</a>
+<a class="l3" href="#sC-2-3">C.2.3 Identities, and how gates move errors</a>
+<a class="l3" href="#sC-2-4">C.2.4 Gates in practice</a>
+<a class="l2" href="#sC-3">C.3 Noise and measures of quality</a>
+<a class="l2" href="#sC-4">C.4 Error-correcting codes</a>
+<a class="l3" href="#sC-4-1">C.4.1 The surface code</a>
+<a class="l3" href="#sC-4-2">C.4.2 Beyond the surface code</a>
+<a class="l2" href="#sC-5">C.5 Logical operations and magic states</a>
+<a class="l2" href="#sC-6">C.6 Hardware platforms, as of late 2026</a>
+<a class="l2" href="#sC-7">C.7 Machines, estimates and formulas</a>
+<a class="l2" href="#refs">Sources</a>
+</nav>
+<main>
+<header class="ch">
+  <span class="eyebrow">Back matter · Appendix C</span>
+  <h1>Reference tables</h1>
+  <p class="deck">Constants and units, gates, noise, codes, logical operations and hardware parameters in one place, each with the chapter it comes from.</p>
+  <div class="meta"><span>About 33 minutes to read</span><span>6,202 words</span><span>Edition of November 2026</span></div>
+</header>
+<article>
+
+<p>This appendix collects, in one place, the tables a reader is most likely to want again: the constants and units, the gates, the measures of noise, the error-correcting codes, the costs of logical operations and the figures of merit of the hardware. Most of the tables are taken unchanged from the chapters, and each says which chapter and which table it came from, so that the explanation and the sources can be found. The tables on constants, on gates and on the scaling law were computed afresh for this appendix and checked numerically.</p>
+
+<figure><svg viewBox="0 0 680 284" role="img" aria-label="The seven sections of this appendix: constants, units and scales; gates; noise and quality; codes; logical operations; hardware platforms; machines and estimates."><text x="16.0" y="22.0" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="600" >What is in this appendix</text><rect x="16" y="40" width="648" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/><text x="30.0" y="58.0" font-size="11.5" fill="var(--accent)" text-anchor="start" font-weight="700" >C.1</text><text x="70.0" y="58.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >Constants, units and scales</text><text x="290.0" y="58.0" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="400" >the numbers of physics behind the hardware</text><rect x="16" y="74" width="648" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/><text x="30.0" y="92.0" font-size="11.5" fill="var(--accent)" text-anchor="start" font-weight="700" >C.2</text><text x="70.0" y="92.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >Gates</text><text x="290.0" y="92.0" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="400" >matrices, Clifford or not, identities, native gates</text><rect x="16" y="108" width="648" height="28" rx="6" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.4"/><text x="30.0" y="126.0" font-size="11.5" fill="var(--warm)" text-anchor="start" font-weight="700" >C.3</text><text x="70.0" y="126.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >Noise and quality</text><text x="290.0" y="126.0" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="400" >channels, measures of fidelity, formulas</text><rect x="16" y="142" width="648" height="28" rx="6" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.4"/><text x="30.0" y="160.0" font-size="11.5" fill="var(--green)" text-anchor="start" font-weight="700" >C.4</text><text x="70.0" y="160.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >Codes</text><text x="290.0" y="160.0" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="400" >parameters, the surface code, sparse and bosonic codes</text><rect x="16" y="176" width="648" height="28" rx="6" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.4"/><text x="30.0" y="194.0" font-size="11.5" fill="var(--green)" text-anchor="start" font-weight="700" >C.5</text><text x="70.0" y="194.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >Logical operations</text><text x="290.0" y="194.0" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="400" >transversal gates, lattice surgery, magic states</text><rect x="16" y="210" width="648" height="28" rx="6" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.4"/><text x="30.0" y="228.0" font-size="11.5" fill="var(--warm)" text-anchor="start" font-weight="700" >C.6</text><text x="70.0" y="228.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >Hardware platforms</text><text x="290.0" y="228.0" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="400" >errors, speeds, sizes, as of late 2026</text><rect x="16" y="244" width="648" height="28" rx="6" fill="var(--card)" stroke="var(--muted)" stroke-width="1.4"/><text x="30.0" y="262.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >C.7</text><text x="70.0" y="262.0" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700" >Machines and estimates</text><text x="290.0" y="262.0" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="400" >state of the art; resource estimates; formulas</text></svg><figcaption><b>Figure C.1.</b> The contents of the appendix.</figcaption></figure>
+
+<div class="box note"><h4>Honest labels: which of these tables will age</h4>
+<p>The tables fall into two kinds. Those of Sections C.1 to C.5 state mathematics, definitions and physical constants, and will not change. Those of Sections C.6 and C.7 report where the hardware stood in <strong>late 2026</strong>. They will be out of date within a year or two of the edition date, some of them sooner, and should be read as a dated record. The sources for every figure in them are in the chapter named in the caption.</p></div>
+
+<h2 id="sC-1"><span class="n">C.1</span>Constants, units and scales</h2>
+
+<p>Four constants of nature set the scales of quantum hardware. Since the revision of the International System of Units in 2019 the first four in the table have exact values by definition.<sup class="c"><a href="#r1">1</a></sup> The others follow from them.</p>
+
+<div class="tw"><table>
+<caption><b>Table C.1.</b> Physical constants used in this book. The first four are exact by definition; the last three are computed from them, to the figures shown.</caption>
+<thead><tr><th>Constant</th><th>Symbol</th><th class="r">Value</th><th>Where it matters</th></tr></thead><tbody>
+<tr><td>Planck constant</td><td>h</td><td class="r">6.626 070 15 × 10⁻³⁴ J s</td><td>Energy of a quantum: E = hf</td></tr>
+<tr><td>Boltzmann constant</td><td>k</td><td class="r">1.380 649 × 10⁻²³ J/K</td><td>Energy of heat: E ≈ kT</td></tr>
+<tr><td>Elementary charge</td><td>e</td><td class="r">1.602 176 634 × 10⁻¹⁹ C</td><td>Charge of an electron; the electronvolt</td></tr>
+<tr><td>Speed of light</td><td>c</td><td class="r">299,792,458 m/s</td><td>Wavelength and frequency: c = fλ</td></tr>
+<tr><td>Reduced Planck constant</td><td>ℏ = h/2π</td><td class="r">1.054572 × 10⁻³⁴ J s</td><td>Appears in e<sup>−iHt/ℏ</sup></td></tr>
+<tr><td>Magnetic flux quantum</td><td>Φ₀ = h/2e</td><td class="r">2.067834 × 10⁻¹⁵ Wb</td><td>The natural unit of flux in a superconducting loop (Chapter 6)</td></tr>
+<tr><td>One gigahertz, as an energy</td><td>h × 1 GHz</td><td class="r">4.136 µeV, or the heat at 48.0 mK</td><td>Converting between the three scales below</td></tr>
+</tbody></table></div>
+
+<p>Frequency, energy and temperature are three ways of stating the same quantity, linked by E = hf = kT. The next table and figure place the qubits of Part II on that common scale.</p>
+
+<div class="tw"><table>
+<caption><b>Table C.2.</b> Frequencies in quantum hardware, with the equivalent energy and temperature. Computed from E = hf = kT. The qubit frequencies are standard round values.</caption>
+<thead><tr><th>What</th><th class="r">Frequency</th><th class="r">Energy</th><th class="r">Temperature</th><th>Remark</th></tr></thead><tbody>
+<tr><td>Heat at 10 mK</td><td class="r">208 MHz</td><td class="r">0.86 µeV</td><td class="r">10.0 mK</td><td>the coldest stage of a dilution refrigerator</td></tr>
+<tr><td>Heat at 20 mK</td><td class="r">417 MHz</td><td class="r">1.72 µeV</td><td class="r">20.0 mK</td><td>a typical working temperature for superconducting chips</td></tr>
+<tr><td>Transmon qubit</td><td class="r">5.00 GHz</td><td class="r">20.7 µeV</td><td class="r">240 mK</td><td>a typical transition frequency</td></tr>
+<tr><td>Rubidium-87 clock transition</td><td class="r">6.83 GHz</td><td class="r">28.3 µeV</td><td class="r">328 mK</td><td>neutral-atom qubits</td></tr>
+<tr><td>Ytterbium-171 ion, hyperfine</td><td class="r">12.6 GHz</td><td class="r">52.3 µeV</td><td class="r">607 mK</td><td>trapped-ion qubits</td></tr>
+<tr><td>Electron spin in a field of 1 tesla</td><td class="r">28.0 GHz</td><td class="r">116 µeV</td><td class="r">1.3 K</td><td>spin qubits in silicon</td></tr>
+<tr><td>Heat at 4 K</td><td class="r">83.3 GHz</td><td class="r">345 µeV</td><td class="r">4.0 K</td><td>liquid helium; the stage where amplifiers sit</td></tr>
+<tr><td>Heat at 300 K</td><td class="r">6.25 THz</td><td class="r">25.9 meV</td><td class="r">300 K</td><td>room temperature</td></tr>
+<tr><td>Photon at 1,550 nm</td><td class="r">193 THz</td><td class="r">800 meV</td><td class="r">9,282 K</td><td>the telecommunications wavelength</td></tr>
+<tr><td>Strontium optical clock, 698 nm</td><td class="r">430 THz</td><td class="r">1.78 eV</td><td class="r">20,613 K</td><td>optical clocks and optical qubits</td></tr></tbody></table></div>
+
+<figure><svg viewBox="0 0 680 338" role="img" aria-label="Bar chart on a logarithmic scale of the frequencies that matter in quantum hardware, from the heat of a dilution refrigerator at a few hundred megahertz, through microwave qubits at 5 to 28 gigahertz, to optical transitions at hundreds of terahertz."><text x="16.0" y="22.0" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="600" >The frequency ladder of quantum hardware</text><line x1="262.0" y1="36" x2="262.0" y2="280" stroke="var(--line)"/><text x="262.0" y="294.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >100 MHz</text><line x1="347.1" y1="36" x2="347.1" y2="280" stroke="var(--line)"/><text x="347.1" y="294.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >10 GHz</text><line x1="432.3" y1="36" x2="432.3" y2="280" stroke="var(--line)"/><text x="432.3" y="294.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >1 THz</text><line x1="517.4" y1="36" x2="517.4" y2="280" stroke="var(--line)"/><text x="517.4" y="294.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >100 THz</text><text x="254.0" y="54.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Heat at 10 mK</text><rect x="262" y="43" width="13.6" height="15" rx="3" fill="var(--muted)" opacity="0.5"/><text x="281.6" y="55.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >208 MHz</text><text x="254.0" y="78.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Heat at 20 mK</text><rect x="262" y="67" width="26.4" height="15" rx="3" fill="var(--muted)" opacity="0.5"/><text x="294.4" y="79.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >417 MHz</text><text x="254.0" y="102.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Transmon qubit</text><rect x="262" y="91" width="72.3" height="15" rx="3" fill="var(--accent)" opacity="0.88"/><text x="340.3" y="103.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >5.00 GHz</text><text x="254.0" y="126.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Rubidium-87 clock transition</text><rect x="262" y="115" width="78.1" height="15" rx="3" fill="var(--accent)" opacity="0.88"/><text x="346.1" y="127.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >6.83 GHz</text><text x="254.0" y="150.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Ytterbium-171 ion, hyperfine</text><rect x="262" y="139" width="89.5" height="15" rx="3" fill="var(--accent)" opacity="0.88"/><text x="357.5" y="151.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >12.6 GHz</text><text x="254.0" y="174.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Electron spin in a field of 1 tesla</text><rect x="262" y="163" width="104.2" height="15" rx="3" fill="var(--accent)" opacity="0.88"/><text x="372.2" y="175.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >28.0 GHz</text><text x="254.0" y="198.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Heat at 4 K</text><rect x="262" y="187" width="124.3" height="15" rx="3" fill="var(--muted)" opacity="0.5"/><text x="392.3" y="199.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >83.3 GHz</text><text x="254.0" y="222.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Heat at 300 K</text><rect x="262" y="211" width="204.2" height="15" rx="3" fill="var(--muted)" opacity="0.5"/><text x="472.2" y="223.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >6.25 THz</text><text x="254.0" y="246.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Photon at 1,550 nm</text><rect x="262" y="235" width="267.6" height="15" rx="3" fill="var(--warm)" opacity="0.88"/><text x="535.6" y="247.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >193 THz</text><text x="254.0" y="270.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Strontium optical clock, 698 nm</text><rect x="262" y="259" width="282.4" height="15" rx="3" fill="var(--warm)" opacity="0.88"/><text x="550.4" y="271.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >430 THz</text><text x="16.0" y="316.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >Computed from E = hf = kT. Grey: heat at a given temperature. Blue: microwave qubits. Orange: optical transitions.</text><text x="16.0" y="334.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >A qubit must sit well above the heat of its surroundings, which is why microwave qubits are kept so cold.</text></svg><figcaption><b>Figure C.2.</b> The frequency ladder.</figcaption></figure>
+
+<div class="tw"><table>
+<caption><b>Table C.3.</b> Why superconducting qubits must be so cold. For a 5 GHz qubit at each temperature: the ratio of the qubit's energy to the energy of heat, the average number of thermal photons in a circuit at that frequency, and the chance of finding the qubit excited by heat alone. Computed for an ideal qubit in equilibrium; real devices are somewhat warmer than their refrigerators.</caption>
+<thead><tr><th class="r">Temperature</th><th class="r">hf / kT</th><th class="r">Thermal photons</th><th class="r">Qubit excited by heat</th></tr></thead><tbody>
+<tr><td class="r">10 mK</td><td class="r">24</td><td class="r">3.8 × 10⁻¹¹</td><td class="r">3.8 × 10⁻⁹%</td></tr>
+<tr><td class="r">20 mK</td><td class="r">12</td><td class="r">6.2 × 10⁻⁶</td><td class="r">6.2 × 10⁻⁴%</td></tr>
+<tr><td class="r">50 mK</td><td class="r">4.8</td><td class="r">8.3 × 10⁻³</td><td class="r">0.82%</td></tr>
+<tr><td class="r">100 mK</td><td class="r">2.4</td><td class="r">0.10</td><td class="r">8.32%</td></tr>
+<tr><td class="r">4 K</td><td class="r">0.06</td><td class="r">16</td><td class="r">49%</td></tr>
+<tr><td class="r">300 K</td><td class="r">0.0008</td><td class="r">1,250</td><td class="r">50%</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table C.4.</b> Units and prefixes met in the book.</caption>
+<thead><tr><th>Quantity</th><th>Units used</th><th>Typical values in the book</th></tr></thead><tbody>
+<tr><td>Time</td><td>ns (10⁻⁹ s), µs (10⁻⁶ s), ms (10⁻³ s)</td><td>Gates: nanoseconds to milliseconds. Coherence: microseconds to minutes</td></tr>
+<tr><td>Frequency</td><td>MHz, GHz, THz</td><td>Microwave qubits: a few GHz. Light: hundreds of THz</td></tr>
+<tr><td>Temperature</td><td>mK, K</td><td>10 to 20 mK for chips; 4 K for helium stages; 300 K for the room</td></tr>
+<tr><td>Energy</td><td>µeV, meV, eV</td><td>A microwave photon: about 20 µeV. A visible photon: about 2 eV</td></tr>
+<tr><td>Length</td><td>nm, µm, mm</td><td>Transistors and quantum dots: tens of nm. Atom spacing in an array: a few µm. A transmon: a fraction of a mm</td></tr>
+<tr><td>Error and fidelity</td><td>Per cent, or “nines”</td><td>99.9% fidelity = 0.1% error = “three nines”</td></tr>
+<tr><td>Power ratios</td><td>dB (decibels)</td><td>10 dB is a factor of ten; 3 dB a factor of two (Appendix A)</td></tr>
+<tr><td>Large counts</td><td>10⁶ million, 10⁹ thousand million, 10¹² million million</td><td>Gates in a large algorithm: 10⁹ to 10¹²</td></tr>
+</tbody></table></div>
+
+<h2 id="sC-2"><span class="n">C.2</span>Gates</h2>
+
+<h3 id="sC-2-1"><span class="n">C.2.1</span>Single-qubit gates</h3>
+
+<div class="tw"><table>
+<caption><b>Table C.5.</b> The standard single-qubit gates. Each matrix was checked to be unitary and tested for membership of the Clifford group. Computed for this book.</caption>
+<thead><tr><th>Gate</th><th>Other names</th><th>Matrix</th><th>Clifford?</th><th>What it does</th></tr></thead><tbody>
+<tr><td><strong>I</strong></td><td>Identity</td><td> <span style="display:inline-grid;grid-template-columns:repeat(2,auto);gap:.1em .7em;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:7px;padding:.15em .45em;margin:0 .2em;text-align:center;font-style:normal;line-height:1.3"><span>1</span><span>0</span><span>0</span><span>1</span></span></td><td>Yes</td><td>Do nothing; also the name for waiting</td></tr>
+<tr><td><strong>X</strong></td><td>NOT, bit flip</td><td> <span style="display:inline-grid;grid-template-columns:repeat(2,auto);gap:.1em .7em;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:7px;padding:.15em .45em;margin:0 .2em;text-align:center;font-style:normal;line-height:1.3"><span>0</span><span>1</span><span>1</span><span>0</span></span></td><td>Yes</td><td>Half turn about the X axis</td></tr>
+<tr><td><strong>Y</strong></td><td></td><td> <span style="display:inline-grid;grid-template-columns:repeat(2,auto);gap:.1em .7em;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:7px;padding:.15em .45em;margin:0 .2em;text-align:center;font-style:normal;line-height:1.3"><span>0</span><span>−i</span><span>i</span><span>0</span></span></td><td>Yes</td><td>Half turn about the Y axis: a bit flip and a phase flip together</td></tr>
+<tr><td><strong>Z</strong></td><td>Phase flip</td><td> <span style="display:inline-grid;grid-template-columns:repeat(2,auto);gap:.1em .7em;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:7px;padding:.15em .45em;margin:0 .2em;text-align:center;font-style:normal;line-height:1.3"><span>1</span><span>0</span><span>0</span><span>−1</span></span></td><td>Yes</td><td>Half turn about the Z axis</td></tr>
+<tr><td><strong>H</strong></td><td>Hadamard</td><td>(1/√2) <span style="display:inline-grid;grid-template-columns:repeat(2,auto);gap:.1em .7em;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:7px;padding:.15em .45em;margin:0 .2em;text-align:center;font-style:normal;line-height:1.3"><span>1</span><span>1</span><span>1</span><span>−1</span></span></td><td>Yes</td><td>Half turn about the axis midway between X and Z; makes and unmakes superpositions</td></tr>
+<tr><td><strong>S</strong></td><td>Phase gate, √Z</td><td> <span style="display:inline-grid;grid-template-columns:repeat(2,auto);gap:.1em .7em;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:7px;padding:.15em .45em;margin:0 .2em;text-align:center;font-style:normal;line-height:1.3"><span>1</span><span>0</span><span>0</span><span>i</span></span></td><td>Yes</td><td>Quarter turn about Z</td></tr>
+<tr><td><strong>S†</strong></td><td></td><td> <span style="display:inline-grid;grid-template-columns:repeat(2,auto);gap:.1em .7em;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:7px;padding:.15em .45em;margin:0 .2em;text-align:center;font-style:normal;line-height:1.3"><span>1</span><span>0</span><span>0</span><span>−i</span></span></td><td>Yes</td><td>Quarter turn about Z, the other way</td></tr>
+<tr><td><strong>T</strong></td><td>π/8 gate, √S</td><td> <span style="display:inline-grid;grid-template-columns:repeat(2,auto);gap:.1em .7em;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:7px;padding:.15em .45em;margin:0 .2em;text-align:center;font-style:normal;line-height:1.3"><span>1</span><span>0</span><span>0</span><span>e<sup>iπ/4</sup></span></span></td><td><strong>No</strong></td><td>Eighth of a turn about Z; the standard non-Clifford gate</td></tr>
+<tr><td><strong>T†</strong></td><td></td><td> <span style="display:inline-grid;grid-template-columns:repeat(2,auto);gap:.1em .7em;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:7px;padding:.15em .45em;margin:0 .2em;text-align:center;font-style:normal;line-height:1.3"><span>1</span><span>0</span><span>0</span><span>e<sup>−iπ/4</sup></span></span></td><td><strong>No</strong></td><td>Eighth of a turn about Z, the other way</td></tr>
+<tr><td><strong>√X</strong></td><td>SX</td><td>½ <span style="display:inline-grid;grid-template-columns:repeat(2,auto);gap:.1em .7em;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:7px;padding:.15em .45em;margin:0 .2em;text-align:center;font-style:normal;line-height:1.3"><span>1+i</span><span>1−i</span><span>1−i</span><span>1+i</span></span></td><td>Yes</td><td>Quarter turn about X; a native gate on many superconducting processors</td></tr></tbody></table></div>
+
+<p>The rotation gates turn the Bloch sphere through any angle θ about one axis:<sup class="c"><a href="#r2">2</a></sup></p>
+
+<span class="eq">R<sub>x</sub>(θ) = e<sup>−iθX/2</sup> = cos(θ/2) I − i sin(θ/2) X      and likewise R<sub>y</sub>(θ) and R<sub>z</sub>(θ) with Y and Z</span>
+
+<p>The named gates are special cases, up to a global phase that has no physical effect: X is R<sub>x</sub>(π), Z is R<sub>z</sub>(π), S is R<sub>z</sub>(π/2) and T is R<sub>z</sub>(π/4). A rotation is a Clifford gate only when its angle is a multiple of a quarter turn.</p>
+
+<h3 id="sC-2-2"><span class="n">C.2.2</span>Gates on two and three qubits</h3>
+
+<figure><svg viewBox="0 0 680 236" role="img" aria-label="Circuit symbols. A single-qubit gate is a labelled box on a wire. A CNOT is a dot on the control wire joined to a circled plus on the target. A CZ is two joined dots. A SWAP is two joined crosses. A Toffoli is two dots joined to a circled plus. A measurement is a box with a dial."><text x="16.0" y="22.0" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="600" >How gates are drawn in circuit diagrams</text><line x1="24" y1="110" x2="100" y2="110" stroke="var(--ink)" stroke-width="1.4"/><rect x="47" y="95" width="30" height="30" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/><text x="62.0" y="115.0" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700" >H</text><line x1="134" y1="70" x2="210" y2="70" stroke="var(--ink)" stroke-width="1.4"/><line x1="134" y1="150" x2="210" y2="150" stroke="var(--ink)" stroke-width="1.4"/><line x1="172" y1="70" x2="172" y2="160" stroke="var(--accent)" stroke-width="1.8"/><circle cx="172" cy="70" r="5" fill="var(--accent)"/><circle cx="172" cy="150" r="10" fill="var(--card)" stroke="var(--accent)" stroke-width="1.8"/><line x1="162" y1="150" x2="182" y2="150" stroke="var(--accent)" stroke-width="1.8"/><line x1="172" y1="140" x2="172" y2="160" stroke="var(--accent)" stroke-width="1.8"/><line x1="244" y1="70" x2="320" y2="70" stroke="var(--ink)" stroke-width="1.4"/><line x1="244" y1="150" x2="320" y2="150" stroke="var(--ink)" stroke-width="1.4"/><line x1="282" y1="70" x2="282" y2="150" stroke="var(--accent)" stroke-width="1.8"/><circle cx="282" cy="70" r="5" fill="var(--accent)"/><circle cx="282" cy="150" r="5" fill="var(--accent)"/><line x1="354" y1="70" x2="430" y2="70" stroke="var(--ink)" stroke-width="1.4"/><line x1="354" y1="150" x2="430" y2="150" stroke="var(--ink)" stroke-width="1.4"/><line x1="392" y1="70" x2="392" y2="150" stroke="var(--accent)" stroke-width="1.8"/><line x1="385" y1="63" x2="399" y2="77" stroke="var(--accent)" stroke-width="2"/><line x1="385" y1="77" x2="399" y2="63" stroke="var(--accent)" stroke-width="2"/><line x1="385" y1="143" x2="399" y2="157" stroke="var(--accent)" stroke-width="2"/><line x1="385" y1="157" x2="399" y2="143" stroke="var(--accent)" stroke-width="2"/><line x1="464" y1="70" x2="540" y2="70" stroke="var(--ink)" stroke-width="1.4"/><line x1="464" y1="110" x2="540" y2="110" stroke="var(--ink)" stroke-width="1.4"/><line x1="464" y1="150" x2="540" y2="150" stroke="var(--ink)" stroke-width="1.4"/><line x1="502" y1="70" x2="502" y2="160" stroke="var(--accent)" stroke-width="1.8"/><circle cx="502" cy="70" r="5" fill="var(--accent)"/><circle cx="502" cy="110" r="5" fill="var(--accent)"/><circle cx="502" cy="150" r="10" fill="var(--card)" stroke="var(--accent)" stroke-width="1.8"/><line x1="492" y1="150" x2="512" y2="150" stroke="var(--accent)" stroke-width="1.8"/><line x1="502" y1="140" x2="502" y2="160" stroke="var(--accent)" stroke-width="1.8"/><line x1="574" y1="110" x2="650" y2="110" stroke="var(--ink)" stroke-width="1.4"/><rect x="595" y="95" width="34" height="30" rx="4" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.6"/><path d="M 602 117 A 10 10 0 0 1 622 117" fill="none" stroke="var(--warm)" stroke-width="1.6"/><line x1="612" y1="117" x2="620" y2="102" stroke="var(--warm)" stroke-width="1.6"/><text x="62.0" y="186.0" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="700" >One-qubit gate</text><text x="62.0" y="201.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >a labelled box</text><text x="172.0" y="186.0" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="700" >CNOT</text><text x="172.0" y="201.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >dot = control</text><text x="282.0" y="186.0" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="700" >CZ</text><text x="282.0" y="201.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >two dots</text><text x="392.0" y="186.0" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="700" >SWAP</text><text x="392.0" y="201.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >two crosses</text><text x="502.0" y="186.0" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="700" >Toffoli</text><text x="502.0" y="201.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >two controls</text><text x="612.0" y="186.0" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="700" >Measurement</text><text x="612.0" y="201.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >a dial</text><text x="16.0" y="226.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >Each horizontal line is one qubit, and time runs from left to right (Chapter 4).</text></svg><figcaption><b>Figure C.3.</b> Circuit symbols.</figcaption></figure>
+
+<span class="eq">CNOT = <span style="display:inline-grid;grid-template-columns:repeat(4,auto);gap:.1em .7em;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:7px;padding:.15em .45em;margin:0 .2em;text-align:center;font-style:normal;line-height:1.3"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span></span>   CZ = <span style="display:inline-grid;grid-template-columns:repeat(4,auto);gap:.1em .7em;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:7px;padding:.15em .45em;margin:0 .2em;text-align:center;font-style:normal;line-height:1.3"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>−1</span></span>   SWAP = <span style="display:inline-grid;grid-template-columns:repeat(4,auto);gap:.1em .7em;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:7px;padding:.15em .45em;margin:0 .2em;text-align:center;font-style:normal;line-height:1.3"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span></span>   iSWAP = <span style="display:inline-grid;grid-template-columns:repeat(4,auto);gap:.1em .7em;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:7px;padding:.15em .45em;margin:0 .2em;text-align:center;font-style:normal;line-height:1.3"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>i</span><span>0</span><span>0</span><span>i</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span></span></span>
+
+<p>The rows and columns are in the order |00⟩, |01⟩, |10⟩, |11⟩, with the first qubit as the control.</p>
+
+<div class="tw"><table>
+<caption><b>Table C.6.</b> Gates on two and three qubits. “Entangling” means the gate can turn some unentangled input into an entangled output. Computed for this book.</caption>
+<thead><tr><th>Gate</th><th>Other names</th><th class="r">Qubits</th><th>Clifford?</th><th>Entangling?</th><th>What it does</th></tr></thead><tbody>
+<tr><td><strong>CNOT</strong></td><td>CX, controlled-NOT</td><td class='r'>2</td><td>Yes</td><td>Yes</td><td>Flips the second qubit if the first is 1</td></tr>
+<tr><td><strong>CZ</strong></td><td>Controlled-Z</td><td class='r'>2</td><td>Yes</td><td>Yes</td><td>Reverses the sign of |11⟩. Symmetric between its two qubits</td></tr>
+<tr><td><strong>SWAP</strong></td><td></td><td class='r'>2</td><td>Yes</td><td>No</td><td>Exchanges the states of two qubits</td></tr>
+<tr><td><strong>iSWAP</strong></td><td></td><td class='r'>2</td><td>Yes</td><td>Yes</td><td>Exchanges |01⟩ and |10⟩ and multiplies each by i</td></tr>
+<tr><td><strong>√iSWAP</strong></td><td></td><td class='r'>2</td><td><strong>No</strong></td><td>Yes</td><td>Half an iSWAP; native to some superconducting processors</td></tr>
+<tr><td><strong>√SWAP</strong></td><td></td><td class='r'>2</td><td><strong>No</strong></td><td>Yes</td><td>Half a SWAP; native to exchange-coupled spins</td></tr>
+<tr><td><strong>XX(π/4)</strong></td><td>Mølmer–Sørensen gate</td><td class='r'>2</td><td>Yes</td><td>Yes</td><td>e<sup>−i(π/4) X⊗X</sup>; native to trapped ions</td></tr>
+<tr><td><strong>CPhase(θ)</strong></td><td>Controlled phase</td><td class='r'>2</td><td><strong>No</strong></td><td>Yes</td><td>Multiplies |11⟩ by e<sup>iθ</sup>. CZ is the case θ = π; used in the quantum Fourier transform</td></tr>
+<tr><td><strong>Toffoli</strong></td><td>CCNOT, CCX</td><td class='r'>3</td><td><strong>No</strong></td><td>Yes</td><td>Flips the third qubit if the first two are both 1. Universal for classical reversible logic</td></tr>
+<tr><td><strong>CCZ</strong></td><td></td><td class='r'>3</td><td><strong>No</strong></td><td>Yes</td><td>Reverses the sign of |111⟩</td></tr>
+<tr><td><strong>Fredkin</strong></td><td>Controlled-SWAP</td><td class='r'>3</td><td><strong>No</strong></td><td>Yes</td><td>Swaps the last two qubits if the first is 1</td></tr></tbody></table></div>
+
+<p>SWAP is the one two-qubit gate in the table that creates no entanglement: it only moves states about. Any entangling two-qubit gate, together with all single-qubit gates, is enough to build every computation (Chapter 4).</p>
+
+<h3 id="sC-2-3"><span class="n">C.2.3</span>Identities, and how gates move errors</h3>
+
+<div class="tw"><table>
+<caption><b>Table C.7.</b> Ways of building one gate from others. All verified numerically for this book; the last on a randomly chosen gate.</caption>
+<thead><tr><th>Gate</th><th>Equals</th><th>Remark</th></tr></thead><tbody>
+<tr><td>CNOT</td><td>= (I⊗H) CZ (I⊗H)</td><td>a CZ becomes a CNOT with a Hadamard either side of the target</td></tr>
+<tr><td>CNOT with control and target exchanged</td><td>= (H⊗H) CNOT (H⊗H)</td><td>which qubit is “the control” depends on the basis</td></tr>
+<tr><td>SWAP</td><td>= CNOT · CNOT reversed · CNOT</td><td>a SWAP costs three CNOTs</td></tr>
+<tr><td>iSWAP</td><td>= SWAP · CZ · (S⊗S)</td><td></td></tr>
+<tr><td>Toffoli</td><td>= (I⊗I⊗H) CCZ (I⊗I⊗H)</td><td>a Toffoli and a CCZ cost the same</td></tr>
+<tr><td>H</td><td>= (1/√2)(X + Z)</td><td></td></tr>
+<tr><td>Y</td><td>= i X Z</td><td></td></tr>
+<tr><td>T</td><td>= e<sup>iπ/8</sup> R<sub>z</sub>(π/4)</td><td>why T is called the π/8 gate</td></tr>
+<tr><td>R<sub>x</sub>(θ)</td><td>= H R<sub>z</sub>(θ) H</td><td>any rotation can be built from Z rotations and Hadamards</td></tr>
+<tr><td>Any single-qubit gate</td><td>= e<sup>iα</sup> R<sub>z</sub>(β) R<sub>y</sub>(γ) R<sub>z</sub>(δ)</td><td>three rotations suffice</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table C.8.</b> How Clifford gates transform Pauli operators. An entry “XI → XX” means that an X on the first qubit before the gate is equivalent to an X on both qubits after it. This is how errors spread through a circuit (Chapters 18 and 22). Computed for this book.</caption>
+<thead><tr><th>Gate</th><th colspan="4">Transformations</th></tr></thead><tbody>
+<tr><td><strong>H</strong></td><td>X → Z</td><td>Y → −Y</td><td>Z → X</td><td></td></tr>
+<tr><td><strong>S</strong></td><td>X → Y</td><td>Y → −X</td><td>Z → Z</td><td></td></tr>
+<tr><td><strong>√X</strong></td><td>X → X</td><td>Y → Z</td><td>Z → −Y</td><td></td></tr>
+<tr><td><strong>CNOT</strong></td><td>XI → XX</td><td>IX → IX</td><td>ZI → ZI</td><td>IZ → ZZ</td></tr>
+<tr><td><strong>CZ</strong></td><td>XI → XZ</td><td>IX → ZX</td><td>ZI → ZI</td><td>IZ → IZ</td></tr>
+<tr><td><strong>SWAP</strong></td><td>XI → IX</td><td>IX → XI</td><td>ZI → IZ</td><td>IZ → ZI</td></tr>
+<tr><td><strong>iSWAP</strong></td><td>XI → ZY</td><td>IX → YZ</td><td>ZI → IZ</td><td>IZ → ZI</td></tr></tbody></table></div>
+
+<h3 id="sC-2-4"><span class="n">C.2.4</span>Gates in practice</h3>
+
+<div class="tw"><table>
+<caption><b>Table C.9.</b> <em>From <a href="chapter-04.html">Chapter 4</a>, Table 4.4.</em>  The native entangling operations of the main hardware platforms. Speeds are typical orders of magnitude, as of 2026.</caption>
+<thead><tr><th>Platform</th><th>Native entangling gate</th><th>Physical mechanism</th><th>Typical duration</th></tr></thead><tbody>
+<tr><td>Superconducting circuits</td><td>CZ, iSWAP-like or cross-resonance gates</td><td>Circuits exchange energy through a coupling element, driven by microwave or flux pulses</td><td>Tens to hundreds of nanoseconds</td></tr>
+<tr><td>Trapped ions</td><td>Mølmer–Sørensen gate</td><td>Laser light couples each ion's state to the shared vibration of the ions in the trap</td><td>Tens to hundreds of microseconds</td></tr>
+<tr><td>Neutral atoms</td><td>CZ</td><td>An atom excited to a very large "Rydberg" state blocks its neighbour from being excited</td><td>Under a microsecond</td></tr>
+<tr><td>Spins in silicon</td><td>CZ or √SWAP</td><td>The exchange interaction between neighbouring electrons, switched by a gate voltage</td><td>Tens of nanoseconds</td></tr>
+<tr><td>Photons</td><td>Fusion measurement</td><td>Photons do not interact, so entanglement is made by measuring pairs of them jointly</td><td>Set by the detectors</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table C.10.</b> <em>From <a href="chapter-22.html">Chapter 22</a>, Table 22.10.</em>  Some universal sets of gates.</caption>
+<thead><tr><th>Set</th><th>Remark</th></tr></thead><tbody>
+<tr><td>H, S, CNOT, T</td><td>The standard choice for fault-tolerant machines</td></tr>
+<tr><td>H and Toffoli</td><td>Universal, with only real numbers; convenient for arithmetic</td></tr>
+<tr><td>Clifford gates and doubly-controlled Z</td><td>Equivalent to the previous; natural for some codes</td></tr>
+<tr><td>Arbitrary single-qubit rotations and CNOT</td><td>The natural set for physical qubits (Chapter 4); the rotations are not available exactly on protected qubits</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table C.11.</b> <em>From <a href="chapter-04.html">Chapter 4</a>, Table 4.6.</em>  What gates cost in the two eras of quantum computing.</caption>
+<thead><tr><th>Gate</th><th>On a noisy machine today (NISQ)</th><th>On a fault-tolerant machine (FTQC)</th></tr></thead><tbody>
+<tr><td>Z, S, T and other Z rotations</td><td>Free: done by adjusting the control clock</td><td>Z and S cheap. <b>T very expensive</b>: needs one distilled magic state each</td></tr>
+<tr><td>X, H and other one-qubit rotations</td><td>Cheap: one short pulse, error around 1 in 10,000 on good hardware</td><td>Cheap for Clifford gates. Arbitrary angles must be built from many T gates (Table 4.5)</td></tr>
+<tr><td>CNOT or CZ</td><td><b>The expensive gate</b>: slower, with the highest error rate</td><td>Moderately cheap</td></tr>
+<tr><td>How an algorithm's cost is counted</td><td>Number of two-qubit gates, and depth</td><td>Number of T gates</td></tr></tbody></table></div>
+
+<h2 id="sC-3"><span class="n">C.3</span>Noise and measures of quality</h2>
+
+<div class="tw"><table>
+<caption><b>Table C.12.</b> <em>From <a href="chapter-05.html">Chapter 5</a>, Table 5.7.</em>  The standard single-qubit noise channels. In each, <i>p</i> or <i>γ</i> is the probability that the error occurs.</caption>
+<thead><tr><th>Channel</th><th>What it describes</th><th>Effect on the Bloch ball</th><th>Mathematical form</th></tr></thead><tbody>
+<tr><td><b>Bit flip</b></td><td>With probability <i>p</i>, an unwanted X gate</td><td>Squashed toward the X axis</td><td>ρ → (1−p)ρ + p XρX</td></tr>
+<tr><td><b>Phase flip</b> (dephasing)</td><td>With probability <i>p</i>, an unwanted Z gate</td><td>Squashed toward the Z axis</td><td>ρ → (1−p)ρ + p ZρZ</td></tr>
+<tr><td><b>Depolarizing</b></td><td>With probability <i>p</i>, an unwanted X, Y or Z, each equally likely</td><td>Shrunk evenly toward the centre</td><td>ρ → (1−p)ρ + (p/3)(XρX + YρY + ZρZ)</td></tr>
+<tr><td><b>Amplitude damping</b></td><td>With probability <i>γ</i>, the qubit loses its energy and falls to |0⟩</td><td>Shrunk and displaced toward the north pole</td><td>Not a mixture of Pauli gates; see Chapter 5 and Appendix B</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table C.13.</b> <em>From <a href="chapter-14.html">Chapter 14</a>, Table 14.5.</em>  Measures of how good a state or a gate is.</caption>
+<thead><tr><th>Term</th><th>Applies to</th><th>Meaning</th><th>Remark</th></tr></thead><tbody>
+<tr><td>Fidelity</td><td>A state</td><td>The probability that the state would pass a perfect test for being the intended one</td><td>1 is perfect</td></tr>
+<tr><td>Error, or infidelity</td><td>A state or gate</td><td>One minus the fidelity</td><td>The figure usually compared between machines</td></tr>
+<tr><td>Purity</td><td>A state</td><td>How far the state is from random noise: the length of the arrow in Figure 14.1</td><td>Distinguishes a clean state that is wrong from a noisy one</td></tr>
+<tr><td>Average gate fidelity</td><td>A gate</td><td>The fidelity of the output, averaged over every possible input state</td><td>What randomized benchmarking reports</td></tr>
+<tr><td>Process fidelity</td><td>A gate</td><td>The fidelity when the gate acts on one half of an entangled pair</td><td>A stricter test: its error is 1.5 times the average error for one qubit and 1.25 times for two</td></tr>
+<tr><td>Worst-case error</td><td>A gate</td><td>The largest change the gate's fault can make to the probability of any outcome, for any input</td><td>What the theorems of fault tolerance refer to (Section 14.2.4)</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table C.14.</b> <em>From <a href="chapter-05.html">Chapter 5</a>, Table 5.6.</em>  The largest circuit that still succeeds half the time, for a given error rate per gate.</caption>
+<thead><tr><th class="r">Error rate per gate</th><th class="r">Fidelity</th><th class="r">Gates before success falls to 50%</th><th>Status in 2026</th></tr></thead><tbody>
+<tr><td class="r">1 in 100</td><td class="r">99%</td><td class="r">69</td><td>Surpassed on all leading platforms</td></tr>
+<tr><td class="r">1 in 1,000</td><td class="r">99.9%</td><td class="r">693</td><td>Typical of the best large processors</td></tr>
+<tr><td class="r">1 in 10,000</td><td class="r">99.99%</td><td class="r">6,931</td><td>Reached for two-qubit gates on a single pair of ions</td></tr>
+<tr><td class="r">1 in a million</td><td class="r">99.9999%</td><td class="r">693,000</td><td>Reached only for single-qubit gates on one ion</td></tr>
+<tr class="hl"><td class="r">1 in a trillion</td><td class="r">12 nines</td><td class="r">693 billion</td><td>What large algorithms need. Not reachable by any physical qubit</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table C.15.</b> <em>From <a href="chapter-05.html">Chapter 5</a>, Table 5.10.</em>  A reader's guide to the specifications of a quantum processor.</caption>
+<thead><tr><th>Quantity</th><th>Symbol</th><th>What it tells you</th><th>What to ask</th></tr></thead><tbody>
+<tr><td>Number of qubits</td><td>n</td><td>The width of circuit that will fit</td><td>How many are actually usable together?</td></tr>
+<tr><td>Energy relaxation time</td><td>T₁</td><td>How long a qubit holds a 1</td><td>Median over the device, or best qubit?</td></tr>
+<tr><td>Coherence time</td><td>T₂*, T₂</td><td>How long a superposition keeps its phase</td><td>Ramsey, or with echo pulses?</td></tr>
+<tr><td>Single-qubit gate error</td><td>ε₁</td><td>Accuracy of rotations</td><td>Measured on one qubit alone, or with all running at once?</td></tr>
+<tr><td>Two-qubit gate error</td><td>ε₂</td><td>The usual limit on circuit size</td><td>Median over all pairs? Measured in parallel?</td></tr>
+<tr><td>Readout and preparation error</td><td>SPAM</td><td>Accuracy of starting and finishing</td><td>How long does readout take? Does it disturb neighbours?</td></tr>
+<tr><td>Gate and cycle time</td><td>t<sub>g</sub></td><td>How fast the machine runs</td><td>Including measurement and reset?</td></tr>
+<tr><td>Connectivity</td><td></td><td>How many SWAPs an algorithm will need</td><td>Fixed, or reconfigurable? At what cost in time?</td></tr>
+<tr><td>Leakage and loss rates</td><td></td><td>Errors outside the Pauli model</td><td>Are they detected and removed?</td></tr>
+<tr><td>Mid-circuit measurement and reset</td><td></td><td>Whether error correction is possible at all</td><td>What is the error on the qubits not being measured?</td></tr></tbody></table></div>
+
+<h2 id="sC-4"><span class="n">C.4</span>Error-correcting codes</h2>
+
+<p>A code is labelled [[n, k, d]]: n physical qubits hold k logical qubits with distance d, and a code of distance d can correct any (d − 1)/2 errors, rounded down.</p>
+
+<div class="tw"><table>
+<caption><b>Table C.16.</b> <em>From <a href="chapter-17.html">Chapter 17</a>, Table 17.21.</em>  Some quantum codes.</caption>
+<thead><tr><th>Code</th><th>[[n, k, d]]</th><th class="r">Physical per logical</th><th>Where discussed</th></tr></thead><tbody>
+<tr><td>Four-qubit detecting code</td><td>[[4, 2, 2]]</td><td class="r">2</td><td>Chapter 17; used in many early experiments</td></tr>
+<tr><td>Five-qubit code</td><td>[[5, 1, 3]]</td><td class="r">5</td><td>Section 17.6.1</td></tr>
+<tr><td>Steane code</td><td>[[7, 1, 3]]</td><td class="r">7</td><td>Section 17.6.2</td></tr>
+<tr><td>Shor code</td><td>[[9, 1, 3]]</td><td class="r">9</td><td>Section 17.4</td></tr>
+<tr><td>Surface code, distance 3</td><td>[[9, 1, 3]]</td><td class="r">9, plus 8 helpers</td><td>Chapter 19</td></tr>
+<tr><td>Surface code, distance d</td><td>[[d², 1, d]]</td><td class="r">d², plus d² − 1 helpers</td><td>Chapter 19</td></tr>
+<tr><td>Surface code, distance 7</td><td>[[49, 1, 7]]</td><td class="r">49, plus 48 helpers</td><td>Google's Willow experiment</td></tr>
+<tr><td>Golay code</td><td>[[23, 1, 7]]</td><td class="r">23</td><td>Chapter 20</td></tr>
+<tr><td>IBM's "gross" code</td><td>[[144, 12, 12]]</td><td class="r">12, plus 12 helpers</td><td>Chapter 20</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table C.17.</b> <em>From <a href="chapter-17.html">Chapter 17</a>, Table 17.4.</em>  What a code of given distance can do.</caption>
+<thead><tr><th class="r">Distance d</th><th class="r">Errors detected (d − 1)</th><th class="r">Errors corrected</th><th>Example in this book</th></tr></thead><tbody>
+<tr><td class="r">2</td><td class="r">1</td><td class="r">0</td><td>Four-qubit detecting code</td></tr>
+<tr><td class="r">3</td><td class="r">2</td><td class="r">1</td><td>Shor, Steane and five-qubit codes; smallest surface code</td></tr>
+<tr><td class="r">5</td><td class="r">4</td><td class="r">2</td><td>Surface code on 25 data qubits</td></tr>
+<tr><td class="r">7</td><td class="r">6</td><td class="r">3</td><td>Surface code on 49 data qubits (Google's Willow experiment)</td></tr>
+<tr><td class="r">25</td><td class="r">24</td><td class="r">12</td><td>Roughly what Shor's algorithm will need (Chapter 25)</td></tr></tbody></table></div>
+
+<h3 id="sC-4-1"><span class="n">C.4.1</span>The surface code</h3>
+
+<div class="tw"><table>
+<caption><b>Table C.18.</b> <em>From <a href="chapter-19.html">Chapter 19</a>, Table 19.4.</em>  The surface code at various distances.</caption>
+<thead><tr><th class="r">Distance</th><th class="r">Data qubits</th><th class="r">Measure qubits</th><th class="r">Total</th><th class="r">Errors corrected</th><th>Status</th></tr></thead><tbody>
+<tr><td class="r">3</td><td class="r">9</td><td class="r">8</td><td class="r">17</td><td class="r">1</td><td>Demonstrated 2022</td></tr>
+<tr><td class="r">5</td><td class="r">25</td><td class="r">24</td><td class="r">49</td><td class="r">2</td><td>Demonstrated 2023</td></tr>
+<tr><td class="r">7</td><td class="r">49</td><td class="r">48</td><td class="r">97</td><td class="r">3</td><td>Demonstrated 2024</td></tr>
+<tr><td class="r">9</td><td class="r">81</td><td class="r">80</td><td class="r">161</td><td class="r">4</td><td></td></tr>
+<tr><td class="r">11</td><td class="r">121</td><td class="r">120</td><td class="r">241</td><td class="r">5</td><td></td></tr>
+<tr><td class="r">15</td><td class="r">225</td><td class="r">224</td><td class="r">449</td><td class="r">7</td><td></td></tr>
+<tr><td class="r">21</td><td class="r">441</td><td class="r">440</td><td class="r">881</td><td class="r">10</td><td></td></tr>
+<tr><td class="r">27</td><td class="r">729</td><td class="r">728</td><td class="r">1,457</td><td class="r">13</td><td>A million-operation machine at Λ ≈ 2</td></tr>
+<tr><td class="r">31</td><td class="r">961</td><td class="r">960</td><td class="r">1,921</td><td class="r">15</td><td></td></tr>
+</tbody></table></div>
+
+<p>Below the threshold, each increase of the distance by two divides the logical error by a constant factor Λ, which grows as the physical error falls. The book uses throughout the rule of thumb</p>
+
+<span class="eq">ε<sub>d</sub> ≈ 0.03 / Λ<sup>(d+1)/2</sup>      with 2d² − 1 physical qubits per logical qubit</span>
+
+<figure><svg viewBox="0 0 680 320" role="img" aria-label="Graph of logical error per round against code distance from 3 to 31, on a logarithmic scale, for suppression factors of 2, 4 and 10. Each is a straight falling line. The higher the suppression factor, the steeper the fall: at distance 21 the errors are about 1.5 in a hundred thousand, 7 in a thousand million, and 3 in a million million."><text x="16.0" y="22.0" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="600" >The scaling law: logical error against code distance</text><line x1="86" y1="250" x2="560" y2="250" stroke="var(--muted)"/><line x1="86" y1="40" x2="86" y2="250" stroke="var(--muted)"/><line x1="86" y1="40.0" x2="560" y2="40.0" stroke="var(--line)"/><text x="78.0" y="44.0" font-size="11.5" fill="var(--muted)" text-anchor="end" font-weight="400" >10⁻¹</text><line x1="86" y1="70.0" x2="560" y2="70.0" stroke="var(--line)"/><text x="78.0" y="74.0" font-size="11.5" fill="var(--muted)" text-anchor="end" font-weight="400" >10⁻³</text><line x1="86" y1="100.0" x2="560" y2="100.0" stroke="var(--line)"/><text x="78.0" y="104.0" font-size="11.5" fill="var(--muted)" text-anchor="end" font-weight="400" >10⁻⁵</text><line x1="86" y1="130.0" x2="560" y2="130.0" stroke="var(--line)"/><text x="78.0" y="134.0" font-size="11.5" fill="var(--muted)" text-anchor="end" font-weight="400" >10⁻⁷</text><line x1="86" y1="160.0" x2="560" y2="160.0" stroke="var(--line)"/><text x="78.0" y="164.0" font-size="11.5" fill="var(--muted)" text-anchor="end" font-weight="400" >10⁻⁹</text><line x1="86" y1="190.0" x2="560" y2="190.0" stroke="var(--line)"/><text x="78.0" y="194.0" font-size="11.5" fill="var(--muted)" text-anchor="end" font-weight="400" >10⁻¹¹</text><line x1="86" y1="220.0" x2="560" y2="220.0" stroke="var(--line)"/><text x="78.0" y="224.0" font-size="11.5" fill="var(--muted)" text-anchor="end" font-weight="400" >10⁻¹³</text><line x1="86" y1="250.0" x2="560" y2="250.0" stroke="var(--line)"/><text x="78.0" y="254.0" font-size="11.5" fill="var(--muted)" text-anchor="end" font-weight="400" >10⁻¹⁵</text><text x="86.0" y="268.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >3</text><text x="153.7" y="268.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >7</text><text x="221.4" y="268.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >11</text><text x="289.1" y="268.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >15</text><text x="356.9" y="268.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >19</text><text x="424.6" y="268.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >23</text><text x="492.3" y="268.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >27</text><text x="560.0" y="268.0" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >31</text><polyline points="86.0,56.9 119.9,61.4 153.7,65.9 187.6,70.4 221.4,74.9 255.3,79.5 289.1,84.0 323.0,88.5 356.9,93.0 390.7,97.5 424.6,102.0 458.4,106.5 492.3,111.1 526.1,115.6 560.0,120.1" fill="none" stroke="var(--muted)" stroke-width="2.6" stroke-linejoin="round" /><text x="568.0" y="124.1" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="700" >Λ = 2</text><polyline points="86.0,65.9 119.9,74.9 153.7,84.0 187.6,93.0 221.4,102.0 255.3,111.1 289.1,120.1 323.0,129.1 356.9,138.2 390.7,147.2 424.6,156.2 458.4,165.2 492.3,174.3 526.1,183.3 560.0,192.3" fill="none" stroke="var(--warm)" stroke-width="2.6" stroke-linejoin="round" /><text x="568.0" y="196.3" font-size="12" fill="var(--warm)" text-anchor="start" font-weight="700" >Λ = 4</text><polyline points="86.0,77.8 119.9,92.8 153.7,107.8 187.6,122.8 221.4,137.8 255.3,152.8 289.1,167.8 323.0,182.8 356.9,197.8 390.7,212.8 424.6,227.8 458.4,242.8" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round" /><text x="466.4" y="246.8" font-size="12" fill="var(--accent)" text-anchor="start" font-weight="700" >Λ = 10</text><text x="30.0" y="145.0" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400" transform="rotate(-90 30 145)">logical error per round</text><text x="323.0" y="286.0" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="400" >code distance d</text><text x="16.0" y="310.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >Computed from ε = 0.03/Λ^((d+1)/2), the rule of thumb used throughout the book (Chapters 18 and 19).</text></svg><figcaption><b>Figure C.4.</b> The scaling law.</figcaption></figure>
+
+<div class="tw"><table>
+<caption><b>Table C.19.</b> The surface-code distance needed for a target logical error per round, and the physical qubits per logical qubit (2d² − 1), for several values of Λ. Computed from the rule of thumb above. Λ = 2.14 is the value measured on Google's Willow processor in 2024 (Chapter 19). Routing space and factories are extra.</caption>
+<thead><tr><th class="r" rowspan="2">Λ</th><th colspan="2">Error 10⁻⁶</th><th colspan="2">Error 10⁻⁹</th><th colspan="2">Error 10⁻¹²</th></tr><tr><th class="r">d</th><th class="r">qubits</th><th class="r">d</th><th class="r">qubits</th><th class="r">d</th><th class="r">qubits</th></tr></thead><tbody>
+<tr><td class="r">2</td><td class="r">29</td><td class="r">1,681</td><td class="r">49</td><td class="r">4,801</td><td class="r">69</td><td class="r">9,521</td></tr>
+<tr><td class="r">2.14</td><td class="r">27</td><td class="r">1,457</td><td class="r">45</td><td class="r">4,049</td><td class="r">63</td><td class="r">7,937</td></tr>
+<tr><td class="r">3</td><td class="r">19</td><td class="r">721</td><td class="r">31</td><td class="r">1,921</td><td class="r">43</td><td class="r">3,697</td></tr>
+<tr><td class="r">4</td><td class="r">15</td><td class="r">449</td><td class="r">25</td><td class="r">1,249</td><td class="r">35</td><td class="r">2,449</td></tr>
+<tr><td class="r">10</td><td class="r">9</td><td class="r">161</td><td class="r">15</td><td class="r">449</td><td class="r">21</td><td class="r">881</td></tr>
+<tr><td class="r">20</td><td class="r">7</td><td class="r">97</td><td class="r">11</td><td class="r">241</td><td class="r">17</td><td class="r">577</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table C.20.</b> <em>From <a href="chapter-25.html">Chapter 25</a>, Table 25.9.</em>  Scales of reliable computation, with the logical error rate each requires and the surface-code distance that would give it at Λ = 10. Computed from the scaling law; "operations" here means logical qubit-rounds.</caption>
+<thead><tr><th>Name</th><th class="r">Reliable operations</th><th class="r">Error needed per operation</th><th class="r">Distance</th><th class="r">Physical qubits per logical qubit</th></tr></thead><tbody>
+<tr><td>Kiloquop</td><td class="r">1.0 × 10³</td><td class="r">1.0 × 10⁻⁴</td><td class="r">5</td><td class="r">49</td></tr>
+<tr><td>Megaquop</td><td class="r">1.0 × 10⁶</td><td class="r">1.0 × 10⁻⁷</td><td class="r">11</td><td class="r">241</td></tr>
+<tr><td>Gigaquop</td><td class="r">1.0 × 10⁹</td><td class="r">1.0 × 10⁻¹⁰</td><td class="r">17</td><td class="r">577</td></tr>
+<tr><td>Teraquop</td><td class="r">1.0 × 10¹²</td><td class="r">1.0 × 10⁻¹³</td><td class="r">23</td><td class="r">1,057</td></tr></tbody></table></div>
+
+<h3 id="sC-4-2"><span class="n">C.4.2</span>Beyond the surface code</h3>
+
+<div class="tw"><table>
+<caption><b>Table C.21.</b> <em>From <a href="chapter-20.html">Chapter 20</a>, Table 20.8.</em>  Some bivariate bicycle codes, with the surface code for comparison.</caption>
+<thead><tr><th>Code [[n, k, d]]</th><th class="r">Physical qubits, with check qubits</th><th class="r">Logical qubits</th><th class="r">Distance</th><th class="r">Physical per logical</th><th class="r">Surface code at that distance, per logical</th></tr></thead><tbody>
+<tr><td>[[72, 12, 6]]</td><td class="r">144</td><td class="r">12</td><td class="r">6</td><td class="r">12</td><td class="r">71</td></tr>
+<tr><td>[[90, 8, 10]]</td><td class="r">180</td><td class="r">8</td><td class="r">10</td><td class="r">23</td><td class="r">199</td></tr>
+<tr><td>[[144, 12, 12]], the “gross” code</td><td class="r">288</td><td class="r">12</td><td class="r">12</td><td class="r">24</td><td class="r">287</td></tr>
+<tr><td>[[288, 12, 18]], the “two-gross” code</td><td class="r">576</td><td class="r">12</td><td class="r">18</td><td class="r">48</td><td class="r">647</td></tr></tbody></table></div>
+
+<figure><svg viewBox="0 0 680 290" role="img" aria-label="Bar chart comparing physical qubits per logical qubit. Surface code at distances 6, 10, 12 and 18: 71, 199, 287 and 647. Bivariate bicycle codes of the same distances: 12, 23, 24 and 48."><text x="16.0" y="22.0" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="600" >Physical qubits per logical qubit: surface code against sparse codes</text><line x1="300.9" y1="36" x2="300.9" y2="232" stroke="var(--line)"/><text x="300.9" y="246.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >10</text><line x1="430.4" y1="36" x2="430.4" y2="232" stroke="var(--line)"/><text x="430.4" y="246.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >100</text><line x1="560.0" y1="36" x2="560.0" y2="232" stroke="var(--line)"/><text x="560.0" y="246.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >1,000</text><text x="254.0" y="54.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Surface code, distance 6</text><rect x="262" y="43" width="149.2" height="15" rx="3" fill="var(--muted)" opacity="0.5"/><text x="417.2" y="55.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >71</text><text x="254.0" y="78.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >[[72, 12, 6]]</text><rect x="262" y="67" width="49.1" height="15" rx="3" fill="var(--green)" opacity="0.88"/><text x="317.1" y="79.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >12</text><text x="254.0" y="102.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Surface code, distance 10</text><rect x="262" y="91" width="207.2" height="15" rx="3" fill="var(--muted)" opacity="0.5"/><text x="475.2" y="103.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >199</text><text x="254.0" y="126.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >[[90, 8, 10]]</text><rect x="262" y="115" width="84.5" height="15" rx="3" fill="var(--green)" opacity="0.88"/><text x="352.5" y="127.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >23</text><text x="254.0" y="150.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Surface code, distance 12</text><rect x="262" y="139" width="227.8" height="15" rx="3" fill="var(--muted)" opacity="0.5"/><text x="495.8" y="151.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >287</text><text x="254.0" y="174.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >[[144, 12, 12]], “gross”</text><rect x="262" y="163" width="88.1" height="15" rx="3" fill="var(--green)" opacity="0.88"/><text x="356.1" y="175.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >24</text><text x="254.0" y="198.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Surface code, distance 18</text><rect x="262" y="187" width="273.5" height="15" rx="3" fill="var(--muted)" opacity="0.5"/><text x="541.5" y="199.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >647</text><text x="254.0" y="222.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >[[288, 12, 18]], “two-gross”</text><rect x="262" y="211" width="127.1" height="15" rx="3" fill="var(--green)" opacity="0.88"/><text x="395.1" y="223.0" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" >48</text><text x="16.0" y="268.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >From Table 20.8, counting data and check qubits. Storage only: the sparse codes need extra qubits and long-range</text><text x="16.0" y="286.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >connections to compute (Chapter 20).</text></svg><figcaption><b>Figure C.5.</b> Sparse codes against the surface code.</figcaption></figure>
+
+<div class="tw"><table>
+<caption><b>Table C.22.</b> <em>From <a href="chapter-20.html">Chapter 20</a>, Table 20.14.</em>  Three bosonic codes.</caption>
+<thead><tr><th>Code</th><th>The two code states</th><th>Protects against</th><th>First realised</th></tr></thead><tbody>
+<tr><td>Cat</td><td>Two bright states of the field that are opposite in sign</td><td>Bit flips, exponentially well; leaves phase flips</td><td>2015–2020</td></tr>
+<tr><td>Binomial</td><td>Superpositions of specific photon numbers, such as 0 and 4 against 2</td><td>The loss of a photon, which is detected as a change from even to odd</td><td>2019</td></tr>
+<tr><td>Grid (GKP)</td><td>A regular grid of sharp peaks in position and momentum</td><td>Any small shift of the oscillator's state</td><td>2019–2020</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table C.23.</b> <em>From <a href="chapter-20.html">Chapter 20</a>, Table 20.27.</em>  What each alternative gives up.</caption>
+<thead><tr><th>Scheme</th><th>Gives up</th><th>To gain</th></tr></thead><tbody>
+<tr><td>Colour code</td><td>Small checks; simple decoding; some threshold</td><td>Easy Clifford gates; fewer data qubits</td></tr>
+<tr><td>Long-range sparse codes</td><td>Neighbour-only wiring; simple logical gates</td><td>Many logical qubits per block</td></tr>
+<tr><td>Cat qubits</td><td>Ordinary gates; the simplicity of a two-level qubit</td><td>One kind of error almost eliminated</td></tr>
+<tr><td>Grid states</td><td>Ease of preparation</td><td>Efficient correction of an oscillator's natural errors</td></tr>
+<tr><td>Erasure qubits</td><td>One physical element per qubit; an extra check every cycle</td><td>Errors that say where they are</td></tr>
+<tr><td>High-rate concatenation</td><td>Local wiring; large distance in one step</td><td>Very few physical qubits per logical qubit</td></tr></tbody></table></div>
+
+<h2 id="sC-5"><span class="n">C.5</span>Logical operations and magic states</h2>
+
+<div class="tw"><table>
+<caption><b>Table C.24.</b> <em>From <a href="chapter-22.html">Chapter 22</a>, Table 22.4.</em>  Transversal gates of some codes.</caption>
+<thead><tr><th>Code</th><th>CNOT</th><th>H</th><th>S</th><th>T</th><th>Other</th></tr></thead><tbody>
+<tr><td>Steane [[7, 1, 3]] and 2-D colour codes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>The whole Clifford group</td></tr>
+<tr><td>Surface code</td><td>Yes</td><td>Only with a rotation of the patch afterwards</td><td>No</td><td>No</td><td></td></tr>
+<tr><td>Five-qubit code [[5, 1, 3]]</td><td>No</td><td>No</td><td>No</td><td>No</td><td>One unusual Clifford gate of order three</td></tr>
+<tr><td>Fifteen-qubit code [[15, 1, 3]] and 3-D colour codes</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Eight-qubit code [[8, 3, 2]]</td><td>Yes</td><td>No</td><td>No</td><td>No</td><td>A doubly-controlled Z between its three logical qubits</td></tr>
+<tr><td>Bivariate bicycle codes</td><td>Yes, between blocks</td><td>No</td><td>No</td><td>No</td><td>Shifts of the grid that permute logical qubits</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table C.25.</b> <em>From <a href="chapter-22.html">Chapter 22</a>, Table 22.14.</em>  Logical operations on surface-code patches, and what they cost. One unit of time is d rounds of checks. Figures are typical of published schemes.</caption>
+<thead><tr><th>Operation</th><th>How</th><th>Time</th><th>Extra space</th></tr></thead><tbody>
+<tr><td>Prepare logical 0 or +</td><td>Prepare every data qubit in 0 or +, then start the checks</td><td>Negligible</td><td>None</td></tr>
+<tr><td>Measure in Z or X</td><td>Measure every data qubit; decode</td><td>Negligible</td><td>None</td></tr>
+<tr><td>Pauli gates</td><td>Update the frame</td><td>None</td><td>None</td></tr>
+<tr><td>Joint measurement of two patches</td><td>Merge and split</td><td>1 unit</td><td>The seam</td></tr>
+<tr><td>Joint measurement of many patches</td><td>One merge through a shared strip</td><td>1 unit</td><td>The strip</td></tr>
+<tr><td>CNOT</td><td>Two joint measurements with a helper</td><td>2 units</td><td>A helper patch</td></tr>
+<tr><td>Hadamard</td><td>Hadamard on every data qubit, then turn the patch through a right angle</td><td>About 3 units</td><td>Room to turn</td></tr>
+<tr><td>S gate</td><td>Joint measurement with a helper in a special state, or a direct measurement in the Y basis</td><td>1 to 2 units</td><td>A helper patch</td></tr>
+<tr><td>Move a logical qubit</td><td>Grow the patch in one direction, shrink it from the other</td><td>1 unit</td><td>The path</td></tr>
+<tr><td>T gate</td><td>Joint measurement with a magic state</td><td>1 unit, plus the cost of the state</td><td>A factory (Chapter 23)</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table C.26.</b> <em>From <a href="chapter-23.html">Chapter 23</a>, Table 23.9.</em>  Some distillation protocols. The last column, the yield exponent, measures how the number of raw states grows with the quality demanded: the smaller the better.</caption>
+<thead><tr><th>Protocol</th><th class="r">Inputs</th><th class="r">Outputs</th><th>Output error</th><th class="r">Yield exponent γ</th></tr></thead><tbody>
+<tr><td>15-to-1</td><td class="r">15</td><td class="r">1</td><td>35p³</td><td class="r">2.46</td></tr>
+<tr><td>Bravyi–Haah, 14-to-2</td><td class="r">14</td><td class="r">2</td><td>7p²</td><td class="r">2.81</td></tr>
+<tr><td>Bravyi–Haah, large blocks (limit)</td><td class="r">3k + 8</td><td class="r">k</td><td>(3k + 1)p²</td><td class="r">1.58</td></tr>
+<tr><td>20-to-4</td><td class="r">20</td><td class="r">4</td><td>22p²</td><td class="r">2.32</td></tr>
+<tr><td>8 T states to 1 CCZ state</td><td class="r">8</td><td class="r">1</td><td>28p²</td><td class="r">3.00</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table C.27.</b> <em>From <a href="chapter-23.html">Chapter 23</a>, Table 23.20.</em>  The T-cost of some common operations.</caption>
+<thead><tr><th>Operation</th><th>Cost</th><th>Remark</th></tr></thead><tbody>
+<tr><td>Pauli and Clifford gates</td><td>0</td><td></td></tr>
+<tr><td>T gate</td><td>1</td><td></td></tr>
+<tr><td>Rotation by an arbitrary angle, to accuracy ε</td><td>About 3 log₂(1/ε) T</td><td>Table 22.11; thirty to a hundred each</td></tr>
+<tr><td>Toffoli gate</td><td>7 T, or 4 T with a helper, or one CCZ state</td><td></td></tr>
+<tr><td>Adding two n-bit numbers</td><td>About n Toffolis, or 4n T</td><td>Half of what was thought necessary before 2018</td></tr>
+<tr><td>Multiplying two n-bit numbers, schoolbook method</td><td>About n² Toffolis</td><td>Why factoring is expensive</td></tr>
+<tr><td>Looking up one of N stored values</td><td>About N Toffolis, or fewer with extra qubits</td><td>Central to modern chemistry algorithms</td></tr></tbody></table></div>
+
+<h2 id="sC-6"><span class="n">C.6</span>Hardware platforms, as of late 2026</h2>
+
+<p>The five tables that follow are the comparison of Chapter 12. They are dated, and the chapter gives the source of each figure and the cautions needed in comparing them: a best result on one pair of qubits is a different thing from an average over a working machine.</p>
+
+<div class="tw"><table>
+<caption><b>Table C.28.</b> <em>From <a href="chapter-12.html">Chapter 12</a>, Table 12.2.</em>  Two-qubit gate error by platform, as of late 2026.</caption>
+<thead><tr><th>Platform</th><th class="r">Best published</th><th class="r">Across a larger device</th><th>Notes and sources</th></tr></thead><tbody>
+<tr><td>Trapped ions</td><td class="r">0.0084%</td><td class="r">0.079%</td><td>One pair, Oxford Ionics and IonQ, 2025; average over the 98 qubits of Quantinuum's Helios</td></tr>
+<tr><td>Superconducting circuits</td><td class="r">about 0.1%</td><td class="r">0.33%</td><td>Isolated pairs in several laboratories; average over Google's 105-qubit Willow</td></tr>
+<tr><td>Neutral atoms</td><td class="r">0.15%</td><td class="r">0.5%</td><td>Harvard, 2026 preprint; gates applied in parallel across an array, 2023</td></tr>
+<tr><td>Spins in silicon</td><td class="r">about 0.1 to 0.2%</td><td class="r">below 1%</td><td>Best two-qubit devices; every device tested from a 300 mm production line</td></tr>
+<tr><td>Photons</td><td class="r">–</td><td class="r">about 0.8%</td><td>Fusion measurement, of detected photons only. Loss is additional and larger</td></tr>
+<tr><td>Topological</td><td class="r">–</td><td class="r">–</td><td>No gate published (Chapter 11)</td></tr></tbody></table></div>
+
+<figure><svg viewBox="0 0 680 256" role="img" aria-label="Two-qubit gate error by platform on a logarithmic scale, showing the best published value and the value across a larger device. Trapped ions: 0.0084 and 0.079 per cent. Superconducting circuits: about 0.1 and 0.33. Neutral atoms: 0.15 and 0.5. Spins in silicon: about 0.15 and below 1. Photons: about 0.8 for fusion. A line marks the threshold of about 1 per cent."><text x="16.0" y="22.0" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="600" >Two-qubit gate error by platform, late 2026</text><line x1="283.3" y1="38" x2="283.3" y2="186" stroke="var(--line)" /><text x="283.3" y="200.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >0.01%</text><line x1="410.0" y1="38" x2="410.0" y2="186" stroke="var(--line)" /><text x="410.0" y="200.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >0.1%</text><line x1="536.7" y1="38" x2="536.7" y2="186" stroke="var(--warm)" stroke-dasharray="5 4"/><text x="536.7" y="200.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >1%</text><text x="540.7" y="48.0" font-size="10.5" fill="var(--warm)" text-anchor="start" font-weight="700" >threshold</text><text x="206.0" y="66.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Trapped ions</text><line x1="273.7" y1="62" x2="397.0" y2="62" stroke="var(--muted)" stroke-width="2"/><circle cx="273.7" cy="62" r="6" fill="var(--accent)"/><circle cx="397.0" cy="62" r="6" fill="var(--warm)"/><text x="206.0" y="94.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Superconducting circuits</text><line x1="410.0" y1="90" x2="475.7" y2="90" stroke="var(--muted)" stroke-width="2"/><circle cx="410.0" cy="90" r="6" fill="var(--accent)"/><circle cx="475.7" cy="90" r="6" fill="var(--warm)"/><text x="206.0" y="122.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Neutral atoms</text><line x1="432.3" y1="118" x2="498.5" y2="118" stroke="var(--muted)" stroke-width="2"/><circle cx="432.3" cy="118" r="6" fill="var(--accent)"/><circle cx="498.5" cy="118" r="6" fill="var(--warm)"/><text x="206.0" y="150.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Spins in silicon</text><line x1="432.3" y1="146" x2="536.7" y2="146" stroke="var(--muted)" stroke-width="2"/><circle cx="432.3" cy="146" r="6" fill="var(--accent)"/><circle cx="536.7" cy="146" r="6" fill="var(--warm)"/><text x="206.0" y="178.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Photons (fusion)</text><circle cx="524.4" cy="174" r="6" fill="var(--warm)"/><circle cx="24" cy="222" r="6" fill="var(--accent)"/><text x="36.0" y="226.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >best published, usually one pair</text><circle cx="264" cy="222" r="6" fill="var(--warm)"/><text x="276.0" y="226.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >across a larger device</text><text x="16.0" y="246.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >From Table 12.2, where the sources are given. Silicon: middle of its best range, and its upper bound of 1%.</text></svg><figcaption><b>Figure C.6.</b> Two-qubit gate error by platform.</figcaption></figure>
+
+<div class="tw"><table>
+<caption><b>Table C.29.</b> <em>From <a href="chapter-12.html">Chapter 12</a>, Table 12.7.</em>  Single-qubit gates, preparation and measurement, as of late 2026. Machine figures are averages over the device named.</caption>
+<thead><tr><th>Platform</th><th>Single-qubit gate error</th><th>Preparation and measurement error</th><th>Remarks</th></tr></thead><tbody>
+<tr><td>Trapped ions</td><td>0.0025% across Helios; record 0.000015% on one ion</td><td>A few hundredths of a per cent</td><td>The best on every count. Measurement scatters light, so it is done in a separate zone</td></tr>
+<tr><td>Superconducting circuits</td><td>About 0.035% across Willow</td><td>About 0.8% across Willow</td><td>Measurement is the least accurate operation and the slowest</td></tr>
+<tr><td>Neutral atoms</td><td>About 0.02%</td><td>Of the order of 1%, including atoms lost</td><td>Imaging is slow; improving quickly (Chapter 8)</td></tr>
+<tr><td>Spins in silicon</td><td>About 0.1%, including when driven together</td><td>Down to 0.1% in the best devices</td><td>Measurement is slow (Chapter 10)</td></tr>
+<tr><td>Photons</td><td>Negligible</td><td>Detectors miss about 2% of photons</td><td>A missed photon is a loss, not a wrong answer</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table C.30.</b> <em>From <a href="chapter-12.html">Chapter 12</a>, Table 12.4.</em>  Timescales by platform. Values are typical orders of magnitude, from the chapters cited.</caption>
+<thead><tr><th>Platform</th><th>Two-qubit gate</th><th>Measurement</th><th>Full error-correction cycle</th><th>What sets the pace</th></tr></thead><tbody>
+<tr><td>Superconducting circuits (Ch. 6)</td><td>20 to 70 ns</td><td>Hundreds of ns</td><td>About 1 µs (measured: 1.1 µs on Willow)</td><td>Readout</td></tr>
+<tr><td>Spins in silicon (Ch. 10)</td><td>10 to 100 ns</td><td>1 µs to 1 ms</td><td>Not yet measured on a real code</td><td>Readout</td></tr>
+<tr><td>Neutral atoms (Ch. 8)</td><td>0.2 to 1 µs</td><td>Milliseconds</td><td>Milliseconds</td><td>Moving atoms; imaging</td></tr>
+<tr><td>Trapped ions (Ch. 7)</td><td>Tens of µs to 1 ms</td><td>Hundreds of µs</td><td>Milliseconds to tens of ms</td><td>Gate physics; transport; re-cooling</td></tr>
+<tr><td>Photons (Ch. 9)</td><td colspan="3">Nanoseconds per operation in principle</td><td>Switches, electronics, fibre delays</td></tr></tbody></table></div>
+
+<figure><svg viewBox="0 0 680 232" role="img" aria-label="Timescales by platform on a logarithmic axis from ten nanoseconds to a tenth of a second. Two-qubit gates: silicon spins 10 to 100 nanoseconds, superconducting circuits 20 to 70 nanoseconds, neutral atoms 0.2 to 1 microsecond, trapped ions tens of microseconds to a millisecond. Error-correction cycles: about one microsecond for superconducting circuits and milliseconds for atoms and ions."><text x="16.0" y="22.0" font-size="13.5" fill="var(--ink)" text-anchor="start" font-weight="600" >How fast each platform runs</text><line x1="237.1" y1="38" x2="237.1" y2="160" stroke="var(--line)"/><text x="237.1" y="174.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >10 ns</text><line x1="294.3" y1="38" x2="294.3" y2="160" stroke="var(--line)"/><text x="294.3" y="174.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >100 ns</text><line x1="351.4" y1="38" x2="351.4" y2="160" stroke="var(--line)"/><text x="351.4" y="174.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >1 µs</text><line x1="408.6" y1="38" x2="408.6" y2="160" stroke="var(--line)"/><text x="408.6" y="174.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >10 µs</text><line x1="465.7" y1="38" x2="465.7" y2="160" stroke="var(--line)"/><text x="465.7" y="174.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >100 µs</text><line x1="522.9" y1="38" x2="522.9" y2="160" stroke="var(--line)"/><text x="522.9" y="174.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >1 ms</text><line x1="580.0" y1="38" x2="580.0" y2="160" stroke="var(--line)"/><text x="580.0" y="174.0" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="400" >10 ms</text><text x="206.0" y="62.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Spins in silicon</text><rect x="237.1" y="51" width="57.1" height="14" rx="4" fill="var(--accent)" opacity=".88"/><text x="206.0" y="90.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Superconducting circuits</text><rect x="254.3" y="79" width="31.1" height="14" rx="4" fill="var(--accent)" opacity=".88"/><rect x="353.8" y="79" width="6.0" height="14" rx="4" fill="var(--warm)" opacity=".88"/><text x="206.0" y="118.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Neutral atoms</text><rect x="311.5" y="107" width="39.9" height="14" rx="4" fill="var(--accent)" opacity=".88"/><rect x="522.9" y="107" width="39.9" height="14" rx="4" fill="var(--warm)" opacity=".88"/><text x="206.0" y="146.0" font-size="11" fill="var(--ink)" text-anchor="end" font-weight="600" >Trapped ions</text><rect x="425.8" y="135" width="97.1" height="14" rx="4" fill="var(--accent)" opacity=".88"/><rect x="540.1" y="135" width="67.2" height="14" rx="4" fill="var(--warm)" opacity=".88"/><rect x="18" y="191" width="14" height="12" rx="3" fill="var(--accent)"/><text x="38.0" y="201.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >two-qubit gate</text><rect x="168" y="191" width="14" height="12" rx="3" fill="var(--warm)"/><text x="188.0" y="201.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >one full round of error correction</text><text x="16.0" y="222.0" font-size="11.5" fill="var(--muted)" text-anchor="start" font-weight="400" >From Table 12.4: typical orders of magnitude. No cycle has yet been measured for silicon on a real code.</text></svg><figcaption><b>Figure C.7.</b> Timescales by platform.</figcaption></figure>
+
+<div class="tw"><table>
+<caption><b>Table C.31.</b> <em>From <a href="chapter-12.html">Chapter 12</a>, Table 12.5.</em>  Connectivity and scale by platform, as of late 2026.</caption>
+<thead><tr><th>Platform</th><th>Connectivity</th><th class="r">Largest number made or trapped</th><th class="r">Largest operated together at high fidelity</th><th>Sources</th></tr></thead><tbody>
+<tr><td>Neutral atoms</td><td>Any to any, by moving</td><td class="r">6,100</td><td class="r">448</td><td>Caltech array; Harvard-led error-corrected computations</td></tr>
+<tr><td>Superconducting circuits</td><td>2 to 4 fixed neighbours</td><td class="r">1,121</td><td class="r">105 to 156</td><td>IBM Condor (2023); Google Willow, IBM Heron and Nighthawk</td></tr>
+<tr><td>Trapped ions</td><td>All to all</td><td class="r">98</td><td class="r">98</td><td>Quantinuum Helios</td></tr>
+<tr><td>Spins in silicon</td><td>Nearest neighbour</td><td class="r">about 12</td><td class="r">6 to 12</td><td>Chapter 10</td></tr>
+<tr><td>Photons</td><td>Any, through the optical network</td><td class="r" colspan="2">Not counted this way: photons are made and consumed continuously</td><td>Chapter 9</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table C.32.</b> <em>From <a href="chapter-12.html">Chapter 12</a>, Table 12.22.</em>  Ten numbers from Part II worth remembering, all approximate and all as of late 2026.</caption>
+<thead><tr><th>Quantity</th><th class="r">Value</th></tr></thead><tbody>
+<tr><td>Two-qubit error below which the standard error-correcting code works</td><td class="r">about 1%</td></tr>
+<tr><td>Two-qubit error of a good working machine</td><td class="r">0.1 to 0.5%</td></tr>
+<tr><td>Best two-qubit error published (ions)</td><td class="r">below 0.01%</td></tr>
+<tr><td>Coherence time of a transmon on a processor</td><td class="r">0.1 ms</td></tr>
+<tr><td>Coherence time of an ion or atom clock state</td><td class="r">seconds to minutes</td></tr>
+<tr><td>Error-correction cycle, superconducting chip</td><td class="r">1 µs</td></tr>
+<tr><td>Error-correction cycle, atoms and ions</td><td class="r">milliseconds or more</td></tr>
+<tr><td>Qubits operated together at high fidelity, leading platforms</td><td class="r">100 to 450</td></tr>
+<tr><td>Physical qubits per well-protected logical qubit, at present error rates</td><td class="r">hundreds to thousands</td></tr>
+<tr><td>Physical qubits thought necessary for the large applications of Part VI</td><td class="r">hundreds of thousands to millions</td></tr></tbody></table></div>
+
+<h2 id="sC-7"><span class="n">C.7</span>Machines, estimates and formulas</h2>
+
+<div class="tw"><table>
+<caption><b>Table C.33.</b> <em>From <a href="chapter-26.html">Chapter 26</a>, Table 26.25.</em>  The state of the art in November 2026, as reported by the groups concerned.</caption>
+<thead><tr><th>Measure</th><th>Best reported</th><th>By whom</th></tr></thead><tbody>
+<tr><td>Largest surface code below threshold</td><td>Distance 7, 101 qubits; Λ = 2.14</td><td>Google (2024)</td></tr>
+<tr><td>Lowest logical memory error</td><td>5 × 10⁻⁶ per round, at about 0.2 s per round; Λ about 12</td><td>Quantinuum (October 2026)</td></tr>
+<tr><td>Lowest logical memory error on a fast platform</td><td>About 10⁻³ per microsecond round</td><td>Google (2024)</td></tr>
+<tr><td>Magic state</td><td>99.99% fidelity, by cultivation, in a distance-5 surface code</td><td>Google (October 2026)</td></tr>
+<tr><td>Logical two-qubit gate</td><td>Error about 10⁻⁴, in small high-rate codes</td><td>Quantinuum (2026)</td></tr>
+<tr><td>Logical qubits in one computation</td><td>94 with detection; 48 with correction; 70 in a sampling task; up to 96 on atoms</td><td>Quantinuum; IBM and Chicago; Harvard and QuEra</td></tr>
+<tr><td>Logical non-Clifford gates in one circuit</td><td>468 T gates</td><td>IBM and Chicago (July 2026)</td></tr>
+<tr><td>Physical qubits used in an error-corrected experiment</td><td>448 atoms; about 100 on circuits and ions</td><td>Harvard; Google; Quantinuum</td></tr>
+<tr><td>First commercial machine specified in logical qubits</td><td>About 50, expected around the start of 2027</td><td>Microsoft and Atom Computing</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table C.34.</b> <em>From <a href="chapter-25.html">Chapter 25</a>, Table 25.11.</em>  Estimates of the physical resources to factor a 2,048-bit number. The first four rows share essentially the same hardware assumptions; the remainder change the code or the platform. Figures are approximate.</caption>
+<thead><tr><th>Year</th><th>Authors</th><th>Physical qubits</th><th>Time</th><th>Principal advance</th></tr></thead><tbody>
+<tr><td>2012</td><td>Fowler and co-authors</td><td>About 1,000 million</td><td>About a day</td><td>The first complete surface-code design</td></tr>
+<tr><td>2017</td><td>O'Gorman and Campbell</td><td>230 million</td><td>A few days</td><td>Better magic-state factories</td></tr>
+<tr><td>2019</td><td>Gheorghiu and Mosca</td><td>170 million</td><td>About a day</td><td>Lattice surgery throughout</td></tr>
+<tr><td>2019</td><td>Gidney and Ekerå</td><td>20 million</td><td>8 hours</td><td>Better arithmetic; CCZ factories; tight layout</td></tr>
+<tr><td>2025</td><td>Gidney</td><td>Under 1 million</td><td>Under a week</td><td>A register a quarter the size; dense storage of idle qubits; cultivation</td></tr>
+<tr><td>2025</td><td>Zhou and co-authors</td><td>19 million neutral atoms</td><td>5.6 days</td><td>Transversal gates on a slow platform</td></tr>
+<tr><td>2026</td><td>A start-up's design with long-range codes</td><td>Under 100,000</td><td>Longer</td><td>Quantum LDPC codes in place of the surface code</td></tr>
+<tr><td>2026</td><td>Cain and co-authors</td><td>Of the order of 10,000 to 100,000 neutral atoms</td><td>Months or more</td><td>High-rate codes on movable atoms</td></tr></tbody></table></div>
+
+<div class="tw"><table>
+<caption><b>Table C.35.</b> The formulas of the book on one page, with the chapter in which each is explained.</caption>
+<thead><tr><th>Formula</th><th>Meaning</th><th>Chapter</th></tr></thead><tbody>
+<tr><td>P(m) = |⟨m|ψ⟩|²</td><td>The Born rule: probability is squared amplitude</td><td>2; Appendix B</td></tr>
+<tr><td>|ψ⟩ = α|0⟩ + β|1⟩, |α|² + |β|² = 1</td><td>The state of a qubit</td><td>3</td></tr>
+<tr><td>2ⁿ</td><td>Amplitudes needed to describe n qubits</td><td>1, 3</td></tr>
+<tr><td>T₂ ≤ 2T₁</td><td>Phase coherence cannot outlast twice the energy lifetime</td><td>5</td></tr>
+<tr><td>(1 − p)ⁿ ≈ e<sup>−np</sup></td><td>Chance that a circuit of n gates, each failing with probability p, runs without a fault; it falls to one half at n ≈ 0.69/p</td><td>5, 26</td></tr>
+<tr><td>1/√N</td><td>Statistical uncertainty of an average over N repetitions</td><td>14; Appendix A</td></tr>
+<tr><td>(d − 1)/2, rounded down</td><td>Errors a code of distance d can correct</td><td>17</td></tr>
+<tr><td>2d² − 1</td><td>Physical qubits in one surface-code patch of distance d</td><td>19</td></tr>
+<tr><td>Λ = ε<sub>d</sub> / ε<sub>d+2</sub></td><td>The factor by which two more units of distance suppress the logical error</td><td>19</td></tr>
+<tr><td>ε<sub>d</sub> ≈ 0.03 / Λ<sup>(d+1)/2</sup></td><td>The book's rule of thumb for the logical error per round</td><td>18, 19</td></tr>
+<tr><td>k/n</td><td>Encoding rate of an [[n, k, d]] code</td><td>20</td></tr>
+<tr><td>About 3 log₂(1/ε)</td><td>T gates needed to approximate one rotation to accuracy ε</td><td>22</td></tr>
+<tr><td>35p³</td><td>Error of the output of fifteen-to-one distillation from inputs of error p</td><td>23</td></tr>
+<tr><td>About (π/4)√N</td><td>Steps of Grover's search among N items</td><td>27</td></tr>
+<tr><td>gcd(a<sup>r/2</sup> ± 1, N)</td><td>Factors of N from the period r of a modulo N: the classical end of Shor's algorithm</td><td>27; Appendix A</td></tr>
+<tr><td>1/√N against 1/N</td><td>Precision of a sensor with N independent particles, against the Heisenberg limit with N entangled ones</td><td>31</td></tr>
+</tbody></table></div>
+
+<div class="brief"><h4>The appendix in brief</h4><ul>
+<li>Frequency, energy and temperature are one scale: 1 GHz corresponds to about 4.1 µeV and 48 mK. A 5 GHz qubit sits at 0.24 K, which is why it is run at 0.02 K.</li>
+<li>The Clifford gates are H, S, CNOT and what can be built from them. T, the Toffoli and rotations by arbitrary angles are not Clifford gates, and are the costly ones in a fault-tolerant machine.</li>
+<li>A code [[n, k, d]] corrects (d − 1)/2 errors. A surface-code patch uses 2d² − 1 physical qubits, and its error falls by a factor Λ for each two units of distance.</li>
+<li>In late 2026 the best working machines had two-qubit errors of about 0.1 to 0.5%, against a threshold near 1%, with ions lower and slower.</li>
+<li>The tables of Sections C.6 and C.7 are a dated record. Those before them will not change.</li>
+</ul></div>
+
+<p><strong>What follows.</strong> Appendix D sets out the history as a timeline, from Planck's quantum of 1900 to the edition date of this book.</p>
+
+<h2 id="refs">Sources</h2>
+<p>The sources for the tables taken from the chapters are listed at the end of the chapter named in each caption. Two general references serve the tables computed for this appendix.<sup class="c"><a href="#r1">1</a>,<a href="#r2">2</a></sup></p>
+<ol class="refs">
+<li id="r1">Bureau International des Poids et Mesures, <i>The International System of Units (SI)</i>, ninth edition (2019). Since 2019 the Planck constant, the elementary charge, the Boltzmann constant and the speed of light have exact defined values.</li>
+<li id="r2">M. A. Nielsen and I. L. Chuang, <i>Quantum Computation and Quantum Information</i>, tenth anniversary edition (Cambridge University Press, 2010), chapter 4, for the standard gates and their identities.</li>
+</ol>
+
+</article>
+<div class="pager"><a class="pv" href="appendix-b.html"><small>Previous</small>Appendix B. Dirac notation and the postulates</a><a class="nx" href="appendix-d.html"><small>Next</small>Appendix D. Timeline</a></div>
+</main>
+</div>
+<footer><div class="in">
+  <p><strong>The Quantum Processor: From Noisy Qubits to Fault-Tolerant Machines</strong></p>
+  <p>Mainaksh NP Singh. M.Tech, National University of Singapore. B.Tech, National Institute of Technology, Hamirpur (HP).</p>
+  <p><strong>Copyright © 2026 Mainaksh NP Singh. All rights reserved.</strong> This appendix is copyrighted material. No part of it may be reproduced, stored, distributed or transmitted in any form or by any means without prior written permission, except for brief quotations with attribution.</p>
+  <p>Permissions, corrections and correspondence: <a href="mailto:mainaksh@u.nus.edu">mainaksh@u.nus.edu</a></p>
+</div></footer>
+<script>
+(function(){var p=document.getElementById('prog'),links=[].slice.call(document.querySelectorAll('.side a')),
+heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function tick(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;p.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+var cur=0;for(var i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<120)cur=i;}
+links.forEach(function(a,i){a.classList.toggle('on',i===cur);});}
+window.addEventListener('scroll',tick,{passive:true});tick();})();
+</script>
+<div id="protect-wm" aria-hidden="true"></div>
+<script id="protect-js">
+(function(){
+  var NOTICE='Copyright © 2026 Mainaksh NP Singh. All rights reserved. Copying, saving and printing of this book are not permitted.';
+  function stop(e){e.preventDefault();e.stopPropagation();return false;}
+  ['contextmenu','selectstart','dragstart','cut'].forEach(function(t){document.addEventListener(t,stop,true);});
+  document.addEventListener('copy',function(e){try{e.clipboardData.setData('text/plain',NOTICE);}catch(x){}e.preventDefault();},true);
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+    if(k==='f12'||k==='printscreen'||(m&&!e.shiftKey&&['c','x','s','p','u','a'].indexOf(k)>=0)||(m&&e.shiftKey&&['i','j','c','s','k'].indexOf(k)>=0)||(e.metaKey&&e.altKey&&['i','j','c','u'].indexOf(k)>=0)){return stop(e);}
+  },true);
+  window.addEventListener('beforeprint',function(){document.documentElement.setAttribute('data-printing','1');});
+  window.addEventListener('afterprint',function(){document.documentElement.removeAttribute('data-printing');});
+  setInterval(function(){var s=window.getSelection&&window.getSelection();if(s&&s.rangeCount&&!s.isCollapsed){s.removeAllRanges();}},400);
+})();
+</script>
+</body>
+</html>
