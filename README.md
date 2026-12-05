@@ -5,328 +5,485 @@
 **Mainaksh NP Singh**
 M.Tech, National University of Singapore · B.Tech, National Institute of Technology, Hamirpur (HP)
 
-A complete book on how a quantum processor is built, from today's noisy machines (NISQ) to fault-tolerant quantum computing (FTQC), and on what such machines will be used for. It is published as a website of 39 self-contained pages and is being prepared as a hardbound edition.
+**Read the book online: [https://mainaksh.github.io/quantum](https://mainaksh.github.io/quantum/)**
+
+A complete book on how a quantum processor is built, from today's noisy machines (NISQ) to fault-tolerant quantum computing (FTQC), and on what such machines will be used for.
 
 > **Copyright © 2026 Mainaksh NP Singh. All rights reserved.**
-> This repository is **not** open source. See [Copyright and licence](#copyright-and-licence).
-
----
-
-## Contents of this README
-
-- [About the book](#about-the-book)
-- [Read it](#read-it)
-- [Table of contents](#table-of-contents)
-- [The book in numbers](#the-book-in-numbers)
-- [How each chapter is written](#how-each-chapter-is-written)
-- [Repository layout](#repository-layout)
-- [Building the site](#building-the-site)
-- [Publishing the site](#publishing-the-site)
-- [Copy deterrence, and its limits](#copy-deterrence-and-its-limits)
-- [Accuracy and review status](#accuracy-and-review-status)
-- [Reporting an error](#reporting-an-error)
-- [How to cite](#how-to-cite)
-- [Copyright and licence](#copyright-and-licence)
-- [Contact](#contact)
 
 ---
 
 ## About the book
 
-The book answers one question in order: **how do you build a machine that computes with quantum mechanics, and what is it for?**
+The book answers one question, in order: **how do you build a machine that computes with quantum mechanics, and what is it for?**
 
-It starts from the limits of classical computers and the rules of quantum mechanics, goes through every major kind of physical qubit, explains how today's noisy processors are assembled and measured, and then spends its central third on the subject that decides whether the technology works at all: quantum error correction and fault tolerance. The last part examines the applications, chapter by chapter, with the same question each time: what is proven, what is hoped for, and what it would cost.
+It begins with the limits of classical computers and the rules of quantum mechanics. It then goes through every major kind of physical qubit, shows how today's noisy processors are assembled and measured, and spends its central third on the subject that decides whether the technology works at all: quantum error correction and fault tolerance. The final part examines the applications one field at a time.
 
 It is written for two readers at once:
 
-- **A general reader** with no physics or mathematics beyond school level. Every idea is first explained in plain words.
-- **A technical reader** who wants the precise statement, the equations and the original sources. These are in clearly marked boxes that the general reader can skip.
+- **The general reader**, with no physics or mathematics beyond school level. Every idea is first explained in plain words.
+- **The technical reader**, who wants the precise statement, the equations and the original papers. These are in clearly marked boxes that the general reader can pass over.
 
-The edition date is **November 2026**. Statements about the state of hardware are dated, and roadmaps are labelled as the intentions of the organisations that published them.
+The edition date is **November 2026**. Statements about the state of hardware are dated, and published roadmaps are labelled as the intentions of the organisations that issued them.
 
-## Read it
-
-| Where | Link |
-|---|---|
-| Online | `https://<your-domain-or-github-pages-address>/` |
-| Start page | [`index.html`](index.html) |
-| First chapter | [`chapter-01.html`](chapter-01.html) |
-
-Replace the first link with the address of the published site.
-
-Each page is a single HTML file with its styles, scripts and figures inside it. There are no external fonts, images, libraries or trackers, so a page works offline once loaded and makes no third-party requests.
-
-## Table of contents
-
-### Part I: Why a quantum computer
-
-| # | Chapter | Words |
-|---|---|---|
-| 1 | The limits of the classical machine | 7,693 |
-| 2 | The quantum rules | 9,334 |
-| 3 | The qubit | 8,029 |
-| 4 | Gates, circuits and computation | 10,484 |
-
-### Part II: The physical qubit
-
-| # | Chapter | Words |
-|---|---|---|
-| 5 | What makes a good qubit | 8,016 |
-| 6 | Superconducting circuits | 9,411 |
-| 7 | Trapped ions | 7,361 |
-| 8 | Neutral atoms | 7,115 |
-| 9 | Photons | 7,264 |
-| 10 | Spins in solids | 10,327 |
-| 11 | Topological qubits | 13,234 |
-| 12 | The platforms compared | 12,691 |
-
-### Part III: Building the NISQ processor
-
-| # | Chapter | Words |
-|---|---|---|
-| 13 | Anatomy of a quantum computer | 15,080 |
-| 14 | Measuring a noisy machine | 14,497 |
-| 15 | The NISQ era | 15,246 |
-| 16 | Algorithms without error correction | 14,728 |
-
-### Part IV: Error correction
-
-| # | Chapter | Words |
-|---|---|---|
-| 17 | How quantum errors can be corrected at all | 14,555 |
-| 18 | The threshold theorem | 13,730 |
-| 19 | The surface code | 13,247 |
-| 20 | Beyond the surface code | 14,370 |
-| 21 | Decoding in real time | 14,452 |
-
-### Part V: The fault-tolerant machine
-
-| # | Chapter | Words |
-|---|---|---|
-| 22 | Logical gates | 14,465 |
-| 23 | Magic states | 13,616 |
-| 24 | Architecture of a fault-tolerant computer | 13,357 |
-| 25 | Counting the cost: resource estimation | 13,785 |
-| 26 | From NISQ to FTQC: the transition | 14,168 |
-
-### Part VI: Algorithms and real-world applications
-
-| # | Chapter | Words |
-|---|---|---|
-| 27 | The algorithmic toolbox | 13,859 |
-| 28 | Chemistry, materials and medicine | 14,341 |
-| 29 | Cryptography and security | 14,276 |
-| 30 | Optimisation, machine learning and finance | 14,123 |
-| 31 | Physics, sensing and networks | 14,393 |
-
-### Part VII: The road ahead
-
-| # | Chapter | Words |
-|---|---|---|
-| 32 | What comes next | 14,686 |
-
-### Back matter
-
-| Page | Title | What it holds |
-|---|---|---|
-| [Appendix A](appendix-a.html) | Mathematics primer | Complex numbers, vectors, matrices, tensor products, probability, logarithms, modular arithmetic; nine worked examples |
-| [Appendix B](appendix-b.html) | Dirac notation and the postulates | The four postulates of quantum mechanics with a worked example of each; no-cloning, Bell's inequality, density matrices, the Pauli algebra |
-| [Appendix C](appendix-c.html) | Reference tables | Constants and scales, gates, noise, codes, logical operations, hardware parameters as of late 2026 |
-| [Appendix D](appendix-d.html) | Timeline | 111 dated events from 1900 to November 2026, each linked to its chapter |
-| [Glossary](glossary.html) | Every term, defined once | 325 terms and 30 abbreviations, each with the chapter that explains it |
-| [References](references.html) | Sources by chapter | All 850 numbered source entries, numbered as in each chapter |
-
-## The book in numbers
+## The book at a glance
 
 | | |
 |---|---|
-| Pages on the site | 39 (index, 32 chapters, 4 appendices, glossary, references) |
 | Parts | 7 |
 | Chapters | 32 |
 | Numbered sections | 164 |
-| Numbered sub-sections | 611 |
-| Words in the chapters | about 396,000 |
-| Figures in the chapters | 483, all drawn as inline SVG |
-| Tables in the chapters | 642 |
-| Numbered source entries | 850 (833 in the chapters, 17 in the appendices) |
-| Glossary entries | 325 |
-| Edition date | November 2026 |
+| Words | about 396,000 |
+| Figures | 483 |
+| Tables | 642 |
+| Sources cited | 850 numbered entries |
+| Back matter | 4 appendices, a glossary of 325 terms, and the full list of sources |
+| Edition | November 2026 |
 
 ## How each chapter is written
 
-Every chapter follows the same plan, so a reader always knows where they are.
+Every chapter follows the same plan.
 
-1. **An opening story**, then the question the chapter answers.
+1. **An opening story**, and the question the chapter sets out to answer.
 2. **Numbered sections and sub-sections**, written as continuous prose.
-3. **Three layers of explanation**, visually distinct:
-   - **In plain words**: the idea with no mathematics.
-   - **The main text**: the precise statement.
-   - **The mathematics**: the equations, for those who want them.
-4. **Honest labels**: boxes that say what is established, what is claimed and what is only intended.
-5. **Figures and tables**. Tables marked "Computed for this book" are generated by code when the page is built, with checks that fail the build if a number is wrong.
-6. **A vocabulary table** (from Chapter 17 onward), **the chapter in brief**, and the problem the next chapter must solve.
-7. **Sources**, numbered, with a small raised number in the text at each claim.
-8. **The copyright notice** and the author's address.
+3. **Three layers of explanation**, visually distinct on the page:
+   - *In plain words*: the idea with no mathematics.
+   - *The main text*: the precise statement.
+   - *The mathematics*: the equations, for those who want them.
+4. **Honest labels**: boxes that separate what is established from what is claimed and what is only intended.
+5. **Figures and tables** throughout.
+6. **The chapter in brief**, and the problem the next chapter must solve.
+7. **Sources**, numbered, with a reference in the text at each claim.
 
-## Repository layout
+## Subjects covered
 
-```
-.
-├── index.html                 Contents page (built)
-├── chapter-01.html … chapter-32.html   The chapters (built)
-├── appendix-a.html … appendix-d.html   The appendices (built)
-├── glossary.html              Glossary (built)
-├── references.html            Sources by chapter (built)
-│
-├── ch01.py … ch32.py          One source script per chapter: text, figures, computed tables, checks
-├── appA.py … appD.py          Sources of the appendices
-├── glossary.py                Builds the glossary from the chapters' vocabulary tables
-├── references.py              Builds the references page from the chapters' source lists
-├── build_index.py             Builds index.html by reading the headings of every chapter
-├── index.template.html        Template for the contents page
-│
-├── site_shell.py              Shared page shell: layout, styles, navigation, footer
-├── back_shell.py              The same shell adapted for the back matter
-├── protect.py                 The copy-deterrent layer added to every page
-│
-├── robots.txt                 Crawler rules
-├── _headers                   Security headers for Netlify and Cloudflare Pages
-├── .htaccess                  The same headers for Apache
-└── README.md
-```
+- **Foundations:** superposition, interference, entanglement, measurement, Bell's inequality, the no-cloning theorem, the Bloch sphere, universal gate sets, the Clifford group and the T gate.
+- **Hardware platforms:** superconducting circuits (transmon, fluxonium, circuit QED), trapped ions (QCCD), neutral atoms (optical tweezers, Rydberg blockade), photons (fusion, cluster states, GKP), spins in silicon and diamond, and topological qubits (Majorana zero modes).
+- **Running a noisy machine:** cryogenics and control electronics, calibration and compilation, randomized benchmarking, cross-entropy benchmarking, quantum volume, random circuit sampling, variational algorithms, error mitigation.
+- **Quantum error correction:** stabilizer codes, the threshold theorem, the surface code and the error-suppression factor Λ, colour codes, quantum LDPC and bivariate bicycle codes, bosonic codes, real-time decoding.
+- **Fault-tolerant computing:** transversal gates, lattice surgery, magic-state distillation and cultivation, machine architecture, resource estimation for factoring and chemistry, the megaquop regime.
+- **Algorithms and applications:** phase estimation, the quantum Fourier transform, Shor's and Grover's algorithms, Hamiltonian simulation, quantum chemistry, post-quantum cryptography and quantum key distribution, optimisation and machine learning, quantum sensing, clocks and networks.
 
-The `.html` files are generated. **Edit the `.py` sources, never the HTML**: the next build overwrites it.
+---
 
-## Building the site
+## Table of contents
 
-### Requirements
 
-- Python 3.10 or later
-- NumPy
+### Part I: Why a quantum computer
 
-```bash
-pip install numpy
-```
+Why classical computers run out of road, the rules of quantum mechanics that offer a way past, and how those rules become qubits, gates and circuits.
 
-Nothing else is needed. There is no build system, bundler or template engine.
 
-### Build one page
+#### [Chapter 1. The limits of the classical machine](https://mainaksh.github.io/quantum/chapter-01.html)
 
-```bash
-python3 ch19.py          # writes chapter-19.html
-```
+Seventy years of ever-faster chips, the wall they are now approaching, and the problems that would stay unsolved even if the wall were not there.
 
-Each script prints its word, figure and table counts and stops with an error if one of its built-in checks fails.
+- **1.1** What a computer is: bits, logic gates and the transistor
+- **1.2** Seventy years of scaling
+- **1.3** Problems that stay hard
+- **1.4** Feynman's proposal and Deutsch's universal quantum computer
+- **1.5** The plan of the book
 
-### Build everything
 
-The order matters, because the back matter reads the built chapters.
+#### [Chapter 2. The quantum rules](https://mainaksh.github.io/quantum/chapter-02.html)
 
-```bash
-# 1. the chapters
-for n in $(seq -w 1 32); do python3 ch$n.py || break; done
+Four rules, each forced on physicists by an experiment they could not explain any other way, and the consequences on which every quantum computer depends.
 
-# 2. the back matter (reads the chapter HTML)
-python3 appA.py && python3 appB.py && python3 appC.py && python3 appD.py
-python3 glossary.py
-python3 references.py
+- **2.1** The experiments that forced a new physics
+- **2.2** State, amplitude and probability: the Born rule
+- **2.3** Superposition, and what it does not mean
+- **2.4** Interference: the real source of quantum advantage
+- **2.5** Measurement and its disturbance
+- **2.6** Entanglement
+- **2.7** No-cloning: why quantum information cannot be copied
+- **2.8** Decoherence: how the quantum world turns classical
 
-# 3. the contents page (reads every chapter's headings)
-python3 build_index.py
-```
 
-### What depends on what
+#### [Chapter 3. The qubit](https://mainaksh.github.io/quantum/chapter-03.html)
 
-| If you change… | Rebuild… |
-|---|---|
-| The text of one chapter | That chapter, then `appC.py`, `appD.py`, `glossary.py`, `references.py`, `build_index.py` |
-| A heading or box title | The chapter, then `build_index.py` |
-| A table that Appendix C or D borrows | The chapter, then `appC.py` or `appD.py` |
-| A vocabulary table | The chapter, then `glossary.py` |
-| A source entry | The chapter, then `references.py` |
-| `site_shell.py` or `protect.py` | Everything |
-| `ch20.py` | Everything: the other scripts take their figure helpers from it |
+One unit of quantum information: how to write it down, how to draw it, what happens when many are combined, and how little of what it contains can ever be read.
 
-### Conventions in the sources
+- **3.1** From bit to qubit: Dirac notation
+- **3.2** The Bloch sphere
+- **3.3** Many qubits: tensor products and the exponential state space
+- **3.4** Pure and mixed states: the density matrix
+- **3.5** How much information a qubit holds: Holevo's bound
 
-- British spelling; "per cent"; "stabilizer" and "randomized benchmarking" as in the literature.
-- Figures are SVG strings built in Python, using the CSS variables of the shell so that they follow light and dark mode.
-- Tables and figures are numbered automatically at build time from `{{T:key}}` and `{{F:key}}` placeholders.
-- Every source entry must be cited at least once in the text.
 
-## Publishing the site
+#### [Chapter 4. Gates, circuits and computation](https://mainaksh.github.io/quantum/chapter-04.html)
 
-The site is plain static files. Upload the `.html` files and the three server files to any static host.
+How quantum states are steered, which few operations are enough to do everything, what the resulting machines can and cannot solve, and the first algorithms that proved the point.
 
-| Host | Notes |
-|---|---|
-| **Netlify, Cloudflare Pages** | Reads `_headers`, so the security headers apply |
-| **Apache hosting** | Reads `.htaccess` |
-| **GitHub Pages** | Works, but ignores both `_headers` and `.htaccess`, so the framing and caching headers are not applied |
+- **4.1** Unitary evolution and reversibility
+- **4.2** Single-qubit gates: Pauli, Hadamard, phase and T
+- **4.3** Two-qubit gates: CNOT, CZ and the creation of entanglement
+- **4.4** Universality
+- **4.5** The circuit model and its alternatives
+- **4.6** What quantum computers can and cannot do: BQP among the complexity classes
+- **4.7** First algorithms: Deutsch–Jozsa, Bernstein–Vazirani, Simon
 
-**Before making this repository public, read the next section.**
 
-## Copy deterrence, and its limits
+### Part II: The physical qubit
 
-Every page carries a layer, defined once in `protect.py`, that blocks the ordinary ways of copying:
+The physical systems that can hold a qubit: what each is made of, how it is controlled and read, what limits it, and how the platforms compare.
 
-- text selection, copy and cut (the clipboard receives only the copyright notice);
-- the right-click menu;
-- the keyboard shortcuts for save, print, view-source and developer tools;
-- printing and "Save as PDF", which produce a single page with the copyright notice;
-- dragging figures out of the page;
-- a faint repeating copyright watermark, so that screenshots carry the author's name.
 
-`robots.txt` refuses AI-training and archiving crawlers while allowing ordinary search engines. `_headers` and `.htaccess` stop other sites embedding the pages in a frame.
+#### [Chapter 5. What makes a good qubit](https://mainaksh.github.io/quantum/chapter-05.html)
 
-**What this does not do.** These measures stop casual copying. They cannot stop a determined person: anything a browser can display can be captured by a screenshot, by the browser's own menus, by switching JavaScript off, or by fetching the file directly. `robots.txt` is a request that well-behaved crawlers honour, not a lock.
+The checklist every candidate must pass, the handful of numbers by which each is judged, and the forms that failure takes.
 
-**A public repository cancels the deterrent.** Anyone can download a public GitHub repository in full, including these source scripts and every HTML file, without ever opening a protected page. If keeping the text from being copied matters:
+- **5.1** The DiVincenzo criteria
+- **5.2** Coherence: T₁, T₂ and their physical origins
+- **5.3** Fidelity: gate, state preparation and measurement errors
+- **5.4** Noise as mathematics: quantum channels, Pauli errors, leakage and erasure
+- **5.5** Speed, connectivity and scale: the trade-offs every platform faces
 
-- keep this repository **private**, and deploy from it to a static host; or
-- publish a separate public repository that contains only what you are content to give away.
 
-The real protection is legal: the copyright notice on every page and the dated record of publication.
+#### [Chapter 6. Superconducting circuits](https://mainaksh.github.io/quantum/chapter-06.html)
 
-To change or remove the layer, edit `protect.py` and rebuild everything.
+How an electrical circuit, cooled until it loses all resistance, can be made to behave like a single atom, and what it takes to wire up a thousand of them.
 
-## Accuracy and review status
+- **6.1** Superconductivity and the Josephson junction
+- **6.2** From LC oscillator to artificial atom
+- **6.3** Circuit quantum electrodynamics: control and readout
+- **6.4** Two-qubit gates: fixed-frequency, tunable and coupler-based
+- **6.5** Fabrication: materials, junctions and loss
+- **6.6** The dilution refrigerator and the cryogenic stack
+- **6.7** Bosonic qubits: cat and dual-rail encodings in a cavity
 
-The aim is a book that is accurate and says plainly where it is not certain. No book of this size on a field moving this fast can promise to be free of error, and this one does not.
 
-**What has been done**
+#### [Chapter 7. Trapped ions](https://mainaksh.github.io/quantum/chapter-07.html)
 
-- Every factual claim about hardware and results carries a numbered source.
-- Computed tables and figures are produced by code with built-in checks.
-- An internal audit in November 2026 verified all 1,569 references to sections, tables and figures, compared repeated numbers and dates across chapters, and corrected 37 wrong chapter cross-references.
-- The glossary, reference tables and references page are generated from the chapters, so they cannot disagree with them.
+Single charged atoms, held motionless in empty space by electric fields: the most perfect qubits yet made, and the slowest.
 
-**What has not been done**
+- **7.1** Trapping a single atom: the Paul trap
+- **7.2** Hyperfine and optical qubits
+- **7.3** Laser cooling, state preparation and readout
+- **7.4** Entangling through shared motion: the Mølmer–Sørensen gate
+- **7.5** Scaling: the QCCD architecture, junctions and ion shuttling
 
-- **Independent specialist review is still pending.** The book has not yet been read by subject experts. Parts IV and V, on error correction and fault tolerance, need it most.
-- Many results of 2025 and 2026 rest on preprints or company announcements that had not been peer-reviewed at the edition date. The chapters say which.
-- Volume and page numbers in the source lists should be checked against publishers' records before the printed edition.
-- The tables of hardware performance (Chapters 12, 26, 29 and 32, and Appendix C, sections C.6 and C.7) are a record of late 2026 and will age.
 
-**Known inconsistency**
+#### [Chapter 8. Neutral atoms](https://mainaksh.github.io/quantum/chapter-08.html)
 
-- Chapters 1 to 19 write "billion"; Chapters 20 to 32 write "thousand million". One convention will be chosen before print.
+Thousands of atoms arranged by laser light, inflated to giant size when they must interact, and carried about in the middle of a calculation.
 
-## Reporting an error
+- **8.1** Optical tweezers and atom arrays
+- **8.2** Rydberg states and the blockade gate
+- **8.3** Reconfigurable arrays: moving qubits during a computation
+- **8.4** Atom loss, mid-circuit readout and continuous reloading
+- **8.5** Analog simulation versus digital operation
 
-Corrections are welcome and will be acknowledged.
 
-Write to **mainaksh@u.nus.edu** with:
+#### [Chapter 9. Photons](https://mainaksh.github.io/quantum/chapter-09.html)
 
-1. the page and section number (for example, Chapter 19, section 19.3.2);
-2. the sentence or table entry in question;
-3. what you believe is correct, with a source if you have one.
+Computing with particles of light that never sit still and never interact, by letting measurement do the work of a gate.
 
-If this repository is public, you may also open an issue with the same three items. Please do not open pull requests that reproduce passages of the book.
+- **9.1** The photon as a qubit: path, polarization and time-bin encodings
+- **9.2** Sources, detectors and loss
+- **9.3** Linear-optical computing: the KLM scheme
+- **9.4** Measurement-based and fusion-based computation
+- **9.5** Continuous variables and the GKP state
+
+
+#### [Chapter 10. Spins in solids](https://mainaksh.github.io/quantum/chapter-10.html)
+
+Qubits made the way transistors are made: one electron, or one atom, held inside a chip of silicon or a crystal of diamond.
+
+- **10.1** Silicon quantum dots and donor spins
+- **10.2** Compatibility with semiconductor manufacturing
+- **10.3** Colour centres in diamond and silicon carbide
+
+
+#### [Chapter 11. Topological qubits](https://mainaksh.github.io/quantum/chapter-11.html)
+
+The idea of a qubit protected by the physics of its own material, the long attempt to build one, and the unfinished argument over whether it has been done.
+
+- **11.1** Protection by topology: anyons and braiding
+- **11.2** Majorana zero modes in nanowires
+- **11.3** The experimental record and the scientific dispute
+
+
+#### [Chapter 12. The platforms compared](https://mainaksh.github.io/quantum/chapter-12.html)
+
+Six kinds of qubit measured on the same terms: why each leads on something, why none has won, and why the eventual machine may be built from several.
+
+- **12.1** A common scorecard: fidelity, speed, connectivity, scale
+- **12.2** Why no platform has yet won
+- **12.3** Hybrid and modular approaches
+
+
+### Part III: Building the NISQ processor
+
+How qubits become a working machine: the control stack, how a noisy processor is measured, what the NISQ era has shown, and what can be computed without error correction.
+
+
+#### [Chapter 13. Anatomy of a quantum computer](https://mainaksh.github.io/quantum/chapter-13.html)
+
+A present-day machine taken apart, layer by layer: the chip and its package, the refrigerator and its cables, the amplifiers, the calibration and the compiler.
+
+- **13.1** The full stack, from physics to software
+- **13.2** The quantum processing unit: layout, coupling and packaging
+- **13.3** Control electronics and the wiring problem
+- **13.4** Readout chains and amplifiers
+- **13.5** Calibration: keeping the processor in tune
+- **13.6** Compilation: from abstract circuits to native gates
+
+
+#### [Chapter 14. Measuring a noisy machine](https://mainaksh.github.io/quantum/chapter-14.html)
+
+How the errors of a quantum computer are measured with the computer's own imperfect tools, and what the published numbers do and do not mean.
+
+- **14.1** State and process tomography
+- **14.2** Randomized benchmarking
+- **14.3** Cross-entropy benchmarking
+- **14.4** Quantum volume, layer fidelity and measures of speed
+- **14.5** The error budget of a processor
+
+
+#### [Chapter 15. The NISQ era](https://mainaksh.github.io/quantum/chapter-15.html)
+
+What noisy quantum computers have been shown to do that classical computers cannot, how each claim has fared, and why noise sets a limit that more qubits cannot remove.
+
+- **15.1** Preskill's 2018 definition
+- **15.2** The supremacy experiments
+- **15.3** From supremacy to utility and verifiable advantage
+- **15.4** The depth and width that noise allows
+
+
+#### [Chapter 16. Algorithms without error correction](https://mainaksh.github.io/quantum/chapter-16.html)
+
+Variational algorithms, barren plateaus, error mitigation and analog simulation: what a decade of work on noisy quantum computers achieved, and what it did not.
+
+- **16.1** Variational algorithms: VQE and QAOA
+- **16.2** Barren plateaus and the limits of variational methods
+- **16.3** Error mitigation
+- **16.4** Analog quantum simulation
+- **16.5** The honest verdict on NISQ
+
+
+### Part IV: Error correction
+
+The central problem. How quantum information can be protected from noise at all, the threshold theorem, the surface code, its more efficient rivals, and the classical decoding that must keep pace.
+
+
+#### [Chapter 17. How quantum errors can be corrected at all](https://mainaksh.github.io/quantum/chapter-17.html)
+
+A quantum state cannot be copied, cannot be inspected, and can go wrong in infinitely many ways. Here is how it can be protected all the same.
+
+- **17.1** Three obstacles: no cloning, continuous errors, destructive measurement
+- **17.2** The classical repetition code as a starting point
+- **17.3** The three-qubit bit-flip and phase-flip codes
+- **17.4** Shor's nine-qubit code: digitizing a continuous error
+- **17.5** Syndrome measurement: learning the error without learning the data
+- **17.6** The stabilizer formalism
+
+
+#### [Chapter 18. The threshold theorem](https://mainaksh.github.io/quantum/chapter-18.html)
+
+Error correction is done by faulty machinery. Below a certain error rate it wins all the same, and bigger becomes better. Everything depends on this.
+
+- **18.1** Fault tolerance: stopping errors from spreading
+- **18.2** Concatenation and the first threshold proofs
+- **18.3** What the threshold means, and what it assumes about noise
+- **18.4** Logical error rate versus code distance: the scaling law
+
+
+#### [Chapter 19. The surface code](https://mainaksh.github.io/quantum/chapter-19.html)
+
+A chessboard of qubits that watches itself for mistakes: where it came from, how it works, what the experiments show, and what it costs.
+
+- **19.1** Kitaev's toric code and its planar descendants
+- **19.2** Data qubits, measure qubits and the syndrome-extraction cycle
+- **19.3** Error chains, the decoding problem and code distance
+- **19.4** Below threshold in the laboratory: the error-suppression factor
+- **19.5** Rare events: correlated errors, leakage and cosmic rays
+- **19.6** The cost: physical qubits per logical qubit
+
+
+#### [Chapter 20. Beyond the surface code](https://mainaksh.github.io/quantum/chapter-20.html)
+
+Newer codes that promise the same protection for far fewer qubits: what each one changes, what it asks of the hardware, and how far each has been tested.
+
+- **20.1** Colour codes
+- **20.2** Quantum LDPC codes
+- **20.3** Bosonic codes: cat, binomial and GKP
+- **20.4** Biased noise and erasure conversion
+- **20.5** Concatenating hardware-level and code-level protection
+
+
+#### [Chapter 21. Decoding in real time](https://mainaksh.github.io/quantum/chapter-21.html)
+
+The ordinary computer that must out-think the errors, a million times a second: what it is given, how it reasons, how fast it must be, and what it is built from.
+
+- **21.1** The decoder as part of the processor
+- **21.2** Minimum-weight perfect matching, union-find and belief propagation
+- **21.3** Machine-learned decoders
+- **21.4** Latency, throughput and the backlog problem
+- **21.5** FPGA, ASIC and GPU implementations
+
+
+### Part V: The fault-tolerant machine
+
+From a protected memory to a computer: logical gates, magic states, the architecture of a full machine, what the famous algorithms would cost, and how the field gets from here to there.
+
+
+#### [Chapter 22. Logical gates](https://mainaksh.github.io/quantum/chapter-22.html)
+
+Operating on protected information without unprotecting it: the gates that come free, the theorem that says no code can supply them all, and the methods by which the rest are obtained.
+
+- **22.1** Transversal gates
+- **22.2** The Eastin–Knill theorem: no code has everything
+- **22.3** Lattice surgery
+- **22.4** Code switching and gauge fixing
+- **22.5** Demonstrated logical operations to date
+
+
+#### [Chapter 23. Magic states](https://mainaksh.github.io/quantum/chapter-23.html)
+
+The one ingredient a fault-tolerant computer has to manufacture: what it is, how it is spent, how it is refined, and how its price has fallen.
+
+- **23.1** Why non-Clifford gates need a separate supply chain
+- **23.2** State injection and gate teleportation
+- **23.3** Magic-state distillation and its factories
+- **23.4** Magic-state cultivation and other cheaper routes
+- **23.5** The T-count as the currency of fault-tolerant algorithms
+
+
+#### [Chapter 24. Architecture of a fault-tolerant computer](https://mainaksh.github.io/quantum/chapter-24.html)
+
+The floor plan of a machine with a million parts: its zones, its classical half, the links between its modules, and four very different ways of building it.
+
+- **24.1** Logical memory, logical processing units and routing space
+- **24.2** The classical control system at scale
+- **24.3** Modularity: couplers, interconnects and networked modules
+- **24.4** Architectures by platform
+- **24.5** Power, cooling and the physical plant
+
+
+#### [Chapter 25. Counting the cost: resource estimation](https://mainaksh.github.io/quantum/chapter-25.html)
+
+How anyone knows what a future quantum computer will need: the chain of reasoning from a problem to a count of qubits and hours, two worked cases, and how to read the result.
+
+- **25.1** From algorithm to logical circuit to physical machine
+- **25.2** Space–time volume
+- **25.3** Case study: factoring a 2048-bit RSA integer, and how the estimate has fallen
+- **25.4** Case study: a molecule of chemical interest
+- **25.5** Reading a resource estimate critically
+
+
+#### [Chapter 26. From NISQ to FTQC: the transition](https://mainaksh.github.io/quantum/chapter-26.html)
+
+Where the field stands on the bridge between the two eras: the milestones in order, the megaquop regime, the roadmaps as their authors state them, what remains unsolved, and a dated snapshot.
+
+- **26.1** Milestones in order: break-even, below threshold, logical gates, logical algorithms
+- **26.2** Early fault tolerance: the megaquop regime
+- **26.3** Published industrial roadmaps, stated as their authors state them
+- **26.4** What remains unsolved
+- **26.5** Status as of the edition date
+
+
+### Part VI: Algorithms and real-world applications
+
+What the machine is for. The algorithms, and then each field of application examined for what is proven, what is hoped for and what it would cost.
+
+
+#### [Chapter 27. The algorithmic toolbox](https://mainaksh.github.io/quantum/chapter-27.html)
+
+A small set of ideas behind every quantum speed-up: the Fourier transform, phase estimation, Shor, Grover, simulation, the unifying transformation, and an honest account of which advantages are proven and which survive.
+
+- **27.1** The quantum Fourier transform and phase estimation
+- **27.2** Shor's algorithm: period finding
+- **27.3** Grover's search and amplitude amplification
+- **27.4** Hamiltonian simulation: Trotter, qubitization and block encoding
+- **27.5** The quantum singular value transformation: a unifying view
+- **27.6** Linear systems: HHL and its caveats
+- **27.7** Where speedups are proven, conjectured or absent
+
+
+#### [Chapter 28. Chemistry, materials and medicine](https://mainaksh.github.io/quantum/chapter-28.html)
+
+Simulating nature with a machine that obeys nature's own rules: what is hard for classical computers, what a quantum computer would add, and how much of the usual account survives the classical solution of its own benchmark.
+
+- **28.1** The electronic-structure problem
+- **28.2** Catalysis and nitrogen fixation: the FeMoco benchmark
+- **28.3** Batteries, superconductors and strongly correlated materials
+- **28.4** Drug discovery: what quantum computing changes and what it does not
+- **28.5** Agriculture and crop chemistry: fertilizer and active-ingredient design
+
+
+#### [Chapter 29. Cryptography and security](https://mainaksh.github.io/quantum/chapter-29.html)
+
+The locks that will break, and the new ones already being fitted: how public-key cryptography works, what Shor's algorithm does to it, why recorded traffic is already at risk, the post-quantum standards, and quantum key distribution.
+
+- **29.1** How RSA and elliptic-curve cryptography work
+- **29.2** What Shor's algorithm breaks, and what Grover's weakens
+- **29.3** Harvest now, decrypt later
+- **29.4** Post-quantum cryptography and the NIST standards
+- **29.5** Quantum key distribution and its limits
+
+
+#### [Chapter 30. Optimisation, machine learning and finance](https://mainaksh.github.io/quantum/chapter-30.html)
+
+The most advertised applications, examined without the advertising: what a quadratic speed-up is worth after error correction, why loading data defeats quantum machine learning, what quantum Monte Carlo would need, and what annealers have and have not shown.
+
+- **30.1** Quadratic speedups and their overhead
+- **30.2** Quantum machine learning: data loading and dequantization
+- **30.3** Monte Carlo methods and derivative pricing
+- **30.4** Annealing and special-purpose machines
+- **30.5** A sober assessment
+
+
+#### [Chapter 31. Physics, sensing and networks](https://mainaksh.github.io/quantum/chapter-31.html)
+
+Quantum technology beyond the computer itself: simulating matter and the forces of nature, clocks and sensors that already outperform every classical instrument, networks that distribute entanglement, and the quantum processor as an accelerator beside a supercomputer.
+
+- **31.1** Simulating quantum matter and high-energy physics
+- **31.2** Quantum sensing and metrology
+- **31.3** Quantum networks and distributed computing
+- **31.4** Quantum computers alongside supercomputers
+
+
+### Part VII: The road ahead
+
+The open questions, the roadmaps, and how to read claims about quantum computing.
+
+
+#### [Chapter 32. What comes next](https://mainaksh.github.io/quantum/chapter-32.html)
+
+The open problems, and a checklist for reading the news: what is still unknown and what is merely unbuilt, what a million-qubit machine demands and costs, who is paying, India's National Quantum Mission, how to judge an announcement, and what a fault-tolerant world would look like.
+
+- **32.1** The open scientific problems
+- **32.2** Engineering at the scale of a million qubits
+- **32.3** Economics, energy and the supply chain
+- **32.4** National programmes and the global race, including India's National Quantum Mission
+- **32.5** Separating claim from evidence: a reader's checklist
+- **32.6** What a fault-tolerant world could look like
+
+
+### Back matter
+
+| | Title | Contents |
+|---|---|---|
+| [Appendix A](https://mainaksh.github.io/quantum/appendix-a.html) | Mathematics primer | Complex numbers, vectors and matrices, from the beginning: everything the mathematics boxes of this book assume, with worked examples checked by computer, and nothing beyond school arithmetic taken for granted. |
+| [Appendix B](https://mainaksh.github.io/quantum/appendix-b.html) | Dirac notation and the postulates | The formal rules of quantum mechanics in one place: kets and bras, the four postulates with a worked example of each, no-cloning, Bell's inequality, density matrices and the Pauli algebra. |
+| [Appendix C](https://mainaksh.github.io/quantum/appendix-c.html) | Reference tables | Constants and units, gates, noise, codes, logical operations and hardware parameters in one place, each with the chapter it comes from. |
+| [Appendix D](https://mainaksh.github.io/quantum/appendix-d.html) | Timeline | From Planck's quantum in 1900 to the edition date: the physics, the algorithms, the hardware and the error correction, in order, with the chapter where each is discussed. |
+| [Glossary](https://mainaksh.github.io/quantum/glossary.html) | Every term, defined once | Plain-language definitions of the technical terms of the book, in alphabetical order, each with the chapter where it is explained. |
+| [References](https://mainaksh.github.io/quantum/references.html) | Sources by chapter | The original papers, books, reports and announcements behind the claims of the book, gathered from the end of every chapter and appendix. |
+
+---
+
+## A note on dates and sources
+
+Quantum hardware changes quickly. The tables of platform performance, records and roadmaps describe the position in late 2026 and will age. Many results of 2025 and 2026 were reported in preprints or company announcements that had not been peer-reviewed at the edition date, and the chapters say where a claim rests on one. Every such claim carries a numbered source, and all of them are gathered on the [References](https://mainaksh.github.io/quantum/references.html) page.
+
+## Corrections
+
+Corrections are welcome. Write to **mainaksh@u.nus.edu** with the chapter and section number, the sentence or table entry in question, and what you believe is correct, with a source if you have one.
 
 ## How to cite
 
-> Mainaksh NP Singh, *The Quantum Processor: From Noisy Qubits to Fault-Tolerant Machines* (edition of November 2026).
+> Mainaksh NP Singh, *The Quantum Processor: From Noisy Qubits to Fault-Tolerant Machines* (edition of November 2026). https://mainaksh.github.io/quantum
 
 ```bibtex
 @book{singh2026quantumprocessor,
@@ -334,30 +491,17 @@ If this repository is public, you may also open an issue with the same three ite
   title   = {The Quantum Processor: From Noisy Qubits to Fault-Tolerant Machines},
   year    = {2026},
   edition = {Edition of November 2026},
-  note    = {Online edition}
+  url     = {https://mainaksh.github.io/quantum}
 }
 ```
 
-Add the address of the published site to the `note` field once it is live.
-
-## Copyright and licence
+## Copyright
 
 **Copyright © 2026 Mainaksh NP Singh. All rights reserved.**
 
-This is a copyrighted book. It is **not** released under an open-source or Creative Commons licence, and the presence of the files in a repository grants no licence to use them.
+This is a copyrighted book. It is not released under an open-source or Creative Commons licence. No part of the text, figures or tables may be copied, reproduced, republished, translated, redistributed, mirrored or used to train machine-learning models without the author's written permission.
 
-Without the author's written permission you may not:
-
-- copy, reproduce, republish, translate or redistribute the text, figures or tables, in whole or in part;
-- host a copy or mirror of the site;
-- use the content to train, fine-tune or evaluate machine-learning models;
-- sell or commercially exploit the content in any form.
-
-You may read the book online for personal study, link to any page, and quote short passages with attribution for the purposes of review, criticism or scholarship, as the law of your country allows.
-
-The source scripts (`*.py`) contain the full text of the book and are covered by the same copyright.
-
-For permissions, write to the address below.
+You are welcome to read the book online, to link to any page, and to quote short passages with attribution for review, criticism or scholarship.
 
 ## Contact
 
